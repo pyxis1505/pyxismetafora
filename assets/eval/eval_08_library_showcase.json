@@ -1,0 +1,503 @@
+{
+  "version": "16.2.0",
+  "slug": "eval_08_library_showcase",
+  "title": "Library Showcase",
+  "subtitle": "Honest > Perfect • @pyxislearn",
+  "cover_eyebrow": "PYXISLEARN  •  EPISODE 18",
+  "mode": "living_world",
+  "duration": 46.0,
+  "fps": 60,
+  "bpm": 96.0,
+  "width": 720,
+  "height": 1280,
+  "ground_y": 965.0,
+  "voice_wav": "assets/voices/ep18_natural_voice_v2.wav",
+  "music_segments": [
+    [
+      0.0,
+      14.3,
+      "midnight_lofi"
+    ],
+    [
+      14.3,
+      25.2,
+      "tense_pulse"
+    ],
+    [
+      25.2,
+      31.2,
+      "calm_breathe"
+    ],
+    [
+      31.2,
+      46.0,
+      "golden_uplift"
+    ]
+  ],
+  "music_climax_style": "string_swell",
+  "climax_window": [
+    39.65,
+    44.45
+  ],
+  "silence_drops": [
+    [
+      20.15,
+      21.35
+    ]
+  ],
+  "ambience": {
+    "a": "rainy_cafe",
+    "b": "sunrise_rooftop",
+    "cut_s": 31.1
+  },
+  "loop_wipe_start": 44.3,
+  "loop_transition": {
+    "kind": "lamppost_pan_wipe",
+    "direction": 1,
+    "pole_rgb": [
+      0.1,
+      0.12,
+      0.19
+    ],
+    "glow_rgb": [
+      1.0,
+      0.87,
+      0.56
+    ],
+    "blur_sigma": 5.0
+  },
+  "cover_time": 43.3,
+  "characters": {
+    "left": {
+      "id": "aria",
+      "preset": "cast.anxious_planner",
+      "role": "scholar"
+    },
+    "right": {
+      "id": "kai",
+      "preset": "cast.calm_mentor",
+      "role": "mentor"
+    }
+  },
+  "scenes": [
+    {
+      "id": "library_night",
+      "type": "indoor_conversation",
+      "t0": 0.0,
+      "t1": 25.0,
+      "mood": "moonlit_silver",
+      "room": "cozy_bookstore",
+      "weather": "rain",
+      "floor": "hardwood",
+      "angle": "eye_level",
+      "chairs": [
+        "cozy_armchair",
+        "cafe_wood"
+      ],
+      "table": {
+        "style": "study_drafting",
+        "props": "phone_and_keys",
+        "lamp": true
+      },
+      "spotlight_windows": [
+        [
+          20.1,
+          21.45,
+          "left",
+          0.26
+        ]
+      ],
+      "spark_window": [
+        20.15,
+        22.1,
+        "left"
+      ],
+      "cold_open": {
+        "t_end": 3.15,
+        "time_str": "11:47 PM",
+        "drafts": [
+          {
+            "t0": 0.0,
+            "t1": 1.68,
+            "del_at": 1.1,
+            "text": "Hey Maya, I'm sorry...",
+            "count": 3
+          },
+          {
+            "t0": 1.68,
+            "t1": 3.15,
+            "del_at": 2.35,
+            "text": "Maybe next week?",
+            "count": 4
+          }
+        ]
+      },
+      "ghost_thoughts": {
+        "t0": 9.2,
+        "t1": 21.3,
+        "hide_window": [
+          14.2,
+          20.1
+        ],
+        "shatter_at": 20.15,
+        "items": [
+          [
+            248,
+            565,
+            "Too late?",
+            -0.04,
+            0.0
+          ],
+          [
+            378,
+            515,
+            "What if she's mad?",
+            0.03,
+            1.4
+          ],
+          [
+            272,
+            468,
+            "Forget it.",
+            -0.03,
+            2.7
+          ]
+        ]
+      },
+      "set_props": [
+        {
+          "name": "prop.potted_monstera",
+          "x": 92,
+          "y": 965,
+          "scale": 0.9
+        },
+        {
+          "name": "prop.stacked_books",
+          "x": 640,
+          "y": 965,
+          "scale": 0.8
+        },
+        {
+          "name": "creature.cat_sitting",
+          "x": 600,
+          "y": 965,
+          "scale": 0.7,
+          "facing": -1
+        }
+      ],
+      "camera_moves": [
+        {
+          "name": "slow_push_in",
+          "t0": 2.0,
+          "dur": 6.0
+        },
+        {
+          "name": "handheld_breath",
+          "t0": 0.0,
+          "dur": 25.0
+        }
+      ],
+      "fx_cues": [
+        {
+          "name": "floating_dust_motes",
+          "t0": 0.0,
+          "dur": 25.0,
+          "x": 360,
+          "y": 520
+        },
+        {
+          "name": "sigh_breath_puff",
+          "t0": 9.0,
+          "dur": 1.2,
+          "x": 250,
+          "y": 700
+        },
+        {
+          "name": "idea_bulb_glow",
+          "t0": 18.0,
+          "dur": 1.6,
+          "x": 230,
+          "y": 560
+        }
+      ]
+    },
+    {
+      "id": "phone_send",
+      "type": "macro_phone_insert",
+      "t0": 25.0,
+      "t1": 31.05,
+      "transition_in": {
+        "kind": "ink_bleed_dissolve",
+        "dur": 0.45
+      },
+      "contact": "Maya",
+      "sent_msg": "I was scared. I messed up, and I miss you.",
+      "time_str": "11:49 PM",
+      "history_note": "Last message • 3 months ago",
+      "typing_window": [
+        27.85,
+        29.25
+      ],
+      "typing_label": "Maya is typing...",
+      "reply_at": 29.25,
+      "reply_msg": "I missed you too. Coffee tomorrow?",
+      "bg_style": "library_warm"
+    },
+    {
+      "id": "lakeside_dawn",
+      "type": "rear_horizon_two_shot",
+      "t0": 31.05,
+      "t1": 46.0,
+      "transition_in": {
+        "kind": "soft_radial_wipe",
+        "dur": 0.6
+      },
+      "mood": "golden_dawn",
+      "world": "beach_sunset_pier",
+      "celestial": "dawn_sun",
+      "extras": "distant_boat_and_birds",
+      "paper_plane_t0": 31.6,
+      "ending_style": "intimate_push_in",
+      "ending_t0": 39.8,
+      "micro_gesture": {
+        "kind": "shoulder_touch",
+        "t_start": 40.0,
+        "t_peak": 41.15,
+        "t_hold_end": 45.4,
+        "t_end": 46.2
+      },
+      "cta": {
+        "t_start": 40.6,
+        "eyebrow": "REFLECTION",
+        "brand": "@pyxislearn",
+        "headline": "WHO'S STILL IN YOUR DRAFTS?",
+        "options": [
+          [
+            "1",
+            "SEND IT",
+            [
+              1.0,
+              0.8,
+              0.38
+            ]
+          ],
+          [
+            "2",
+            "LET IT GO",
+            [
+              0.36,
+              0.88,
+              0.96
+            ]
+          ]
+        ]
+      },
+      "edge_anchor": {
+        "kind": "lamppost",
+        "side": "right",
+        "pole_rgb": [
+          0.1,
+          0.12,
+          0.19
+        ],
+        "glow_rgb": [
+          1.0,
+          0.87,
+          0.56
+        ],
+        "blur_sigma": 4.5,
+        "reveal_px": 46.0
+      },
+      "set_props": [
+        {
+          "name": "creature.songbird_perched",
+          "x": 640,
+          "y": 900,
+          "scale": 0.8,
+          "facing": -1
+        }
+      ],
+      "fx_cues": [
+        {
+          "name": "god_rays",
+          "t0": 31.0,
+          "dur": 15.0,
+          "x": 360,
+          "y": 380
+        }
+      ],
+      "camera_moves": [
+        {
+          "name": "drift_hold",
+          "t0": 31.05,
+          "dur": 8.0
+        }
+      ]
+    }
+  ],
+  "lines": [
+    {
+      "t0": 3.2,
+      "src_t0": 0.0,
+      "src_t1": 4.05,
+      "sp": "aria",
+      "pan": -0.24,
+      "text": "Three weeks... turned into three months.",
+      "mood": "sad",
+      "hl": [
+        "three months."
+      ],
+      "placement": "side",
+      "posture": "slumped_tired",
+      "expr": "sad",
+      "listener_posture": "lean_in_empathy",
+      "listener_expr": "warm"
+    },
+    {
+      "t0": 7.45,
+      "src_t0": 4.6,
+      "src_t1": 6.35,
+      "sp": "kai",
+      "pan": 0.24,
+      "text": "Still rewriting the same text?",
+      "mood": "question",
+      "hl": [
+        "same text?"
+      ],
+      "placement": "side",
+      "posture": "lean_in_empathy",
+      "expr": "warm",
+      "listener_posture": "slumped_tired",
+      "listener_expr": "sad"
+    },
+    {
+      "t0": 9.45,
+      "src_t0": 7.5,
+      "src_t1": 9.42,
+      "sp": "aria",
+      "pan": -0.22,
+      "text": "If I text now, it'll just be weird.",
+      "mood": "tense",
+      "hl": [
+        "weird."
+      ],
+      "placement": "side",
+      "posture": "defensive_recoil",
+      "expr": "concerned",
+      "listener_posture": "lean_in_empathy",
+      "listener_expr": "warm",
+      "gaze_away": [
+        0.8,
+        1.0
+      ]
+    },
+    {
+      "t0": 11.65,
+      "src_t0": 9.65,
+      "src_t1": 12.25,
+      "sp": "aria",
+      "pan": -0.22,
+      "text": "She probably moved on anyway.",
+      "mood": "sad",
+      "hl": [
+        "moved on"
+      ],
+      "placement": "top",
+      "posture": "defensive_recoil",
+      "expr": "sad",
+      "listener_posture": "lean_in_empathy",
+      "listener_expr": "concerned",
+      "gaze_away": [
+        0.8,
+        1.0
+      ]
+    },
+    {
+      "t0": 14.4,
+      "src_t0": 13.05,
+      "src_t1": 18.65,
+      "sp": "kai",
+      "pan": 0.2,
+      "text": "Hey... be honest with me. Protecting her... or your ego?",
+      "mood": "question",
+      "hl": [
+        "ego?"
+      ],
+      "max_end": 20.1,
+      "placement": "side",
+      "posture": "comforting_lean",
+      "expr": "serious",
+      "listener_posture": "defensive_recoil",
+      "listener_expr": "concerned"
+    },
+    {
+      "t0": 21.4,
+      "src_t0": 19.15,
+      "src_t1": 22.75,
+      "sp": "kai",
+      "pan": 0.24,
+      "text": "Perfection is just fear wearing a polite mask.",
+      "mood": "calm",
+      "hl": [
+        "fear"
+      ],
+      "max_end": 25.1,
+      "placement": "side",
+      "posture": "comforting_lean",
+      "expr": "warm",
+      "listener_posture": "thinking_chin",
+      "listener_expr": "thoughtful"
+    },
+    {
+      "t0": 32.35,
+      "src_t0": 23.45,
+      "src_t1": 27.5,
+      "sp": "aria",
+      "pan": -0.18,
+      "text": "It wasn't perfect... just honest.",
+      "mood": "calm",
+      "hl": [
+        "honest."
+      ],
+      "placement": "top",
+      "posture": "rail_lean",
+      "expr": "calm",
+      "listener_posture": "pocket_hands",
+      "listener_expr": "warm"
+    },
+    {
+      "t0": 36.75,
+      "src_t0": 28.35,
+      "src_t1": 31.45,
+      "sp": "kai",
+      "pan": 0.18,
+      "text": "Honest is always enough to reopen a door.",
+      "mood": "happy",
+      "hl": [
+        "reopen"
+      ],
+      "max_end": 40.05,
+      "placement": "top",
+      "posture": "pocket_hands",
+      "expr": "happy",
+      "listener_posture": "rail_lean",
+      "listener_expr": "warm"
+    }
+  ],
+  "upload": {
+    "title": "Why You Never Sent That Text... #shorts",
+    "category": "Education",
+    "description": "Perfection is often just fear wearing a polite mask. Who's still sitting in your drafts? Comment 1 (Send it) or 2 (Let it go).",
+    "hashtags": "#shorts #pyxislearn #overthinking #psychology #animation"
+  },
+  "acting_cues": [
+    {
+      "t0": 20.1,
+      "t1": 21.38,
+      "left_posture": "defensive_recoil",
+      "left_expr": "shocked",
+      "right_posture": "comforting_lean",
+      "right_expr": "serious"
+    }
+  ]
+}

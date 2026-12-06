@@ -140,6 +140,13 @@
       "root_cause": "No shared style tokens or automatic check for newly authored components.",
       "general_rule": "Register every new visual component with style_dna.register_component; palette learned from approved demo stills, lineless, no neon, deterministic.",
       "detector": "style_dna.py::audit_all_components"
+    },
+    {
+      "id": "L21_catalog_first_library_reuse",
+      "symptom": "New episodes re-drew one-off props/effects inside renderers and agents burned tokens grepping 2000-line scripts for names.",
+      "root_cause": "Reusable building blocks had no shared library contract, index or name validation.",
+      "general_rule": "Add elements to the libraries (LIBRARY + list_items + run_selftest + style_dna), regenerate references/catalog.md, reference them from story.json, and validate names before rendering.",
+      "detector": "catalog.py::check_catalog_in_sync + run_library_selftests + validate_story_names"
     }
   ]
 }

@@ -17,6 +17,13 @@ description: Portable cross-platform 100% pure procedural Cairo vertical 9:16 ci
 100% portable cross-platform pure procedural Python/Cairo vertical animation studio (`9:16`, `720x1280`, `60 fps`, `96 BPM`, `-14 LUFS`) for **@pyxislearn** — ready for **Antigravity, Cloud VMs, Linux, macOS, or Windows** with zero hardcoded workspace paths (`cse.resolve_studio_paths`). Preserves signature **Kurzgesagt-inspired lineless vector cinema DNA** while eliminating recurring visual, proportion, overlap, contrast, and motion bugs globally via **`scripts/cinema_stage_engine.py`**.
 
 
+## PANDUAN CEPAT GEMINI / AGEN (HEMAT TOKEN — BACA INI DULU)
+1. Baca `HANDOFF.md`, lalu `references/catalog.md` (indeks ±390 item: efek, prop, hewan, lokasi, cast, gerakan kamera, transisi, aksi tubuh, ending, sudut, mikro-gestur, mood, cuaca, palet, gaya audio). **Jangan** membaca skrip besar untuk mencari nama item; cukup katalog. `python3 scripts/catalog.py --list <kind>` juga bisa dipakai.
+2. Susun `story.json` dengan field pustaka (`characters.*.preset`, `scene.room`/`scene.world`, `scene.set_props`, `scene.camera_moves`, `scene.fx_cues`, `scene.transition_in.kind`). Contoh lengkap yang lolos tes: `assets/eval/eval_08_library_showcase.json`; skema di `references/story_schema.md`.
+3. Variasikan antar episode: lokasi, mood, cast, transisi, dan ending berbeda dari 5 episode terakhir (`references/episode_registry.json`); pakai `fx_library.FX_PRESETS_BY_MOOD` dan `cast_library.CAST_PAIRINGS` untuk ide cepat.
+4. Validasi: `python3 scripts/validate_story.py <story.json>` (nama tak dikenal = error), lalu `--preflight` sebelum render penuh.
+5. Butuh elemen yang belum ada? Tambahkan ke pustaka yang sesuai (`fx_library.py`, `prop_library.py`, `creature_library.py`, `location_library.py`, `cast_library.py`, `camera_moves.py`, `transition_library.py`) dengan kontrak `LIBRARY` + `list_items()` + `run_selftest()` + `style_dna.register_component`, lalu `python3 scripts/catalog.py --write`. Jangan menggambar elemen sekali pakai di dalam renderer episode.
+
 ## ARSITEKTUR ADAPTIF v17.0.0 (WAJIB — SETIAP TIPE EPISODE, ARENA, ELEMEN & AKSI BARU)
 Hal baru tidak boleh ditulis sebagai kode sekali pakai per episode. Daftarkan lewat registri, lalu biarkan detektor yang menjaga gaya:
 - **Tipe episode** → `MODE_REGISTRY` (`render_episode.py`). **Arena** `vertical_arena` → `arena_registry.register_arena(name, plugin)` dengan kontrak `preflight / render / audit_kinematics / audit_frames` (`validate_arena_plugin`). Panduan: `references/episode_type_plugin_guide.md`.

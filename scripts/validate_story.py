@@ -50,7 +50,14 @@ def check(story):
 
 if __name__ == "__main__":
     with open(sys.argv[1], encoding="utf-8") as f:
-        errs, ws = check(json.load(f))
+        story_obj = json.load(f)
+    errs, ws = check(story_obj)
+    if story_obj.get("format") != "fusion":
+        # v17 library names (cast., loc., fx., prop., creature., cam., trans.) for every non-fusion story
+        import os
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import catalog
+        errs = errs + catalog.validate_story_names(story_obj)
     for m in errs:
         print("ERROR:", m)
     for m in ws:

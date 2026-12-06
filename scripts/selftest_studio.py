@@ -274,3 +274,17 @@ if _ep18.exists():
     _fb = _rlw.audit_face_bubble_overlap(str(_ep18), samples_per_line=2)
     assert _fb["passed"], _fb["collisions"][:3]
 print(f"v17.0.0 STYLE DNA ({len(_style['components'])} components) + bubble growth (max {_bh_jump:.2f}px/step) + face-vs-bubble -> PASSED!")
+
+# v17.0.0 BUILDING-BLOCK LIBRARIES + CATALOG (fx, props, creatures, locations, cast, camera moves, transitions)
+import catalog as _cat
+_libs = _cat.run_library_selftests()
+assert _libs["ok"], {k: v for k, v in _libs["modules"].items() if not v["ok"]}
+_cat_sync = _cat.check_catalog_in_sync()
+assert _cat_sync["ok"], "references/catalog.* is stale -> run: python3 scripts/catalog.py --write"
+_root = pathlib.Path(__file__).resolve().parent.parent
+for _sp in sorted((_root / "assets" / "stories").glob("*.json")) + sorted((_root / "assets" / "eval").glob("eval_*.json")):
+    _bad = _cat.validate_story_names(_json.loads(_sp.read_text(encoding="utf-8")))
+    assert not _bad, (_sp.name, _bad)
+assert _cat.validate_story_names({"scenes": [{"fx_cues": [{"name": "fx.no_such_effect"}]}]}), "validator must flag unknown names"
+print("v17.0.0 LIBRARIES: " + ", ".join(f"{k}={v['count']}" for k, v in _libs["modules"].items())
+      + f" | catalog {_cat_sync['total_items']} items in sync -> PASSED!")
