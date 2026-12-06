@@ -269,7 +269,9 @@ def register_seed_components():
     import arena_ocean_world as aow
 
     # Library modules register their components at import time.
-    for mod_name in ("fx_library", "prop_library", "creature_library", "location_library", "cast_library"):
+    for mod_name in ("fx_library", "prop_library", "creature_library", "location_library", "cast_library",
+                     "vehicle_library", "street_library", "nature_library", "food_library", "furniture_library",
+                     "ui_widget_library"):
         importlib.import_module(mod_name)
 
     if "abyssal_pearl" not in COMPONENT_REGISTRY:
