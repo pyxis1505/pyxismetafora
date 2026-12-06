@@ -76,6 +76,33 @@ def round_rect(ctx, x, y, w, h, r):
     ctx.close_path()
 
 
+def _clamp_label_to_screen(ctx, x, y, pw, ph, margin=14.0):
+    """Labels live in world space under a camera transform. If the label's anchor is on screen, slide a partly
+    clipped pill fully inside the frame; if the anchor itself is off screen, hide it (returns visible=False) so tags
+    of off-frame actors never pile onto visible ones."""
+    try:
+        sw, sh = ctx.get_target().get_width(), ctx.get_target().get_height()
+    except Exception:
+        return x, y, True
+    if sw <= 0 or sh <= 0:
+        return x, y, True
+    ax, ay = ctx.user_to_device(x, y)
+    if not (0 <= ax <= sw and 0 <= ay <= sh):
+        return x, y, False
+    xs, ys = [], []
+    for cx, cy in ((x - pw / 2, y - ph / 2), (x + pw / 2, y - ph / 2), (x - pw / 2, y + ph / 2), (x + pw / 2, y + ph / 2)):
+        dx, dy = ctx.user_to_device(cx, cy)
+        xs.append(dx)
+        ys.append(dy)
+    x0, x1, y0, y1 = min(xs), max(xs), min(ys), max(ys)
+    shx = (margin - x0) if x0 < margin else ((sw - margin - x1) if x1 > sw - margin else 0.0)
+    shy = (margin - y0) if y0 < margin else ((sh - margin - y1) if y1 > sh - margin else 0.0)
+    if shx == 0.0 and shy == 0.0:
+        return x, y, True
+    ux, uy = ctx.device_to_user_distance(shx, shy)
+    return x + ux, y + uy, True
+
+
 def draw_editorial_pill_label(ctx, x, y, text, accent_rgb, size=14.0, alpha=1.0):
     """PyxisMetafora clean frosted-glass pill badge."""
     ctx.save()
@@ -84,6 +111,10 @@ def draw_editorial_pill_label(ctx, x, y, text, accent_rgb, size=14.0, alpha=1.0)
     ext = ctx.text_extents(text)
     pw = ext.width + 20.0
     ph = size + 11.0
+    x, y, visible = _clamp_label_to_screen(ctx, x, y, pw, ph)
+    if not visible:
+        ctx.restore()
+        return
     px = x - pw * 0.5
     py = y - ph * 0.5
 

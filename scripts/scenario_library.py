@@ -32,7 +32,7 @@ _INDOOR = {
 _AMB = {
     "library_study": "library_hush", "office_modern": "bustling_office", "subway_car": "train_cabin",
     "laundromat_2am": "midnight_laundromat", "city_street_crosswalk": "city_street",
-    "night_market_stalls": "night_market", "home_kitchen_morning": "morning_kitchen",
+    "night_market_stalls": "night_market", "morning_market_pasar": "night_market", "home_kitchen_morning": "morning_kitchen",
     "hospital_corridor": "hospital_corridor", "gym_locker_room": "gym_hum", "rainy_bus_stop_night": "rainy_cafe",
     "train_station_platform": "subway_platform", "airport_lounge": "airport_terminal",
     "park_playground": "evening_park", "rooftop_skyline_deck": "sunrise_rooftop",
@@ -1364,9 +1364,9 @@ _reg(_sc(
     [(8, "Pasar pagi ramai, bau sayur segar"), (10, "Menawar kangkung hingga ke harga paling rendah"),
      (10, "Penjual bercerita tentang subuh di sawah"), (9, "Pembeli menambah bayar dan pamit"),
      (9, "Penjual memberi bonus bawang")],
-    ("cast.student_uni_girl", "cast.farmer_woman"), ["night_market_stalls", "farm_field_golden_hour"],
+    ("cast.student_uni_girl", "cast.farmer_woman"), ["morning_market_pasar", "farm_field_golden_hour"],
     ["crisp_morning", "golden_dawn", "tropical_high_sun"],
-    [("nature.rice_plants_row", 110, 965, 0.8), ("food.fruit_basket_tropical", 590, 965, 0.8), ("vehicle.pickup_truck_vegetables", 590, 965, 0.7),
+    [("prop.crate_wooden", 120, 965, 0.8), ("food.fruit_basket_tropical", 600, 965, 0.8), ("vehicle.pickup_truck_vegetables", 560, 965, 0.7),
      ("prop.balance_scale", 360, 965, 0.8)],
     ["sparkle_twinkles", "coin_pop_shine", "heart_pop"], ["transfer_success_receipt"],
     ["pan_reveal", "slow_push_in"], ["trans.slide_push_right"], "grand_pull_back",
@@ -1887,4 +1887,28 @@ def run_selftest():
 
 
 if __name__ == "__main__":
-    print(json.dumps(run_selftest(), indent=2))
+    import argparse
+    ap = argparse.ArgumentParser(description="Real-life scenario bank -> story.json skeletons")
+    ap.add_argument("--list", action="store_true", help="print scenario names with their domain and title")
+    ap.add_argument("--suggest", metavar="KEYWORDS", help="rank scenarios for free-text keywords, e.g. 'ojek macet'")
+    ap.add_argument("--skeleton", metavar="NAME", help="write a complete living_world story.json for NAME")
+    ap.add_argument("--lang", default="id", choices=sorted(LANGS))
+    ap.add_argument("--out", metavar="STORY_JSON", help="output path for --skeleton (default: print to stdout)")
+    args = ap.parse_args()
+    if args.list:
+        for n, s in sorted(LIBRARY.items()):
+            print(f"{n:48s} {s['domain']:12s} {s['title_id']}")
+    elif args.suggest:
+        for s in suggest_scenarios(args.suggest, 8):
+            print(f"{s['name']:48s} {s['domain']:12s} {s['title_id']}")
+    elif args.skeleton:
+        story = build_story_skeleton(args.skeleton, lang=args.lang)
+        text = json.dumps(story, indent=2, ensure_ascii=False)
+        if args.out:
+            with open(args.out, "w", encoding="utf-8") as fh:
+                fh.write(text + "\n")
+            print("WROTE", args.out)
+        else:
+            print(text)
+    else:
+        print(json.dumps(run_selftest(), indent=2))
