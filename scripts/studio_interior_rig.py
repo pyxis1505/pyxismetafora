@@ -322,6 +322,400 @@ def draw_rigid_arm(ctx, sx, sy, L1, L2, shoulder_ang, elbow_bend, sleeve_col, cu
     return hx, hy
 
 
+# ---------------------------------------------------------------------------------------------
+# v17 Wardrobe extensions (additive): new hair styles, `headwear`, `facial_hair`, torso `accessory`
+# values and `outfit` values. Everything below is only reached for NEW key values, so presets
+# using the original vocabulary render exactly as before. All geometry is drawn inside the rig's
+# own transforms (head-local / torso-local), never in world space.
+# ---------------------------------------------------------------------------------------------
+NEW_HAIR_STYLES = (
+    "afro_puff", "box_braids", "long_straight", "side_part_short", "mohawk_soft", "twin_buns",
+    "pixie_cut", "top_knot", "wavy_bob", "slicked_back", "locs_tied", "undercut_quiff",
+)
+LONG_NEW_HAIR = ("box_braids", "long_straight", "wavy_bob", "locs_tied")
+NEW_HEADWEAR = (
+    "baseball_cap", "sun_hat", "headband", "hard_hat", "chef_hat", "headphones_over_ear",
+    "newsboy_cap", "bucket_hat", "bandana",
+)
+HEADWEAR_ALIASES = {"beanie": "beanie", "beret": "beret", "cap": "cap", "hijab_wrap": "headscarf", "headscarf": "headscarf"}
+NEW_FACIAL_HAIR = ("stubble", "short_beard", "full_beard", "mustache")
+NEW_ACCESSORIES = ("lanyard_badge", "backpack_straps", "stethoscope", "crossbody_bag", "earrings_small")
+NEW_OUTFITS = (
+    "lab_coat", "kurta", "raincoat", "overalls", "jersey", "varsity_jacket", "polo", "puffer_vest",
+    "chef_coat", "scrubs",
+)
+HEADWEAR_DEFAULT_COLOR = {
+    "baseball_cap": "#EF4444", "sun_hat": "#F5D58A", "headband": "#F472B6", "hard_hat": "#F5B841",
+    "chef_hat": "#F8FAFC", "headphones_over_ear": "#334155", "newsboy_cap": "#78716C",
+    "bucket_hat": "#38BDF8", "bandana": "#EF4444",
+}
+
+
+def _rig_hair_cap(ctx, hair):
+    ctx.arc(-6, -23.5, 23.5, 0, math.tau); ctx.set_source_rgb(*hair); ctx.fill()
+    ctx.arc(14, -24.5, 14.5, 0, math.tau); ctx.fill()
+    ctx.set_source_rgba(1.0, 0.98, 0.94, 0.20); ctx.set_line_width(2.4); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    ctx.arc(2, -16, 16.5, math.pi * 1.18, math.pi * 1.56); ctx.stroke()
+    ctx.set_source_rgba(0.08, 0.05, 0.14, 0.14)
+    ctx.arc(-18, 4, 21.0, 0, math.tau); ctx.fill()
+
+
+def _rig_hair_strand(ctx, x0, y0, x1, y1, w, col, hl):
+    ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    ctx.set_source_rgb(*col); ctx.set_line_width(w)
+    ctx.move_to(x0, y0); ctx.curve_to(x0 - 3, y0 + (y1 - y0) * 0.4, x1 + 2, y0 + (y1 - y0) * 0.7, x1, y1); ctx.stroke()
+    ctx.set_source_rgba(*hl, 0.30); ctx.set_line_width(w * 0.28)
+    ctx.move_to(x0 + w * 0.2, y0 + 2); ctx.curve_to(x0 - 2, y0 + (y1 - y0) * 0.4, x1 + 3, y0 + (y1 - y0) * 0.7, x1 + w * 0.2, y1 - 3); ctx.stroke()
+
+
+def _rig_hair_back(ctx, style, hair, t, sway):
+    """Hair mass drawn BEHIND the head sphere (head-local coords)."""
+    hs = kl.lerp_rgb(hair, (0, 0, 0), 0.22)
+    hl = kl.lerp_rgb(hair, (1, 1, 1), 0.22)
+    if style == "afro_puff":
+        g = cairo.RadialGradient(2, -34, 4, -5, -14, 34)
+        g.add_color_stop_rgb(0.0, *hl); g.add_color_stop_rgb(0.55, *hair); g.add_color_stop_rgb(1.0, *hs)
+        ctx.arc(-5, -14, 33.0, 0, math.tau); ctx.set_source(g); ctx.fill()
+        for px, py, pr_ in ((-24, -30, 10), (10, -41, 9), (-8, -43, 10), (-31, -12, 9)):
+            ctx.arc(px, py, pr_, 0, math.tau); ctx.set_source_rgb(*hair); ctx.fill()
+    elif style == "box_braids":
+        sw = sway * 1.6 + math.sin(t * 2.0) * 1.2
+        for i, (x0, x1, y1) in enumerate(((-24, -32, 38), (-19, -24, 44), (-13, -15, 46), (-7, -6, 42))):
+            _rig_hair_strand(ctx, x0, -8 + i * 1.5, x1 + sw * (0.6 + i * 0.12), y1, 5.6, hair, hl)
+            ctx.arc(x1 + sw * (0.6 + i * 0.12), y1 + 1, 2.4, 0, math.tau); ctx.set_source_rgb(*kl.hex_rgb("#F5B841")); ctx.fill()
+    elif style == "long_straight":
+        sw = sway * 1.4
+        ctx.set_source_rgb(*hair)
+        ctx.move_to(-10, -26); ctx.curve_to(-30, -22, -34, 6, -30 + sw * 0.4, 30)
+        ctx.curve_to(-29 + sw * 0.7, 44, -14 + sw, 46, -8 + sw, 38)
+        ctx.curve_to(-4, 22, -2, 4, 0, -10); ctx.close_path(); ctx.fill()
+        ctx.set_source_rgba(*hl, 0.22); ctx.set_line_width(2.0); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+        ctx.move_to(-22, -4); ctx.curve_to(-26, 10, -24 + sw * 0.4, 24, -20 + sw * 0.6, 36); ctx.stroke()
+    elif style == "wavy_bob":
+        ctx.arc(-4, -2, 28.5, 0, math.tau); ctx.set_source_rgb(*hair); ctx.fill()
+        for bx, by, br in ((-26, 12, 8.5), (-17, 22, 8.5), (-5, 25, 7.5), (6, 22, 6)):
+            ctx.arc(bx + sway * 0.2, by, br, 0, math.tau); ctx.fill()
+    elif style == "twin_buns":
+        for bx, by, br in ((-19, -31, 10.5), (1, -37, 10.5)):
+            g = cairo.RadialGradient(bx + 3, by - 3, 2, bx, by, br)
+            g.add_color_stop_rgb(0.0, *hl); g.add_color_stop_rgb(1.0, *hair)
+            ctx.arc(bx, by, br, 0, math.tau); ctx.set_source(g); ctx.fill()
+            ctx.set_source_rgb(*kl.hex_rgb("#F472B6")); ctx.set_line_width(2.6)
+            ctx.arc(bx, by + 8.5, 6.4, math.pi * 1.05, math.pi * 1.95); ctx.stroke()
+    elif style == "top_knot":
+        g = cairo.RadialGradient(-1, -43, 1.5, -4, -39, 10.5)
+        g.add_color_stop_rgb(0.0, *hl); g.add_color_stop_rgb(1.0, *hair)
+        ctx.arc(-4, -39, 10.0, 0, math.tau); ctx.set_source(g); ctx.fill()
+        kl.round_rect(ctx, -10, -31, 12, 4.5, 2.2); ctx.set_source_rgb(*kl.hex_rgb("#F5B841")); ctx.fill()
+    elif style == "locs_tied":
+        sw = sway * 1.2 + math.sin(t * 1.7) * 1.0
+        for i, (x0, x1, y1) in enumerate(((-26, -33, 30), (-21, -27, 38), (-15, -19, 40), (-9, -11, 36), (-3, -2, 30))):
+            _rig_hair_strand(ctx, x0, -10 + i, x1 + sw * (0.5 + i * 0.1), y1, 4.6, hs, hl)
+        ctx.arc(-6, -34, 9.5, 0, math.tau); ctx.set_source_rgb(*hair); ctx.fill()
+        kl.round_rect(ctx, -12, -29, 12, 4.5, 2.2); ctx.set_source_rgb(*kl.hex_rgb("#EF8A5B")); ctx.fill()
+
+
+def _rig_hair_front(ctx, style, hair, skin):
+    """Hairline/crown cap drawn inside the head clip (replaces the default bangs)."""
+    hs = kl.lerp_rgb(hair, (0, 0, 0), 0.22)
+    hl = kl.lerp_rgb(hair, (1, 1, 1), 0.22)
+    if style in ("afro_puff", "box_braids", "long_straight", "twin_buns", "top_knot", "wavy_bob", "locs_tied"):
+        _rig_hair_cap(ctx, hair)
+    elif style == "side_part_short":
+        _rig_hair_cap(ctx, hair)
+        ctx.set_source_rgba(*hl, 0.45); ctx.set_line_width(1.8); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+        ctx.move_to(8, -26); ctx.curve_to(10, -20, 14, -15, 21, -13); ctx.stroke()
+        ctx.move_to(-2, -26); ctx.curve_to(0, -20, 4, -15, 11, -12); ctx.stroke()
+    elif style == "mohawk_soft":
+        side = kl.lerp_rgb(hair, skin, 0.42)
+        ctx.arc(-6, -28.0, 23.0, 0, math.tau); ctx.set_source_rgb(*side); ctx.fill()
+    elif style == "pixie_cut":
+        ctx.arc(-5, -26.0, 23.0, 0, math.tau); ctx.set_source_rgb(*hair); ctx.fill()
+        ctx.arc(13, -27.0, 12.5, 0, math.tau); ctx.fill()
+        ctx.move_to(-6, -22); ctx.curve_to(8, -14, 20, -11, 27, -7); ctx.curve_to(26, -16, 20, -24, 8, -28); ctx.close_path(); ctx.fill()
+        ctx.set_source_rgba(*hl, 0.30); ctx.set_line_width(2.0); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+        ctx.move_to(-2, -20); ctx.curve_to(8, -15, 16, -13, 22, -11); ctx.stroke()
+    elif style == "slicked_back":
+        ctx.arc(-9, -27.0, 24.0, 0, math.tau); ctx.set_source_rgb(*hair); ctx.fill()
+        ctx.set_source_rgba(*hl, 0.34); ctx.set_line_width(1.8); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+        for k in range(3):
+            ctx.move_to(8 - k * 7, -24 + k * 1.5); ctx.curve_to(0 - k * 7, -22, -10 - k * 6, -16, -16 - k * 4, -8); ctx.stroke()
+    elif style == "undercut_quiff":
+        side = kl.lerp_rgb(hair, skin, 0.35)
+        ctx.arc(-6, -27.0, 23.0, 0, math.tau); ctx.set_source_rgb(*side); ctx.fill()
+        ctx.set_source_rgb(*hair)
+        ctx.move_to(-14, -24); ctx.curve_to(-6, -34, 16, -34, 26, -16); ctx.curve_to(18, -22, 6, -18, -14, -14); ctx.close_path(); ctx.fill()
+
+
+def _rig_hair_over(ctx, style, hair):
+    """Volume that rises above the head silhouette; drawn after the head sphere, unclipped."""
+    hl = kl.lerp_rgb(hair, (1, 1, 1), 0.22)
+    if style == "mohawk_soft":
+        for px, py, pr_ in ((-16, -26, 7.5), (-9, -31, 8.5), (-1, -34, 9.0), (7, -33, 8.5), (14, -28, 7.0)):
+            ctx.arc(px, py, pr_, 0, math.tau); ctx.set_source_rgb(*hair); ctx.fill()
+        ctx.set_source_rgba(*hl, 0.30); ctx.set_line_width(2.0); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+        ctx.arc(-1, -26, 12, math.pi * 1.1, math.pi * 1.7); ctx.stroke()
+    elif style == "undercut_quiff":
+        g = cairo.LinearGradient(-8, -42, 18, -22)
+        g.add_color_stop_rgb(0.0, *hl); g.add_color_stop_rgb(1.0, *hair)
+        ctx.move_to(-17, -22); ctx.curve_to(-14, -42, 12, -46, 25, -26); ctx.curve_to(16, -33, 2, -30, -17, -22); ctx.close_path()
+        ctx.set_source(g); ctx.fill()
+
+
+def _rig_facial_hair(ctx, kind, col, mx, my, skin_shade):
+    """Beard/stubble drawn over the lower face after the mouth; a carve-out keeps the mouth readable."""
+    ctx.save(); ctx.arc(0, 0, 25.8, 0, math.tau); ctx.clip()
+    ctx.set_fill_rule(cairo.FILL_RULE_EVEN_ODD)
+
+    def hole():
+        ctx.save(); ctx.translate(mx, my + 0.5); ctx.scale(1.4, 1.0)
+        ctx.new_sub_path(); ctx.arc(0, 0, 6.6, 0, math.tau); ctx.restore()
+
+    if kind == "stubble":
+        ctx.arc(4, 17, 21, 0, math.tau); hole(); ctx.set_source_rgba(*col, 0.30); ctx.fill()
+        ctx.set_fill_rule(cairo.FILL_RULE_WINDING)
+        ctx.set_source_rgba(*col, 0.36)
+        for k in range(14):
+            fx = -6 + (k * 7) % 27; fy = 9 + (k * 5) % 15
+            ctx.arc(fx, fy, 0.7, 0, math.tau); ctx.fill()
+    elif kind == "short_beard":
+        ctx.arc(4, 19, 20.5, 0, math.tau); hole(); ctx.set_source_rgba(*col, 0.94); ctx.fill()
+        ctx.set_fill_rule(cairo.FILL_RULE_WINDING)
+        _rig_mustache(ctx, col, mx, my)
+    elif kind == "full_beard":
+        ctx.arc(2, 20, 25.0, 0, math.tau); ctx.new_sub_path(); ctx.arc(-14, 4, 11, 0, math.tau); hole()
+        ctx.set_source_rgba(*col, 0.96); ctx.fill()
+        ctx.set_fill_rule(cairo.FILL_RULE_WINDING)
+        ctx.set_source_rgba(1, 1, 1, 0.10); ctx.set_line_width(1.8); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+        ctx.arc(2, 20, 21, math.pi * 0.15, math.pi * 0.62); ctx.stroke()
+        _rig_mustache(ctx, col, mx, my)
+    elif kind == "mustache":
+        _rig_mustache(ctx, col, mx, my)
+    ctx.restore()
+
+
+def _rig_mustache(ctx, col, mx, my):
+    ctx.set_fill_rule(cairo.FILL_RULE_WINDING)
+    ctx.move_to(mx - 8.5, my - 3.0)
+    ctx.curve_to(mx - 5.5, my - 8.2, mx + 3.0, my - 8.2, mx + 9.5, my - 5.5)
+    ctx.curve_to(mx + 4.5, my - 2.0, mx - 3.0, my - 2.4, mx - 8.5, my - 3.0)
+    ctx.close_path(); ctx.set_source_rgba(*col, 0.97); ctx.fill()
+
+
+def _rig_headwear(ctx, kind, col, t):
+    """Hats and headgear in head-local coords, drawn last on the head."""
+    d = kl.lerp_rgb(col, (0, 0, 0), 0.22)
+    l = kl.lerp_rgb(col, (1, 1, 1), 0.20)
+    if kind == "baseball_cap":
+        g = cairo.LinearGradient(-14, -38, 14, -10)
+        g.add_color_stop_rgb(0.0, *l); g.add_color_stop_rgb(1.0, *col)
+        ctx.arc(-1, -11, 26.0, math.pi, 0); ctx.close_path(); ctx.set_source(g); ctx.fill()
+        ctx.set_source_rgba(*d, 0.55); ctx.set_line_width(1.4)
+        ctx.move_to(-1, -37); ctx.curve_to(8, -30, 12, -22, 12, -12); ctx.stroke()
+        ctx.move_to(-1, -37); ctx.curve_to(-10, -30, -14, -22, -14, -12); ctx.stroke()
+        ctx.arc(-1, -37, 2.6, 0, math.tau); ctx.set_source_rgb(*d); ctx.fill()
+        ctx.arc(8, -22, 3.2, 0, math.tau); ctx.set_source_rgba(1, 1, 1, 0.85); ctx.fill()
+        ctx.move_to(2, -15); ctx.curve_to(18, -18, 32, -15, 37, -9); ctx.curve_to(30, -6, 12, -9, 2, -10); ctx.close_path()
+        ctx.set_source_rgb(*d); ctx.fill()
+    elif kind == "sun_hat":
+        ctx.save(); ctx.translate(-2, -17)
+        ctx.save(); ctx.scale(1.0, 0.26); ctx.arc(0, 0, 44, 0, math.tau); ctx.restore()
+        ctx.set_source_rgb(*d); ctx.fill()
+        ctx.save(); ctx.translate(0, -1.5); ctx.scale(1.0, 0.24); ctx.arc(0, 0, 43, 0, math.tau); ctx.restore()
+        ctx.set_source_rgb(*col); ctx.fill()
+        g = cairo.LinearGradient(-18, -22, 16, 0)
+        g.add_color_stop_rgb(0.0, *l); g.add_color_stop_rgb(1.0, *col)
+        ctx.arc(0, -2, 19.5, math.pi, 0); ctx.curve_to(14, -16, -14, -16, -19.5, -2); ctx.close_path(); ctx.set_source(g); ctx.fill()
+        kl.round_rect(ctx, -19.5, -8, 39, 5.5, 2.2); ctx.set_source_rgb(*kl.hex_rgb("#E0565B")); ctx.fill()
+        ctx.restore()
+    elif kind == "headband":
+        ctx.set_source_rgb(*col); ctx.set_line_width(5.2); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+        ctx.arc(-2, 3, 25.6, math.pi * 1.28, math.pi * 1.86); ctx.stroke()
+        ctx.set_source_rgba(*l, 0.55); ctx.set_line_width(1.5)
+        ctx.arc(-2, 3, 24.0, math.pi * 1.30, math.pi * 1.84); ctx.stroke()
+        ctx.arc(-17, -17, 4.0, 0, math.tau); ctx.set_source_rgb(*d); ctx.fill()
+    elif kind == "hard_hat":
+        g = cairo.LinearGradient(-14, -38, 14, -10)
+        g.add_color_stop_rgb(0.0, *l); g.add_color_stop_rgb(1.0, *col)
+        ctx.arc(-1, -11, 26.5, math.pi, 0); ctx.close_path(); ctx.set_source(g); ctx.fill()
+        kl.round_rect(ctx, -4.5, -38, 7.5, 28, 3.4); ctx.set_source_rgb(*d); ctx.fill()
+        kl.round_rect(ctx, -30, -12.5, 66, 5.5, 2.6); ctx.set_source_rgb(*d); ctx.fill()
+        ctx.set_source_rgba(1, 1, 1, 0.30); ctx.set_line_width(2.0); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+        ctx.arc(-1, -11, 20, math.pi * 1.1, math.pi * 1.4); ctx.stroke()
+    elif kind == "chef_hat":
+        kl.round_rect(ctx, -23, -26, 46, 12, 4.5); ctx.set_source_rgb(*kl.lerp_rgb(col, (0.55, 0.60, 0.70), 0.18)); ctx.fill()
+        for px, py, pr_ in ((-14, -34, 11), (-1, -44, 12.5), (13, -35, 11), (-2, -32, 12)):
+            g = cairo.RadialGradient(px + 3, py - 3, 2, px, py, pr_)
+            g.add_color_stop_rgb(0.0, *kl.lerp_rgb(col, (1, 1, 1), 0.6)); g.add_color_stop_rgb(1.0, *kl.lerp_rgb(col, (0.55, 0.60, 0.70), 0.22))
+            ctx.arc(px, py, pr_, 0, math.tau); ctx.set_source(g); ctx.fill()
+        kl.round_rect(ctx, -23, -26, 46, 5, 3.0); ctx.set_source_rgba(0.55, 0.60, 0.70, 0.30); ctx.fill()
+    elif kind == "headphones_over_ear":
+        ctx.set_source_rgb(*d); ctx.set_line_width(4.4); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+        ctx.arc(-2, -2, 27.5, math.pi * 0.98, math.pi * 1.62); ctx.stroke()
+        ctx.set_source_rgba(*l, 0.5); ctx.set_line_width(1.4)
+        ctx.arc(-2, -2, 28.4, math.pi * 1.08, math.pi * 1.5); ctx.stroke()
+        ctx.save(); ctx.translate(-21, 3); ctx.scale(0.8, 1.0)
+        ctx.arc(0, 0, 11.5, 0, math.tau); ctx.set_source_rgb(*col); ctx.fill()
+        ctx.arc(1.5, 0, 7.0, 0, math.tau); ctx.set_source_rgb(*d); ctx.fill()
+        ctx.arc(-3, -4, 4.0, 0, math.tau); ctx.set_source_rgba(1, 1, 1, 0.18); ctx.fill(); ctx.restore()
+    elif kind == "newsboy_cap":
+        g = cairo.LinearGradient(-20, -34, 20, -10)
+        g.add_color_stop_rgb(0.0, *l); g.add_color_stop_rgb(1.0, *col)
+        ctx.move_to(-27, -11); ctx.curve_to(-28, -30, -10, -37, 8, -33); ctx.curve_to(20, -30, 28, -20, 30, -12); ctx.close_path()
+        ctx.set_source(g); ctx.fill()
+        ctx.arc(-1, -36, 2.4, 0, math.tau); ctx.set_source_rgb(*d); ctx.fill()
+        ctx.set_source_rgba(*d, 0.5); ctx.set_line_width(1.4)
+        ctx.move_to(-1, -35); ctx.curve_to(8, -28, 14, -20, 20, -12); ctx.stroke()
+        ctx.move_to(14, -14); ctx.curve_to(24, -15, 33, -12, 35, -8); ctx.curve_to(26, -7, 18, -9, 12, -10); ctx.close_path()
+        ctx.set_source_rgb(*d); ctx.fill()
+    elif kind == "bucket_hat":
+        g = cairo.LinearGradient(-18, -34, 18, -8)
+        g.add_color_stop_rgb(0.0, *l); g.add_color_stop_rgb(1.0, *col)
+        ctx.move_to(-24, -12); ctx.curve_to(-24, -32, -8, -36, 2, -35); ctx.curve_to(16, -34, 24, -26, 26, -12); ctx.close_path()
+        ctx.set_source(g); ctx.fill()
+        ctx.save(); ctx.translate(-1, -11.5); ctx.scale(1.0, 0.22); ctx.arc(0, 0, 34, 0, math.tau); ctx.restore()
+        ctx.set_source_rgb(*d); ctx.fill()
+        ctx.save(); ctx.translate(-1, -13.5); ctx.scale(1.0, 0.20); ctx.arc(0, 0, 32, 0, math.tau); ctx.restore()
+        ctx.set_source_rgb(*col); ctx.fill()
+    elif kind == "bandana":
+        ctx.move_to(-26, -9); ctx.curve_to(-24, -32, 6, -38, 24, -18); ctx.curve_to(26, -14, 25, -11, 24, -9)
+        ctx.curve_to(10, -17, -12, -17, -26, -9); ctx.close_path()
+        g = cairo.LinearGradient(-20, -34, 20, -10)
+        g.add_color_stop_rgb(0.0, *l); g.add_color_stop_rgb(1.0, *col)
+        ctx.set_source(g); ctx.fill()
+        ctx.set_source_rgba(1, 1, 1, 0.55)
+        for px, py in ((-14, -20), (-4, -25), (7, -23), (15, -17), (-20, -14)):
+            ctx.arc(px, py, 1.5, 0, math.tau); ctx.fill()
+        ctx.save(); ctx.translate(-27, -9); ctx.rotate(0.5 + math.sin(t * 3.0) * 0.08)
+        ctx.move_to(0, 0); ctx.line_to(-12, 5); ctx.line_to(-7, -3); ctx.close_path(); ctx.set_source_rgb(*d); ctx.fill(); ctx.restore()
+
+
+def _rig_torso_accessory(ctx, kind, col, cx_f, tw_half, is_profile, t):
+    """Chest/back accessories in torso-local coords; callers clip to the torso where needed."""
+    d = kl.lerp_rgb(col, (0, 0, 0), 0.22)
+    l = kl.lerp_rgb(col, (1, 1, 1), 0.2)
+    ctx.save()
+    kl.round_rect(ctx, -tw_half, -60, tw_half * 2.0, 64, 17); ctx.clip()
+    if kind == "lanyard_badge":
+        ctx.set_source_rgb(*col)
+        ctx.move_to(cx_f - 7, -60); ctx.line_to(cx_f + 1, -31); ctx.line_to(cx_f + 3.2, -31); ctx.line_to(cx_f - 3.5, -60); ctx.close_path(); ctx.fill()
+        ctx.move_to(cx_f + 7, -60); ctx.line_to(cx_f + 1.6, -31); ctx.line_to(cx_f - 0.6, -31); ctx.line_to(cx_f + 3.5, -60); ctx.close_path(); ctx.fill()
+        kl.round_rect(ctx, cx_f - 5, -32, 10, 13, 2.2); ctx.set_source_rgb(0.97, 0.97, 0.99); ctx.fill()
+        kl.round_rect(ctx, cx_f - 5, -32, 10, 4, 2.0); ctx.set_source_rgb(*d); ctx.fill()
+        ctx.arc(cx_f, -25, 2.1, 0, math.tau); ctx.set_source_rgb(*l); ctx.fill()
+    elif kind == "backpack_straps":
+        for sx_ in ((cx_f - 11.5, 5.0), (cx_f + 4.5, 5.0)) if not is_profile else ((cx_f - 10.5, 5.5),):
+            g = cairo.LinearGradient(sx_[0], 0, sx_[0] + sx_[1], 0)
+            g.add_color_stop_rgb(0.0, *l); g.add_color_stop_rgb(1.0, *d)
+            kl.round_rect(ctx, sx_[0], -62, sx_[1], 50, 2.2); ctx.set_source(g); ctx.fill()
+            kl.round_rect(ctx, sx_[0] - 0.5, -26, sx_[1] + 1, 4.2, 1.2); ctx.set_source_rgb(0.85, 0.87, 0.92); ctx.fill()
+    elif kind == "stethoscope":
+        ctx.set_source_rgb(*col); ctx.set_line_width(2.4); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+        ctx.move_to(cx_f - 8, -61); ctx.curve_to(cx_f - 10, -42, cx_f - 3, -30, cx_f + 1, -30); ctx.stroke()
+        ctx.move_to(cx_f + 9, -61); ctx.curve_to(cx_f + 10, -42, cx_f + 5, -30, cx_f + 1, -30); ctx.stroke()
+        ctx.arc(cx_f + 1, -27.5, 4.0, 0, math.tau); ctx.set_source_rgb(0.80, 0.84, 0.90); ctx.fill()
+        ctx.arc(cx_f + 0.2, -28.3, 1.6, 0, math.tau); ctx.set_source_rgba(1, 1, 1, 0.7); ctx.fill()
+    elif kind == "crossbody_bag":
+        ctx.set_source_rgb(*d)
+        ctx.move_to(cx_f - 12, -60); ctx.line_to(cx_f - 6, -60); ctx.line_to(cx_f + 17, -4); ctx.line_to(cx_f + 11, -4); ctx.close_path(); ctx.fill()
+        ctx.set_source_rgba(*l, 0.35); ctx.set_line_width(1.2)
+        ctx.move_to(cx_f - 9, -58); ctx.line_to(cx_f + 14, -6); ctx.stroke()
+    ctx.restore()
+    if kind == "crossbody_bag":
+        g = cairo.LinearGradient(cx_f + 6, -22, cx_f + 20, 0)
+        g.add_color_stop_rgb(0.0, *col); g.add_color_stop_rgb(1.0, *d)
+        kl.round_rect(ctx, cx_f + 4, -18, 17, 18, 4.0); ctx.set_source(g); ctx.fill()
+        ctx.move_to(cx_f + 4, -12); ctx.curve_to(cx_f + 9, -9, cx_f + 16, -9, cx_f + 21, -12); ctx.line_to(cx_f + 21, -18); ctx.line_to(cx_f + 4, -18); ctx.close_path()
+        ctx.set_source_rgb(*d); ctx.fill()
+        ctx.arc(cx_f + 12.5, -11, 1.8, 0, math.tau); ctx.set_source_rgb(*kl.hex_rgb("#F5B841")); ctx.fill()
+    elif kind == "backpack_straps" and is_profile:
+        g = cairo.LinearGradient(-tw_half - 11, -48, -tw_half, -20)
+        g.add_color_stop_rgb(0.0, *d); g.add_color_stop_rgb(1.0, *col)
+        kl.round_rect(ctx, -tw_half - 10, -52, 15, 40, 6.5); ctx.set_source(g); ctx.fill()
+        kl.round_rect(ctx, -tw_half - 7.5, -30, 9, 11, 3.0); ctx.set_source_rgb(*d); ctx.fill()
+
+
+def _rig_outfit_detail(ctx, outfit, shirt, dark, cuff, pants, cx_f, tw_half, is_profile):
+    """Torso-local outfit detail; the caller has already clipped to the torso capsule."""
+    white = (0.97, 0.97, 0.99)
+    if outfit == "lab_coat":
+        ctx.set_source_rgb(*kl.lerp_rgb(cuff, (1, 1, 1), 0.25)); ctx.rectangle(cx_f - 5, -60, 10, 60); ctx.fill()
+        ctx.move_to(cx_f - 9, -60); ctx.line_to(cx_f - 1, -30); ctx.line_to(cx_f - 5, -60); ctx.close_path(); ctx.set_source_rgb(*dark); ctx.fill()
+        ctx.move_to(cx_f + 11, -60); ctx.line_to(cx_f + 3, -30); ctx.line_to(cx_f + 7, -60); ctx.close_path(); ctx.fill()
+        kl.round_rect(ctx, cx_f + 7, -32, 9, 11, 2.0); ctx.set_source_rgba(0, 0, 0, 0.10); ctx.fill()
+        ctx.set_source_rgb(*kl.hex_rgb("#38BDF8")); ctx.rectangle(cx_f + 10, -35, 1.8, 6); ctx.fill()
+    elif outfit == "kurta":
+        ctx.set_source_rgb(*cuff); kl.round_rect(ctx, cx_f - 9, -62, 18, 7, 3.0); ctx.fill()
+        ctx.set_source_rgba(1, 0.96, 0.85, 0.85); ctx.set_line_width(2.0)
+        ctx.move_to(cx_f, -56); ctx.line_to(cx_f, -22); ctx.stroke()
+        ctx.set_source_rgb(*kl.hex_rgb("#F5D58A"))
+        for by_ in (-48, -40, -32):
+            ctx.arc(cx_f, by_, 1.7, 0, math.tau); ctx.fill()
+        ctx.set_source_rgba(1, 0.96, 0.85, 0.5); ctx.rectangle(-tw_half - 1, -9, tw_half * 2.0 + 2, 3.0); ctx.fill()
+    elif outfit == "raincoat":
+        ctx.set_source_rgba(0, 0, 0, 0.14); kl.round_rect(ctx, cx_f - 10, -62, 20, 12, 5); ctx.fill()
+        ctx.set_source_rgba(1, 1, 1, 0.45); ctx.set_line_width(1.8)
+        ctx.move_to(cx_f, -52); ctx.line_to(cx_f, 2); ctx.stroke()
+        ctx.set_source_rgb(*cuff)
+        for by_ in (-40, -26, -12):
+            kl.round_rect(ctx, cx_f + 1.5, by_, 8, 3.4, 1.6); ctx.fill()
+        ctx.set_source_rgba(1, 1, 1, 0.20); ctx.set_line_width(2.4); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+        ctx.move_to(cx_f + 12, -50); ctx.line_to(cx_f + 6, -22); ctx.stroke()
+    elif outfit == "overalls":
+        ctx.set_source_rgb(*pants)
+        kl.round_rect(ctx, cx_f - 12, -42, 24, 48, 4); ctx.fill()
+        ctx.rectangle(cx_f - 12, -62, 4.5, 22); ctx.fill()
+        ctx.rectangle(cx_f + 7.5, -62, 4.5, 22); ctx.fill()
+        ctx.set_source_rgba(1, 1, 1, 0.12); kl.round_rect(ctx, cx_f - 12, -42, 24, 8, 3); ctx.fill()
+        ctx.set_source_rgb(*kl.hex_rgb("#F5B841"))
+        ctx.arc(cx_f - 10, -40, 1.7, 0, math.tau); ctx.arc(cx_f + 10, -40, 1.7, 0, math.tau); ctx.fill()
+        ctx.set_source_rgba(0, 0, 0, 0.14); kl.round_rect(ctx, cx_f - 6, -30, 12, 9, 2.5); ctx.fill()
+    elif outfit == "jersey":
+        ctx.set_source_rgb(*cuff)
+        ctx.move_to(cx_f - 8, -60); ctx.line_to(cx_f + 1, -45); ctx.line_to(cx_f + 10, -60); ctx.line_to(cx_f + 6.5, -60); ctx.line_to(cx_f + 1, -50.5); ctx.line_to(cx_f - 4.5, -60); ctx.close_path(); ctx.fill()
+        ctx.rectangle(-tw_half - 1, -9, tw_half * 2.0 + 2, 4.0); ctx.fill()
+        ctx.set_source_rgba(1, 1, 1, 0.55)
+        ctx.rectangle(cx_f - 5, -40, 3.2, 14); ctx.rectangle(cx_f - 1.5, -40, 7, 3.2); ctx.rectangle(cx_f + 3.4, -40, 3.2, 14); ctx.rectangle(cx_f - 1.5, -29.5, 7, 3.2); ctx.fill()
+    elif outfit == "varsity_jacket":
+        ctx.set_source_rgb(*cuff); ctx.rectangle(-tw_half - 1, -60, tw_half * 2.0 + 2, 6); ctx.fill()
+        ctx.rectangle(-tw_half - 1, -5, tw_half * 2.0 + 2, 9); ctx.fill()
+        ctx.set_source_rgba(1, 1, 1, 0.6); ctx.set_line_width(1.8)
+        ctx.move_to(cx_f, -54); ctx.line_to(cx_f, -5); ctx.stroke()
+        ctx.set_source_rgb(*white)
+        for by_ in (-44, -34, -24, -14):
+            ctx.arc(cx_f + 4.5, by_, 1.6, 0, math.tau); ctx.fill()
+        ctx.set_source_rgb(*kl.hex_rgb("#F5B841")); ctx.arc(cx_f + 11, -38, 5.5, 0, math.tau); ctx.fill()
+        ctx.set_source_rgba(0, 0, 0, 0.18); ctx.arc(cx_f + 11, -38, 2.4, 0, math.tau); ctx.fill()
+    elif outfit == "polo":
+        ctx.move_to(cx_f - 9, -62); ctx.line_to(cx_f - 1, -50); ctx.line_to(cx_f + 1, -58); ctx.close_path(); ctx.set_source_rgb(*kl.lerp_rgb(shirt, (1, 1, 1), 0.22)); ctx.fill()
+        ctx.move_to(cx_f + 11, -62); ctx.line_to(cx_f + 3, -50); ctx.line_to(cx_f + 1, -58); ctx.close_path(); ctx.fill()
+        ctx.set_source_rgba(1, 1, 1, 0.55); ctx.set_line_width(1.8)
+        ctx.move_to(cx_f + 1, -52); ctx.line_to(cx_f + 1, -38); ctx.stroke()
+        ctx.set_source_rgb(*dark); ctx.arc(cx_f + 1, -47, 1.3, 0, math.tau); ctx.arc(cx_f + 1, -41, 1.3, 0, math.tau); ctx.fill()
+    elif outfit == "puffer_vest":
+        ctx.set_source_rgb(*dark); ctx.rectangle(-tw_half - 1, -60, tw_half * 2.0 + 2, 5); ctx.fill()
+        ctx.set_source_rgba(0, 0, 0, 0.12)
+        for sy_ in (-46, -35, -24, -13, -2):
+            ctx.rectangle(-tw_half - 1, sy_, tw_half * 2.0 + 2, 1.6); ctx.fill()
+        ctx.set_source_rgba(1, 1, 1, 0.16)
+        for sy_ in (-48, -37, -26, -15):
+            ctx.rectangle(-tw_half - 1, sy_, tw_half * 2.0 + 2, 1.4); ctx.fill()
+        ctx.set_source_rgba(1, 1, 1, 0.5); ctx.set_line_width(1.8)
+        ctx.move_to(cx_f, -56); ctx.line_to(cx_f, 2); ctx.stroke()
+    elif outfit == "chef_coat":
+        ctx.set_source_rgb(*white); ctx.move_to(cx_f - 8, -60); ctx.line_to(cx_f + 6, -8); ctx.line_to(cx_f + 14, -8); ctx.line_to(cx_f + 10, -60); ctx.close_path(); ctx.fill()
+        ctx.set_source_rgba(0, 0, 0, 0.10); ctx.set_line_width(1.6)
+        ctx.move_to(cx_f - 8, -60); ctx.line_to(cx_f + 6, -8); ctx.stroke()
+        ctx.set_source_rgb(*cuff)
+        for by_, bx_ in ((-46, -2.5), (-36, 0.2), (-26, 2.9), (-16, 5.6)):
+            ctx.arc(cx_f + bx_ + 1, by_, 2.0, 0, math.tau); ctx.arc(cx_f + bx_ + 8, by_, 2.0, 0, math.tau); ctx.fill()
+    elif outfit == "scrubs":
+        ctx.move_to(cx_f - 8, -60); ctx.line_to(cx_f + 1, -42); ctx.line_to(cx_f + 10, -60); ctx.close_path(); ctx.set_source_rgb(*kl.lerp_rgb(cuff, (1, 1, 1), 0.35)); ctx.fill()
+        kl.round_rect(ctx, cx_f + 6, -30, 10, 11, 2.4); ctx.set_source_rgba(0, 0, 0, 0.13); ctx.fill()
+        ctx.set_source_rgba(1, 1, 1, 0.45); ctx.set_line_width(1.5)
+        ctx.move_to(cx_f + 6, -30); ctx.line_to(cx_f + 16, -30); ctx.stroke()
+
+
 def draw_studio_character(
     ctx, cx, ground_y, role, action, expr, t, beat,
     facing=1, scale=1.0, mouth_open=0.0, seated=False,
@@ -354,6 +748,9 @@ def draw_studio_character(
         skin = (min(1.0, skin[0] + 0.025), skin[1], max(0.0, skin[2] - 0.015))
         skin_shade = (min(1.0, skin_shade[0] + 0.020), skin_shade[1], max(0.0, skin_shade[2] - 0.012))
     outfit = pr.get("outfit", "knit")
+    if pr.get("headwear") in HEADWEAR_ALIASES and pr.get("accessory", "none") == "none":
+        pr = dict(pr, accessory=HEADWEAR_ALIASES[pr["headwear"]],
+                  acc_color=pr.get("headwear_color", pr.get("acc_color", "#F8FAFC")))
 
     # v15.2 DEDICATED TRUE REAR-VIEW ANATOMY (back_view=True):
     # Symmetrical rear-facing heels, natural left/right shoulders & arms, clean back torso, wind-swept back hair!
@@ -769,6 +1166,8 @@ def draw_studio_character(
         ctx.move_to(cx_f + 8, -58); ctx.line_to(cx_f + 8, -44); ctx.stroke()
     elif outfit == "turtleneck":
         kl.round_rect(ctx, cx_f - 9, -62, 18, 12, 4); ctx.set_source_rgb(*dark); ctx.fill()
+    elif outfit in NEW_OUTFITS:
+        _rig_outfit_detail(ctx, outfit, shirt, dark, cuff, pants, cx_f, tw_half, is_profile)
     else:
         ctx.arc(cx_f, -56, 10, 0.15, math.pi - 0.15)
         ctx.set_source_rgba(1, 0.96, 0.88, 0.55); ctx.set_line_width(3.0); ctx.stroke()
@@ -839,6 +1238,9 @@ def draw_studio_character(
         ctx.set_source_rgba(*hj_d, 0.45); ctx.set_line_width(2.0)
         ctx.move_to(-tw_half + 4, -52); ctx.curve_to(cx_f - 4, -40, cx_f + 4, -38, cx_f + 10, -44); ctx.stroke()
 
+    if acc in NEW_ACCESSORIES and acc != "earrings_small" and not back_view:
+        _rig_torso_accessory(ctx, acc, acc_col, cx_f, tw_half, is_profile, t)
+
     rim_a = 0.42 + 0.38 * kl.clamp(dark_bg, 0.0, 1.0)
     rim_w = 2.6 + 1.2 * kl.clamp(dark_bg, 0.0, 1.0)
     ctx.set_source_rgba(*rim_col, rim_a); ctx.set_line_width(rim_w)
@@ -886,6 +1288,8 @@ def draw_studio_character(
     elif hair_style == "spiky_neat":
         ctx.move_to(-16, -16); ctx.line_to(-8, -33); ctx.line_to(2, -25); ctx.line_to(11, -34); ctx.line_to(18, -22); ctx.line_to(22, -12); ctx.close_path()
         ctx.set_source_rgb(*hair); ctx.fill()
+    elif hair_style in NEW_HAIR_STYLES:
+        _rig_hair_back(ctx, hair_style, hair, t, kl.clamp(vel_x * facing * 0.0022 + wind_gust * 0.45, -0.55, 0.55) * 6.0)
 
     # Ear
     ctx.arc(-21, 3, 5.8, 0, math.tau); ctx.set_source_rgb(*skin_shade); ctx.fill()
@@ -909,6 +1313,8 @@ def draw_studio_character(
     ctx.arc(0, 0, 26.5, 0, math.tau); ctx.clip()
     if hair_style == "buzz_clean":
         ctx.arc(-2, -26.5, 23.0, 0, math.tau); ctx.set_source_rgb(*hair); ctx.fill()
+    elif hair_style in NEW_HAIR_STYLES:
+        _rig_hair_front(ctx, hair_style, hair, skin)
     else:
         ctx.arc(-6, -23.5, 23.5, 0, math.tau); ctx.set_source_rgb(*hair); ctx.fill()
         ctx.arc(14, -24.5, 14.5, 0, math.tau); ctx.fill()
@@ -918,6 +1324,8 @@ def draw_studio_character(
         ctx.set_source_rgba(0.08, 0.05, 0.14, 0.14)
         ctx.arc(-18, 4, 21.0, 0, math.tau); ctx.fill()
     ctx.restore()
+    if hair_style in NEW_HAIR_STYLES:
+        _rig_hair_over(ctx, hair_style, hair)
 
     if back_view:
         # v15.2 Living Back-View / Rear Horizon Head: wind-swept hair strands + subtle companion glance + warm rim!
@@ -927,7 +1335,7 @@ def draw_studio_character(
         # Back-of-head crown
         ctx.arc(glance_x * 0.4, -1.5, 26.2, 0, math.tau); ctx.fill()
         # Flowing wind-swept hair tail for long/bob/wavy styles
-        if hair_style in ("wavy_long", "bob", "ponytail", "bun"):
+        if hair_style in ("wavy_long", "bob", "ponytail", "bun") or hair_style in LONG_NEW_HAIR:
             ctx.move_to(-22, 4)
             ctx.curve_to(-24 + sway_h * 0.4, 22, -14 + sway_h, 36, 4 + sway_h * 0.9, 34)
             ctx.curve_to(18 + sway_h * 0.5, 32, 24 + sway_h * 0.2, 16, 22, 2)
@@ -1151,6 +1559,10 @@ def draw_studio_character(
         ctx.curve_to(-10.5, sw_y, -10.5, sw_y + 5.5, -14, sw_y + 5.5)
         ctx.curve_to(-17.5, sw_y + 5.5, -17.5, sw_y, -14, sw_y - 5.5); ctx.fill()
 
+    if pr.get("facial_hair") in NEW_FACIAL_HAIR:
+        _rig_facial_hair(ctx, pr["facial_hair"], kl.hex_rgb(pr.get("facial_hair_color", pr["hair"])),
+                         12.5 if is_profile else 9.0, 11.5, skin_shade)
+
     # v10.3 Sculpted Kurzgesagt Character Accessories (layered fabric shading, natural fit — ZERO basic flat blobs!)
     acc_d = kl.lerp_rgb(acc_col, (0, 0, 0), 0.20)
     acc_l = kl.lerp_rgb(acc_col, (1, 1, 1), 0.18)
@@ -1211,6 +1623,12 @@ def draw_studio_character(
         ctx.set_source_rgb(*kl.hex_rgb("#FFD166")); ctx.set_line_width(2.0)
         ctx.arc(-20.5, 10.5, 3.6, 0, math.tau); ctx.stroke()
         ctx.arc(-19.5, 9.0, 1.1, 0, math.tau); ctx.set_source_rgb(1, 1, 1); ctx.fill()
+    elif acc == "earrings_small":
+        ctx.arc(-20.0, 9.6, 2.0, 0, math.tau); ctx.set_source_rgb(*acc_col); ctx.fill()
+        ctx.arc(-20.5, 9.0, 0.7, 0, math.tau); ctx.set_source_rgba(1, 1, 1, 0.85); ctx.fill()
+    if pr.get("headwear") in NEW_HEADWEAR:
+        hw_k = pr["headwear"]
+        _rig_headwear(ctx, hw_k, kl.hex_rgb(pr.get("headwear_color", HEADWEAR_DEFAULT_COLOR[hw_k])), t)
 
     ctx.restore()  # End Head
 
