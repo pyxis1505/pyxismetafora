@@ -1,6 +1,6 @@
 # Katalog PyxisMetafora v17.0.0
 
-Dibuat otomatis oleh `scripts/catalog.py --write` (394 item). Jangan diedit manual.
+Dibuat otomatis oleh `scripts/catalog.py --write` (773 item). Jangan diedit manual.
 Pakai nama persis di kolom **nama** dalam `story.json`. Detail parameter lengkap ada di `references/catalog.json`.
 
 | Bagian | Jumlah |
@@ -12,6 +12,15 @@ Pakai nama persis di kolom **nama** dalam `story.json`. Detail parameter lengkap
 | Preset karakter siap pakai (story: characters.*.preset) | 39 |
 | Gerakan kamera (story: scene.camera_moves) | 26 |
 | Transisi baru (story: scene.transition_in.kind) | 23 |
+| Kendaraan sehari-hari (story: scene.set_props) | 24 |
+| Perabot jalan & kehidupan kampung/kota (story: scene.set_props) | 25 |
+| Tanaman & alam (story: scene.set_props) | 25 |
+| Makanan & minuman (story: scene.set_props) | 34 |
+| Perabot & peralatan rumah (story: scene.set_props) | 36 |
+| Layar HP / UI / teks kinetik (story: scene.ui_cues) | 42 |
+| Aktivitas harian karakter (story: scene.set_props[].action) | 42 |
+| Suara foley sehari-hari (story: foley_cues) | 56 |
+| Bank skenario kehidupan nyata (ide episode lengkap) | 53 |
 | Interior bawaan (scene.room) | 9 |
 | Eksterior bawaan (scene.world) | 6 |
 | Transisi bawaan (transition_in.kind) | 8 |
@@ -20,7 +29,7 @@ Pakai nama persis di kolom **nama** dalam `story.json`. Detail parameter lengkap
 | Mikro-gestur (scene.micro_gesture.kind) | 16 |
 | Preset postur (lines[].posture) | 24 |
 | Preset karakter bawaan rig (role) | 20 |
-| Siklus aksi tubuh (action_pose_solver) | 9 |
+| Siklus aksi tubuh (action_pose_solver) | 51 |
 | Arena vertical_arena (story.arena) | 5 |
 | Mood pencahayaan (scene.mood) | 24 |
 | Cuaca (scene.weather) | 14 |
@@ -293,6 +302,388 @@ Pakai nama persis di kolom **nama** dalam `story.json`. Detail parameter lengkap
 | `trans.star_shape_wipe` | Bintang membesar dari tengah layar membuka adegan baru. | points=5, soft=0.1 |
 | `trans.zoom_through_blur` | Zoom menembus adegan lama lewat kabut emas hangat ke adegan baru. | zoom=1.9, haze=0.55 |
 
+## Kendaraan sehari-hari (story: scene.set_props) — `vehicle_library`
+
+| nama | deskripsi | parameter |
+|---|---|---|
+| `vehicle.airplane_far` | Pesawat penumpang jauh di langit dengan jejak awan tipis di belakangnya. | color=#90e0ef, t=0.0, scale=1.0 |
+| `vehicle.ambulance_generic` | Ambulans generik putih dengan simbol plus lembut dan lampu atap berkedip pelan. | color=#e2e8f0, travel, exhaust=1, t=0.0, scale=1.0 |
+| `vehicle.angkot_minibus` | Angkot minibus umum dengan jendela deret dan garis hias tanpa tulisan. | color=#3c84ba, travel, exhaust=1, t=0.0, scale=1.0 |
+| `vehicle.bajaj_three_wheeler` | Kendaraan roda tiga bergaya bajaj dengan kabin tertutup dan roda tunggal di depan. | color=#d58a1b, travel, exhaust=1, t=0.0, scale=1.0 |
+| `vehicle.becak` | Becak dengan kabin penumpang di depan, atap kanopi, dan pengayuh di belakang. | color=#d58a1b, travel, t=0.0, scale=1.0 |
+| `vehicle.bicycle_city_basket` | Sepeda kota step-through dengan keranjang depan dan boncengan belakang. | color=#fb7185, travel, t=0.0, scale=1.0 |
+| `vehicle.car_hatchback` | Mobil hatchback kecil serbaguna untuk keluarga atau kantor. | color=#fb7185, travel, exhaust=1, t=0.0, scale=1.0 |
+| `vehicle.city_bus` | Bus kota panjang dengan jendela lebar, pintu, dan lampu depan. | color=#22b89b, travel, exhaust=1, t=0.0, scale=1.0 |
+| `vehicle.commuter_train_car` | Gerbong kereta komuter dengan jendela deret, pintu, dan AC atap; bogie berputar. | color=#3c84ba, travel, t=0.0, scale=1.0 |
+| `vehicle.delivery_van` | Van boks pengantar paket polos dengan kabin pengemudi dan pintu geser. | color=#fef3c7, travel, exhaust=1, t=0.0, scale=1.0 |
+| `vehicle.ferry_small` | Kapal feri kecil dengan dua dek, jendela deret, cerobong berasap, dan lambung biru. | color=#e2e8f0, travel, t=0.0, scale=1.0 |
+| `vehicle.garbage_truck` | Truk sampah dengan bak pemadat dan kabin pengemudi untuk petugas kebersihan. | color=#22b89b, travel, exhaust=1, t=0.0, scale=1.0 |
+| `vehicle.gerobak_food_cart` | Gerobak pedagang dorong dengan atap terpal, lampu gantung, dan uap makanan. | color=#b27044, travel, t=0.0, scale=1.0 |
+| `vehicle.helicopter_far` | Helikopter jauh dengan baling-baling berputar tipis dan ekor kecil. | color=#fb7185, t=0.0, scale=1.0 |
+| `vehicle.kick_scooter` | Skuter dorong anak-anak dengan stang tinggi dan dua roda kecil. | color=#fb7185, travel, t=0.0, scale=1.0 |
+| `vehicle.motor_bebek` | Motor bebek klasik dengan tangki dan jok panjang; cocok untuk boncengan. | color=#c44555, travel, exhaust=1, t=0.0, scale=1.0 |
+| `vehicle.motor_scooter` | Motor matic sehari-hari: roda berputar sesuai jarak, lampu bisa mati, knalpot berasap. | color=#d1884e, travel, exhaust=1, t=0.0, scale=1.0 |
+| `vehicle.ojek_helmet_hook` | Motor ojek dengan helm cadangan tergantung di stang dan besi pegangan boncengan. | color=#318570, travel, exhaust=1, t=0.0, scale=1.0 |
+| `vehicle.perahu_fishing_boat` | Perahu nelayan bercadik yang mengayun lembut di atas air dengan bendera kecil. | color=#d1884e, travel, t=0.0, scale=1.0 |
+| `vehicle.pickup_truck_vegetables` | Mobil bak terbuka pengangkut sayur dan buah ke pasar dengan terpal tipis. | color=#318570, travel, exhaust=1, t=0.0, scale=1.0 |
+| `vehicle.school_bus_small` | Bus sekolah kecil berwarna kuning dengan jendela anak-anak dan pintu depan. | color=#ffb703, travel, exhaust=1, t=0.0, scale=1.0 |
+| `vehicle.skateboard` | Papan skate dengan empat roda kecil yang berputar sesuai jarak. | color=#22b89b, travel, t=0.0, scale=1.0 |
+| `vehicle.taxi_sedan_generic` | Taksi sedan generik berwarna cerah dengan lampu atap polos tanpa tulisan. | color=#fbbf24, travel, exhaust=1, t=0.0, scale=1.0 |
+| `vehicle.wheelchair` | Kursi roda kosong dengan roda besar dan pegangan dorong, digambar dengan hormat. | color=#3c84ba, travel, t=0.0, scale=1.0 |
+
+## Perabot jalan & kehidupan kampung/kota (story: scene.set_props) — `street_library`
+
+| nama | deskripsi | parameter |
+|---|---|---|
+| `street.atm_booth_generic` | Bilik ATM generik dengan layar menyala lembut, tanpa logo atau tulisan. | color=#3c84ba, state=on, t=0.0, scale=1.0 |
+| `street.bench_park` | Bangku taman kayu bersandaran dengan kaki besi melengkung. | color=#b27044, t=0.0, scale=1.0 |
+| `street.billboard_blank` | Baliho kosong bergradasi lembut di atas dua tiang baja, siap diisi gambar nanti. | color=#7dd3fc, t=0.0, scale=1.0 |
+| `street.bollard_post_row` | Deretan tiang pembatas trotoar pendek bergaris warna dengan kilau tipis. | color=#fbbf24, t=0.0, scale=1.0 |
+| `street.bus_stop_shelter` | Halte bus beratap dengan bangku panjang dan panel info kosong bergradasi lembut. | color=#22b89b, t=0.0, scale=1.0 |
+| `street.clothesline_with_laundry` | Tali jemuran di antara dua tiang dengan baju-baju warna lembut yang berayun mengikuti angin. | color=#fb7185, t=0.0, scale=1.0 |
+| `street.fire_hydrant` | Hidran pemadam kebakaran pendek berkepala bulat dan dua nozel samping. | color=#c44555, t=0.0, scale=1.0 |
+| `street.flag_pole` | Tiang bendera dengan kain warna-warni generik yang berkibar mulus dan bola emas di puncak. | color=#c44555, t=0.0, scale=1.0 |
+| `street.food_stall_tenda` | Tenda warung pasar malam dengan kain bergaris, meja saji, uap, dan untaian lampu berkelip. | color=#fbbf24, t=0.0, scale=1.0 |
+| `street.gate_kampung_arch` | Gapura kampung berhias dengan spanduk kosong, lampu-lampu kecil, dan bendera segitiga warna-warni. | color=#c44555, t=0.0, scale=1.0 |
+| `street.mailbox_post` | Kotak surat berdiri di tiang kayu dengan bendera kecil yang berayun pelan. | color=#c44555, t=0.0, scale=1.0 |
+| `street.motor_parking_row` | Deretan petak parkir motor bergaris putih dengan tiang meteran parkir kecil di ujungnya. | color=#3c84ba, t=0.0, scale=1.0 |
+| `street.pos_ronda_hut` | Pos ronda kampung panggung kecil beratap genteng dengan bangku bambu dan kentongan menggantung. | color=#d1884e, t=0.0, scale=1.0 |
+| `street.power_pole_with_wires` | Tiang listrik dengan palang, isolator, dan kabel tipis yang melengkung ke kiri-kanan. | color=#b27044, t=0.0, scale=1.0 |
+| `street.road_sign_generic` | Rambu bundar generik bergambar panah tebal tanpa huruf, di tiang abu-abu. | color=#3c84ba, t=0.0, scale=1.0 |
+| `street.shop_rolling_door` | Toko ruko dengan pintu rolling bergaris; progress 0 tertutup, 1 terbuka dan terlihat isi toko. | color=#5b697a, progress=0.0, t=0.0, scale=1.0 |
+| `street.speed_bump_and_cones` | Polisi tidur bergaris kuning-gelap dengan dua kerucut lalu lintas oranye di kiri-kanan. | color=#d58a1b, t=0.0, scale=1.0 |
+| `street.street_lamp_classic` | Lampu jalan klasik berlengan melengkung dengan lentera hangat yang berkedip halus. | color=#fbbf24, state=on, t=0.0, scale=1.0 |
+| `street.street_lamp_modern` | Lampu jalan modern berlengan lurus dengan kepala LED datar dan kerucut cahaya. | color=#fef3c7, state=on, t=0.0, scale=1.0 |
+| `street.street_vendor_umbrella` | Payung besar pedagang kaki lima dengan meja kecil, keranjang buah, dan tepi payung bergoyang. | color=#fb7185, t=0.0, scale=1.0 |
+| `street.traffic_light` | Lampu lalu lintas tiang tunggal; state red/yellow/green atau cycle untuk siklus otomatis. | state=cycle, t=0.0, scale=1.0 |
+| `street.trash_bins_set` | Tiga tempat sampah pilah (hijau, biru, kuning) berjajar dengan tutup dan kilau lembut. | color=#22b89b, t=0.0, scale=1.0 |
+| `street.warung_kiosk_front` | Warung kecil beratap terpal bergaris dengan toples jajanan dan renteng sachet warna-warni tanpa merek. | color=#c44555, t=0.0, scale=1.0 |
+| `street.water_tower_tank` | Tandon air di atas menara besi dengan tangga, tutup, dan kilau silinder. | color=#3c84ba, t=0.0, scale=1.0 |
+| `street.zebra_crossing_strip` | Strip zebra cross di aspal gelap, dilihat dari samping jalan. | color=#e2e8f0, t=0.0, scale=1.0 |
+
+## Tanaman & alam (story: scene.set_props) — `nature_library`
+
+| nama | deskripsi | parameter |
+|---|---|---|
+| `nature.bamboo_cluster` | Rumpun bambu berruas dengan daun-daun runcing yang bergoyang pelan tertiup angin. | color=#318570, wind=1.0, t=0.0, scale=1.0 |
+| `nature.banana_tree` | Pohon pisang berdaun lebar sobek-sobek dengan jantung ungu dan sesisir pisang menggantung. | color=#10b981, wind=1.0, t=0.0, scale=1.0 |
+| `nature.beehive_tree_branch` | Dahan pohon dengan sarang lebah menggantung dan beberapa lebah terbang melingkar halus. | color=#fbbf24, wind=1.0, t=0.0, scale=1.0 |
+| `nature.boulder_mossy` | Batu besar berlumut hijau di bagian atas dengan retakan halus dan rumput kecil di kaki. | color=#6c7b90, t=0.0, scale=1.0 |
+| `nature.cactus_pot_desert` | Kaktus bertangan dua dalam pot tanah liat dengan bunga kecil di pucuknya. | color=#318570, wind=0.3, t=0.0, scale=1.0 |
+| `nature.cherry_blossom_tree` | Pohon sakura berbatang gelap dengan awan bunga merah muda dan kelopak yang jatuh berulang mulus. | color=#ff8fa3, wind=1.0, t=0.0, scale=1.0 |
+| `nature.coconut_palm` | Pohon kelapa tinggi melengkung dengan pelepah berayun dan sekumpulan kelapa muda. | color=#318570, wind=1.0, t=0.0, scale=1.0 |
+| `nature.corn_stalks` | Rumpun batang jagung tinggi berdaun panjang melengkung dengan tongkol kuning di tengah batang. | color=#318570, wind=1.0, t=0.0, scale=1.0 |
+| `nature.fallen_leaves_pile` | Tumpukan daun gugur oranye-cokelat dengan beberapa daun yang beterbangan pelan tertiup angin. | color=#d58a1b, wind=1.0, t=0.0, scale=1.0 |
+| `nature.flower_bed_mixed` | Bedeng bunga campuran dengan tanah gembur dan bunga aneka warna lembut yang bergoyang pelan. | color=#ff8fa3, wind=1.0, t=0.0, scale=1.0 |
+| `nature.flower_bush_hibiscus` | Semak kembang sepatu rimbun dengan bunga merah muda besar berputik kuning yang bergoyang. | color=#ff6b8b, wind=1.0, t=0.0, scale=1.0 |
+| `nature.frangipani_tree` | Pohon kamboja berbatang berkelok dengan daun lonjong dan bunga putih-merah muda berpusat kuning. | color=#318570, wind=1.0, t=0.0, scale=1.0 |
+| `nature.grass_tufts` | Beberapa rumpun rumput lembut yang meliuk ke arah angin dengan nuansa hijau cerah. | color=#a3e635, wind=1.0, t=0.0, scale=1.0 |
+| `nature.lotus_pond_leaves` | Kolam kecil dengan daun teratai bundar dan dua bunga merah muda yang mengapung dan berayun. | color=#ff8fa3, wind=1.0, t=0.0, scale=1.0 |
+| `nature.mango_tree_fruiting` | Pohon mangga rindang berbuah, dengan buah kuning-oranye yang bergoyang di antara daun. | color=#318570, wind=1.0, t=0.0, scale=1.0 |
+| `nature.moon_and_stars_cluster` | Bulan sabit bercahaya lembut dikelilingi bintang yang berkelap-kelip bergantian. | color=#fef3c7, t=0.0, scale=1.0 |
+| `nature.mushroom_cluster` | Segerombol jamur berbintik krem, topi merah-merah muda dan batang pucat di atas rumput lembap. | color=#c44555, t=0.0, scale=1.0 |
+| `nature.pine_tree` | Pohon pinus bertingkat kerucut dengan sisi terang di kiri dan bayangan hijau tua di kanan. | color=#0d4a42, wind=1.0, t=0.0, scale=1.0 |
+| `nature.rain_tree_large` | Pohon trembesi besar berkanopi payung lebar yang meneduhi halaman atau jalan kampung. | color=#318570, wind=1.0, t=0.0, scale=1.0 |
+| `nature.rainbow_arc` | Pelangi melengkung lembut dengan tujuh pita transparan yang menyala perlahan. | color=#fb7185, t=0.0, scale=1.0 |
+| `nature.rice_plants_row` | Barisan padi di sawah; progress 0 hijau muda tegak, 1 menguning dengan bulir menunduk siap panen. | color=#a3e635, wind=1.0, progress=0.0, t=0.0, scale=1.0 |
+| `nature.river_rocks` | Tumpukan batu sungai halus berbagai ukuran dengan sisi terang di atas dan bayangan lembut. | color=#957463, t=0.0, scale=1.0 |
+| `nature.small_waterfall_loop` | Air terjun kecil dari tebing batu dengan aliran putih-biru berulang mulus dan percikan di dasar. | color=#957463, t=0.0, scale=1.0 |
+| `nature.sunflower` | Bunga matahari tinggi berkelopak emas dan cakram cokelat yang bergoyang dan menunduk ringan. | color=#fbbf24, wind=1.0, t=0.0, scale=1.0 |
+| `nature.vines_hanging` | Sulur hijau menjuntai dari atas dengan daun-daun hati yang berayun dengan jeda berbeda. | color=#318570, wind=1.0, t=0.0, scale=1.0 |
+
+## Makanan & minuman (story: scene.set_props) — `food_library`
+
+| nama | deskripsi | parameter |
+|---|---|---|
+| `food.bakso_bowl` | Bakso kuah hangat: bola daging, mie, tahu, bawang goreng, dan uap. | t=0.0, scale=1.0, progress |
+| `food.birthday_cake_candles` | Kue ulang tahun dua tingkat dengan lilin menyala yang berkedip; state 'blown' = padam berasap. | state=lit, t=0.0, scale=1.0, progress |
+| `food.boba_milk_tea` | Boba milk tea: pearl hitam di dasar, teh susu krem, sedotan besar. | t=0.0, scale=1.0, progress |
+| `food.bread_and_jam` | Roti tawar berselai stroberi di piring, lengkap dengan stoples selai polos dan pisau. | t=0.0, scale=1.0, progress |
+| `food.bubur_ayam_bowl` | Bubur ayam hangat dengan suwiran ayam, cakwe, bawang goreng, dan daun bawang. | t=0.0, scale=1.0, progress |
+| `food.burger` | Burger berlapis: roti wijen, selada, tomat, keju, dan patty daging. | t=0.0, scale=1.0, progress |
+| `food.es_cendol_glass` | Es cendol: cendol hijau, santan, gula aren, dan serutan es. | t=0.0, scale=1.0, progress |
+| `food.es_kelapa_muda` | Es kelapa muda: kelapa hijau terbuka dengan sedotan, sendok, dan daging kelapa. | t=0.0, scale=1.0, progress |
+| `food.es_teh_glass` | Es teh manis dalam gelas tinggi: es batu bergoyang, embun mengalir. | t=0.0, scale=1.0, progress |
+| `food.fried_chicken_box` | Kotak kertas ayam goreng renyah dan kentang goreng, tanpa merek. | t=0.0, scale=1.0, progress |
+| `food.fruit_basket_tropical` | Keranjang buah tropis: rambutan, mangga, dan pisang segar. | t=0.0, scale=1.0, progress |
+| `food.gorengan_basket` | Keranjang gorengan hangat: bakwan, tempe, dan pisang goreng, plus cabai rawit. | t=0.0, scale=1.0, progress |
+| `food.instant_noodle_bowl` | Mi instan rebus polos dalam mangkuk, dengan telur dan sawi, masih mengepul. | t=0.0, scale=1.0, progress |
+| `food.jus_alpukat_glass` | Jus alpukat kental dengan saus cokelat, sedotan, dan busa tipis. | t=0.0, scale=1.0, progress |
+| `food.ketupat_pair` | Sepasang ketupat anyaman janur, siap menemani opor di hari raya. | t=0.0, scale=1.0, progress |
+| `food.kopi_sachet_cup` | Cangkir kopi sachet dengan bungkus sachet kosong tergeletak di samping. | t=0.0, scale=1.0, progress |
+| `food.kopi_tubruk_glass` | Kopi tubruk di gelas kecil dengan ampas di dasar, piring alas, dan uap. | t=0.0, scale=1.0, progress |
+| `food.kue_lapis_slices` | Irisan kue lapis berlapis merah muda dan putih di atas piring kecil. | t=0.0, scale=1.0, progress |
+| `food.martabak_box` | Kotak martabak manis terbuka, potongan bersusun dengan cokelat dan keju. | t=0.0, scale=1.0, progress |
+| `food.mie_ayam_bowl` | Semangkuk mie ayam: mie kuning, ayam kecap, sawi, dan taburan daun bawang. | t=0.0, scale=1.0, progress |
+| `food.nasi_bungkus_banana_leaf` | Nasi bungkus daun pisang terbuka: nasi, orek tempe, telur, dan sambal. | t=0.0, scale=1.0, progress |
+| `food.nasi_goreng_plate_with_egg` | Sepiring nasi goreng dengan telur mata sapi, irisan timun-tomat, dan kerupuk. | t=0.0, scale=1.0, progress |
+| `food.packed_lunch_rantang` | Rantang susun tiga: bekal makan siang dari rumah dengan gagang kawat. | t=0.0, scale=1.0, progress |
+| `food.pizza_slice` | Sepotong pizza keju dengan pepperoni, daun basil, dan keju yang menetes. | t=0.0, scale=1.0, progress |
+| `food.rendang_plate` | Piring nasi Padang: rendang daging, nasi putih, daun singkong, sambal hijau. | t=0.0, scale=1.0, progress |
+| `food.rice_cooker_scoop_bowl` | Semangkuk nasi putih panas dengan centong, uapnya terus mengepul. | t=0.0, scale=1.0, progress |
+| `food.sate_skewers_plate` | Sepiring sate ayam dengan bumbu kacang dan dua potong lontong. | t=0.0, scale=1.0, progress |
+| `food.snack_jars_toples` | Dua toples kue Lebaran berisi nastar, kastengel, dan putri salju. | t=0.0, scale=1.0, progress |
+| `food.soto_bowl` | Soto ayam kuah kuning dengan telur rebus, suwiran ayam, dan jeruk nipis. | t=0.0, scale=1.0, progress |
+| `food.street_corn_bakar` | Jagung bakar dengan kelobot, olesan mentega, dan jelaga bakaran. | t=0.0, scale=1.0, progress |
+| `food.teh_botol_style_bottle` | Botol kaca teh manis polos tanpa label, berembun dan dingin. | t=0.0, scale=1.0, progress |
+| `food.tempe_tahu_plate` | Piring tahu dan tempe goreng dengan cabai rawit dan sambal. | t=0.0, scale=1.0, progress |
+| `food.water_galon_glass` | Segelas air putih dari galon dengan gelembung kecil yang naik. | t=0.0, scale=1.0, progress |
+| `food.watermelon_slices` | Dua irisan semangka merah segar dengan biji hitam dan kulit hijau. | t=0.0, scale=1.0, progress |
+
+## Perabot & peralatan rumah (story: scene.set_props) — `furniture_library`
+
+| nama | deskripsi | parameter |
+|---|---|---|
+| `furniture.air_conditioner_wall` | AC dinding dengan lampu indikator dan garis angin dingin yang mengalir ke bawah. | t=0.0, scale=1.0, progress |
+| `furniture.armchair_reading` | Kursi baca empuk dengan sandaran tinggi, kaki kayu, dan selimut tipis. | t=0.0, scale=1.0, progress |
+| `furniture.bathroom_bucket_gayung` | Ember mandi plastik dengan gayung bergagang panjang, tetesan jatuh membuat riak. | t=0.0, scale=1.0, progress |
+| `furniture.bed_single_kos` | Kasur single ala kos dengan bantal dan selimut; state 'neat' rapi, 'messy' berantakan (progress 0..1 juga bisa). | state=neat, t=0.0, scale=1.0, progress |
+| `furniture.bookshelf_filled` | Rak buku tinggi berisi banyak buku berwarna dan beberapa pajangan kecil. | t=0.0, scale=1.0, progress |
+| `furniture.bunk_bed` | Ranjang tingkat dua dengan tangga, pagar atas, dan dua kasur berselimut. | t=0.0, scale=1.0, progress |
+| `furniture.calendar_wall_hanging` | Kalender dinding bergrid kosong (tanpa tanggal nyata); progress 0..1 menandai hari yang sudah dicoret. | t=0.0, scale=1.0, progress |
+| `furniture.ceiling_fan` | Kipas angin langit-langit tiga bilah dengan baling berputar; state 'off' diam. | t=0.0, scale=1.0, progress |
+| `furniture.clothes_rack_jemuran_indoor` | Jemuran lipat dalam ruangan berisi kaos, handuk, dan celana yang bergoyang pelan. | t=0.0, scale=1.0, progress |
+| `furniture.cupboard_kitchen_wall` | Lemari dapur gantung dua pintu dengan gagang bulat dan sisi pintu menyala lembut. | t=0.0, scale=1.0, progress |
+| `furniture.dining_table_set` | Meja makan kayu dengan empat kursi, siap untuk makan bersama keluarga. | t=0.0, scale=1.0, progress |
+| `furniture.dish_rack_rak_piring` | Rak piring kawat berisi piring berdiri dan gelas terbalik, dengan nampan penampung. | t=0.0, scale=1.0, progress |
+| `furniture.floor_mat_tikar` | Tikar anyaman pandan terbentang di lantai, pola kotak sederhana dan tepi rapi. | t=0.0, scale=1.0, progress |
+| `furniture.fridge_two_door` | Kulkas dua pintu dengan magnet; state 'open' (atau progress 0..1) membuka pintu bawah dan menunjukkan isi. | state=closed, t=0.0, scale=1.0, progress |
+| `furniture.gas_stove_with_pan` | Kompor gas dua tungku dengan wajan di atas, api biru yang berkedip dan uap tipis. | t=0.0, scale=1.0, progress |
+| `furniture.ironing_board_iron` | Meja setrika lipat dengan setrika uap yang mengepulkan uap tipis. | t=0.0, scale=1.0, progress |
+| `furniture.kitchen_sink_with_tap` | Meja cuci piring dengan bak, keran leher angsa, dan tetesan air yang jatuh berulang. | t=0.0, scale=1.0, progress |
+| `furniture.laundry_basket` | Keranjang cucian plastik berlubang-lubang dengan baju yang menjuntai keluar. | t=0.0, scale=1.0, progress |
+| `furniture.lpg_cylinder_3kg` | Tabung gas elpiji 3 kg polos berwarna hijau, lengkap dengan katup dan pegangan atas. | t=0.0, scale=1.0, progress |
+| `furniture.mosquito_coil_smoke` | Obat nyamuk bakar spiral di dudukan logam, ujung membara dan asap melingkar naik. | t=0.0, scale=1.0, progress |
+| `furniture.plastic_chair_stack` | Tumpukan kursi plastik monoblok khas warung dan hajatan; `progress` 0..1 mengurangi jumlah kursi. | color=#c44555, t=0.0, scale=1.0, progress |
+| `furniture.potted_plant_corner_large` | Tanaman hias besar di pot tanah liat dengan daun lebar yang melambai pelan. | t=0.0, scale=1.0, progress |
+| `furniture.prayer_mat_rolled` | Sajadah polos tergulung rapi di lantai, dengan tepi bergaris sederhana. | t=0.0, scale=1.0, progress |
+| `furniture.rice_cooker` | Penanak nasi dengan lampu indikator dan uap; state 'cook' (menanak, uap deras) atau 'warm' (hangat). | state=cook, t=0.0, scale=1.0, progress |
+| `furniture.sapu_and_pengki` | Sapu ijuk bersandar dengan pengki dan sedikit debu di lantai. | t=0.0, scale=1.0, progress |
+| `furniture.shoe_rack` | Rak sepatu tiga tingkat berisi sandal jepit, sepatu sekolah, dan sneakers. | t=0.0, scale=1.0, progress |
+| `furniture.sofa_fabric` | Sofa kain tiga dudukan dengan bantal sandaran, cocok untuk ruang tamu. | t=0.0, scale=1.0, progress |
+| `furniture.stand_fan` | Kipas angin berdiri dengan baling berputar dan kepala yang menoleh pelan (osilasi). | t=0.0, scale=1.0, progress |
+| `furniture.standing_mirror` | Cermin berdiri berbingkai kayu dengan kilau yang bergeser pelan. | t=0.0, scale=1.0, progress |
+| `furniture.study_desk_with_drawer` | Meja belajar kayu dengan laci, buku, dan alat tulis di atasnya. | t=0.0, scale=1.0, progress |
+| `furniture.tv_stand_with_tv` | TV layar datar di atas meja TV; state 'on' (layar menyala dan berpendar), 'off', atau 'standby'. | state=on, t=0.0, scale=1.0, progress |
+| `furniture.wall_clock_round_large` | Jam dinding bulat besar berbingkai tebal dengan penunjuk hijau toska; detiknya menyapu halus dan `progress` mengatur jam. | t=0.0, scale=1.0, progress |
+| `furniture.wardrobe_lemari` | Lemari pakaian dua pintu; state 'open' (atau progress 0..1) membuka pintu kiri dan memperlihatkan baju. | state=closed, t=0.0, scale=1.0, progress |
+| `furniture.washing_machine` | Mesin cuci pintu depan dengan drum berputar berisi cucian; state 'run' memutar drum, 'idle' diam. | state=run, t=0.0, scale=1.0, progress |
+| `furniture.water_dispenser_galon` | Dispenser air dengan galon terbalik, keran panas-dingin, gelembung naik, dan tetesan kecil. | t=0.0, scale=1.0, progress |
+| `furniture.window_curtains` | Jendela dengan gorden tebal yang bergoyang ditiup angin dan cahaya pagi di luar. | t=0.0, scale=1.0, progress |
+
+## Layar HP / UI / teks kinetik (story: scene.ui_cues) — `ui_widget_library`
+
+| nama | deskripsi | parameter |
+|---|---|---|
+| `ui.alarm_ringing_screen` | Layar alarm berdering dengan lonceng bergetar, tombol tunda dan stop. | text=05:30, items, accent |
+| `ui.bank_balance_card` | Kartu saldo bank, angka berputar dari nilai awal ke akhir. | text=Saldo, items, accent, start=2450000, end=180000, delta |
+| `ui.battery_low_warning` | Peringatan baterai lemah dengan ikon berkedip. | text=Baterai lemah, items, accent, start=20, end=8 |
+| `ui.big_number_counter` | Angka besar yang menghitung, mis. 'Hari ke- 365'. | text=Hari ke-, items, accent, start=1, end=365, sub=tanpa libur |
+| `ui.budget_pie_chart` | Diagram lingkaran anggaran dengan irisan menyapu animasi. | text=Rp 3,5 jt, items, accent |
+| `ui.calendar_month_highlight` | Kalender sebulan dengan satu tanggal disorot lingkaran. | text=Maret, items, accent, day=17, start=2, days=31 |
+| `ui.caption_highlight_marker` | Teks dengan sapuan spidol di belakang kata kunci. | text, items, accent, keyword=tetap jalan, size=52 |
+| `ui.caption_word_pop` | Teks narasi muncul kata demi kata dengan efek pop. | text, items, accent, size=54 |
+| `ui.chapter_title_card` | Kartu judul bab dengan nomor besar transparan dan garis tumbuh. | text, items, accent, label=BAB, number=02 |
+| `ui.chat_thread` | Percakapan chat: gelembung muncul satu per satu dengan titik mengetik. | text=Dina, items, accent |
+| `ui.comment_stream_scrolling` | Daftar komentar yang bergulir ke atas terus-menerus. | text, items, accent |
+| `ui.countdown_timer` | Hitung mundur melingkar dengan cincin menyusut dan denyut tiap detik. | text, items, accent, start=10 |
+| `ui.delivery_tracking_map` | Peta pelacakan kurir: garis rute dengan titik bergerak. | text, items, accent |
+| `ui.email_inbox_count` | Ikon amplop dengan lencana jumlah surel belum dibaca. | text=Kotak Masuk, items, accent, count=128 |
+| `ui.ewallet_payment_qr` | Kartu bayar dompet digital dengan pola kode QR abstrak dan garis pindai. | text, items, accent, amount=Rp 25.000 |
+| `ui.exam_score_card` | Kartu hasil ujian: cincin nilai terisi, angka naik, stempel lulus. | text=Hasil Ujian, items, accent, score=86 |
+| `ui.follower_counter_rolling` | Hitungan pengikut berputar seperti odometer. | text=Pengikut, items, accent, start=980, end=1000 |
+| `ui.job_application_status` | Status lamaran kerja: melamar, wawancara, tawaran. | text, items, accent, step=2 |
+| `ui.like_heart_counter` | Hati berdenyut dengan angka suka yang menghitung naik. | text, items, accent, value=1284 |
+| `ui.lower_third_name_role` | Strip nama dan peran di bagian bawah layar dengan sapuan masuk. | text=Pak Slamet, items, accent, role |
+| `ui.map_pin_drop` | Pin lokasi jatuh dengan pantulan dan riak air di titik mendarat. | text=Kosan, items, accent |
+| `ui.missed_call_card` | Kartu panggilan tak terjawab dengan tombol telepon balik. | text, items, accent |
+| `ui.music_player_mini` | Pemutar musik mini dengan bilah kemajuan dan equalizer. | text, items, accent |
+| `ui.online_shop_cart` | Keranjang belanja daring dengan jumlah barang dan tombol bayar. | text=Keranjang, items, accent, total=Rp 116.000 |
+| `ui.phone_frame_handheld` | Bingkai ponsel yang dipegang dengan slot layar untuk konten. | text=09:41, items, accent, content |
+| `ui.push_notification_banner` | Banner notifikasi dorong dengan ikon lonceng bergetar. | text=Pesan baru, items, accent |
+| `ui.question_poll_card` | Kartu polling 2-4 pilihan dengan batang suara yang terisi. | text, items, accent, votes |
+| `ui.quote_card_glass` | Kartu kutipan kaca dengan tanda petik dan teks muncul bertahap. | text, items, accent |
+| `ui.ride_hailing_eta_card` | Kartu ojek/taksi daring: perkiraan tiba menghitung mundur. | text, items, accent, start_min=6, end_min=1 |
+| `ui.salary_slip_simple` | Slip gaji sederhana dengan batang komponen dan total diterima. | text=Slip Gaji, items, accent |
+| `ui.screen_time_report_bars` | Laporan waktu layar mingguan dengan batang tumbuh. | text=6j 42m, items, accent |
+| `ui.signal_wifi_bars` | Ikon sinyal seluler dan wifi yang terisi bertahap. | text, items, accent, level=3, wifi=3 |
+| `ui.social_feed_post` | Kiriman media sosial dengan foto, tombol suka, dan hitungan suka naik. | text=kosan_diaries, items, accent, likes=12840 |
+| `ui.stat_compare_bars` | Dua batang statistik tumbuh untuk membandingkan nilai. | text, items, accent |
+| `ui.story_progress_bars` | Bilah kemajuan cerita: yang lalu penuh, yang sekarang terisi. | text, items, accent, count=5, current=2 |
+| `ui.timestamp_card` | Kartu penanda waktu bergaya jam dengan titik dua berkedip. | text=23:49, items, accent |
+| `ui.todo_checklist_ticking` | Daftar tugas yang dicentang satu per satu. | text=Hari ini, items, accent |
+| `ui.transfer_success_receipt` | Struk transfer berhasil dengan centang menggambar diri. | text, items, accent |
+| `ui.typing_indicator` | Tiga titik mengetik yang memantul. | text, items, accent |
+| `ui.video_call_split` | Panggilan video layar terbagi dua dengan kontrol dan timer. | text, items, accent |
+| `ui.voice_note_bubble` | Gelembung pesan suara dengan gelombang suara bergerak. | text, items, accent, duration=23 |
+| `ui.weather_widget` | Widget cuaca: matahari berputar, awan melayang, ramalan tiga waktu. | text=Yogyakarta, items, accent, temp=31, label=Cerah berawan |
+
+## Aktivitas harian karakter (story: scene.set_props[].action) — `daily_action_library`
+
+| nama | deskripsi | parameter |
+|---|---|---|
+| `daily.brush_teeth` | Menggosok gigi, tangan bolak-balik di depan mulut. | cycle_hz=0.9, intensity=1.0, sitting=False, props_hint |
+| `daily.carry_box_moving_house` | Mengangkat kardus besar saat pindahan, langkah berat di tempat. | cycle_hz=0.6, intensity=1.0, sitting=False, props_hint |
+| `daily.carry_galon_shoulder` | Memanggul galon air di bahu sambil berjalan di tempat. | cycle_hz=0.7, intensity=1.0, sitting=False, props_hint |
+| `daily.carry_groceries` | Menenteng dua kantong belanja di sisi badan sambil berjalan di tempat. | cycle_hz=0.8, intensity=1.0, sitting=False, props_hint |
+| `daily.chop_vegetables` | Mengiris sayur di talenan, pisau naik-turun cepat. | cycle_hz=0.7, intensity=1.0, sitting=False, props_hint |
+| `daily.clap_cheer` | Bertepuk tangan bersorak sambil sedikit melompat. | cycle_hz=1.0, intensity=1.0, sitting=False, props_hint |
+| `daily.cook_stir_wok` | Menumis di wajan, satu tangan mengaduk melingkar. | cycle_hz=0.8, intensity=1.0, sitting=False, props_hint |
+| `daily.feed_cat_crouch` | Jongkok menaruh makanan untuk kucing. | cycle_hz=0.4, intensity=1.0, sitting=False, props_hint |
+| `daily.fold_clothes` | Melipat baju di atas meja, tangan merapikan lipatan. | cycle_hz=0.5, intensity=1.0, sitting=False, props_hint |
+| `daily.hail_ojek_raise_hand` | Mengacungkan tangan memanggil ojek atau angkot di pinggir jalan. | cycle_hz=0.6, intensity=1.0, sitting=False, props_hint |
+| `daily.handshake_reach` | Mengulurkan tangan untuk bersalaman. | cycle_hz=0.35, intensity=1.0, sitting=False, props_hint |
+| `daily.hang_laundry` | Menjemur cucian, tangan meraih tali jemuran di atas. | cycle_hz=0.5, intensity=1.0, sitting=False, props_hint |
+| `daily.hug_open_arms` | Membuka lengan lalu memeluk (satu figur, menghadap lawan peluk). | cycle_hz=0.3, intensity=1.0, sitting=False, props_hint |
+| `daily.iron_clothes` | Menyetrika baju, satu tangan mendorong setrika maju-mundur. | cycle_hz=0.6, intensity=1.0, sitting=False, props_hint |
+| `daily.jog_in_place` | Jogging di tempat dengan ayunan lengan. | cycle_hz=1.4, intensity=1.0, sitting=False, props_hint |
+| `daily.lift_heavy_squat` | Mengangkat beban dengan teknik benar: tekuk lutut, punggung lurus. | cycle_hz=0.35, intensity=1.0, sitting=False, props_hint |
+| `daily.look_around_lost` | Celingak-celinguk kebingungan sambil menggaruk kepala. | cycle_hz=0.35, intensity=1.0, sitting=False, props_hint |
+| `daily.mop_floor` | Mengepel lantai dengan gerakan menyapu berulang. | cycle_hz=0.5, intensity=1.0, sitting=False, props_hint |
+| `daily.phone_call_ear` | Menelepon dengan ponsel di telinga, kepala sedikit miring. | cycle_hz=0.4, intensity=1.0, sitting=False, props_hint |
+| `daily.pray_hands_raised_generic` | Berdoa dengan kedua telapak tangan terbuka, lalu mengusap wajah (netral dan hormat). | cycle_hz=0.2, intensity=1.0, sitting=False, props_hint |
+| `daily.present_pointing` | Presentasi menunjuk papan, tangan lain menjelaskan. | cycle_hz=0.4, intensity=1.0, sitting=False, props_hint |
+| `daily.push_cart_vendor` | Mendorong gerobak dagangan dengan langkah mantap. | cycle_hz=0.6, intensity=1.0, sitting=False, props_hint |
+| `daily.read_book_standing` | Membaca buku sambil berdiri, sesekali membalik halaman. | cycle_hz=0.3, intensity=1.0, sitting=False, props_hint |
+| `daily.read_phone_scroll` | Menunduk melihat ponsel dan menggulir dengan jempol. | cycle_hz=0.8, intensity=1.0, sitting=False, props_hint |
+| `daily.sell_call_out` | Pedagang berteriak menawarkan dagangan, satu tangan di sisi mulut. | cycle_hz=0.6, intensity=1.0, sitting=False, props_hint |
+| `daily.sit_chat_gesture` | Duduk mengobrol sambil bergestur dengan tangan. | cycle_hz=0.5, intensity=1.0, sitting=True, props_hint, seat_top=31.0 |
+| `daily.sit_drink_glass` | Duduk minum dari gelas, kepala sedikit menengadah. | cycle_hz=0.35, intensity=1.0, sitting=True, props_hint, seat_top=31.0 |
+| `daily.sit_eat_spoon` | Makan duduk menyuap dengan sendok dari piring di meja. | cycle_hz=0.4, intensity=1.0, sitting=True, props_hint, seat_top=31.0 |
+| `daily.sit_slumped_sleep` | Tertidur sambil duduk, badan dan kepala terkulai. | cycle_hz=0.25, intensity=1.0, sitting=True, props_hint, seat_top=31.0 |
+| `daily.squat_rest` | Jongkok santai beristirahat dengan lengan bertumpu di lutut. | cycle_hz=0.2, intensity=1.0, sitting=False, props_hint |
+| `daily.stretch_morning` | Bangun pagi dan merentangkan tangan ke atas. | cycle_hz=0.3, intensity=1.0, sitting=False, props_hint |
+| `daily.sweep_floor` | Menyapu lantai dengan sapu, badan agak membungkuk. | cycle_hz=0.6, intensity=1.0, sitting=False, props_hint |
+| `daily.take_selfie` | Berswafoto, tangan terulur ke depan dan kepala bergaya. | cycle_hz=0.5, intensity=1.0, sitting=False, props_hint |
+| `daily.type_laptop_standing_desk` | Mengetik di laptop sambil berdiri di meja tinggi. | cycle_hz=1.0, intensity=1.0, sitting=False, props_hint |
+| `daily.wait_check_watch` | Menunggu sambil melihat jam tangan dan mengetuk-ngetukkan kaki. | cycle_hz=0.3, intensity=1.0, sitting=False, props_hint |
+| `daily.wash_dishes` | Mencuci piring di bak cuci, kepala menunduk. | cycle_hz=0.7, intensity=1.0, sitting=False, props_hint |
+| `daily.water_plants` | Menyiram tanaman dengan gembor, miring pelan. | cycle_hz=0.4, intensity=1.0, sitting=False, props_hint |
+| `daily.wave_goodbye_both` | Melambai perpisahan dengan dua tangan. | cycle_hz=0.9, intensity=1.0, sitting=False, props_hint |
+| `daily.wave_hello` | Melambai menyapa dengan satu tangan. | cycle_hz=0.9, intensity=1.0, sitting=False, props_hint |
+| `daily.wipe_sweat_tired` | Menyeka keringat di dahi, napas terengah. | cycle_hz=0.5, intensity=1.0, sitting=False, props_hint |
+| `daily.write_notes_desk` | Menulis catatan di meja sambil duduk. | cycle_hz=0.6, intensity=1.0, sitting=True, props_hint, seat_top=31.0 |
+| `daily.yawn_stretch` | Menguap sambil satu tangan menutup mulut dan satu menggeliat. | cycle_hz=0.3, intensity=1.0, sitting=False, props_hint |
+
+## Suara foley sehari-hari (story: foley_cues) — `foley_library`
+
+| nama | deskripsi | parameter |
+|---|---|---|
+| `foley.angkot_horn_short` | Klakson angkot pendek dua nada, tit-tiiit, generik. | dur=1.0, loop=False |
+| `foley.bicycle_bell` | Bel sepeda berdering ting-ting. | dur=1.5, loop=False |
+| `foley.birds_morning` | Kicau burung bersahutan di pagi hari. | dur=6.0, loop=True |
+| `foley.broom_sweep_strokes` | Sapu lidi menyapu lantai dengan gesekan panjang. | dur=3.0, loop=False |
+| `foley.camera_shutter` | Rana kamera: dua klik mekanis cepat. | dur=0.5, loop=False |
+| `foley.cicadas_evening` | Jangkrik dan tonggeret bernyanyi menjelang malam. | dur=5.0, loop=True |
+| `foley.clock_tick_loop` | Jam dinding berdetik tik-tok tiap detik. | dur=4.0, loop=True, xf=0.05 |
+| `foley.coin_drop` | Koin jatuh, memantul lalu berputar sampai diam. | dur=1.3, loop=False |
+| `foley.crowd_market_murmur` | Gumam keramaian pasar tradisional, tawar-menawar dan langkah. | dur=5.0, loop=True |
+| `foley.dish_wash_splash` | Cuci piring: percikan air, gelembung busa, denting piring. | dur=3.0, loop=False |
+| `foley.door_close_soft` | Pintu ditutup pelan, bunyi gedebuk lembut lalu klik kunci. | dur=0.7, loop=False |
+| `foley.door_knock` | Ketukan pintu kayu, jumlah ketukan bisa diatur. | dur=1.4, loop=False, n_knocks=3 |
+| `foley.door_open_creak` | Pintu kayu dibuka dengan derit engsel dan klik gerendel. | dur=1.4, loop=False |
+| `foley.fan_whirr_loop` | Kipas angin berputar stabil, desir baling-baling. | dur=3.0, loop=True |
+| `foley.footsteps_gravel` | Langkah kaki di kerikil, gemeretak butiran kecil. | dur=4.0, loop=False, count=6, pace=0.6 |
+| `foley.footsteps_slippers` | Langkah sandal jepit di lantai, plak-plak dan gesekan. | dur=4.0, loop=False, count=7, pace=0.5 |
+| `foley.footsteps_tile` | Langkah kaki di lantai keramik, tumit keras bergema. | dur=4.0, loop=False, count=6, pace=0.55 |
+| `foley.footsteps_wood` | Langkah kaki di lantai papan kayu, berderak hangat. | dur=4.0, loop=False, count=6, pace=0.6 |
+| `foley.fridge_hum_open` | Dengung kulkas 50 Hz, lalu pintu dibuka dengan hisapan karet. | dur=3.0, loop=False |
+| `foley.frogs_night` | Kodok dan jangkrik sawah bersahutan di malam hari. | dur=5.0, loop=True |
+| `foley.frying_sizzle` | Minyak panas mendesis dan meletup saat menggoreng. | dur=3.0, loop=True |
+| `foley.gecko_cicak_chirp` | Cicak berdecak tek-tek-tek-tek di dinding. | dur=2.2, loop=False |
+| `foley.glass_set_down` | Gelas diletakkan di meja, dentang kaca dan ketukan dasar. | dur=0.9, loop=False |
+| `foley.kettle_boil_whistle` | Air dalam ketel mendidih hingga peluit melengking, lalu klik mati. | dur=4.0, loop=False |
+| `foley.keyboard_typing` | Mengetik di keyboard, ritme bisa diatur (ketukan per detik). | dur=3.0, loop=False, rhythm=6.0 |
+| `foley.keys_jingle` | Segenggam kunci berkerincing saat diangkat. | dur=1.1, loop=False |
+| `foley.kids_playground_far` | Suara anak-anak bermain di kejauhan, teriak dan tawa. | dur=5.0, loop=True |
+| `foley.message_send_whoosh` | Whoosh halus saat pesan terkirim. | dur=0.7, loop=False |
+| `foley.mosquito_buzz` | Nyamuk berdengung mendekat dan menjauh di dekat telinga. | dur=3.5, loop=True |
+| `foley.motorbike_pass_by` | Sepeda motor lewat dari kiri ke kanan dengan efek doppler. | dur=4.0, loop=False, pan_from=-0.85, pan_to=0.85 |
+| `foley.mouse_click` | Klik mouse, tik tekan dan lepas. | dur=0.3, loop=False |
+| `foley.notification_soft_chime` | Nada notifikasi lembut dua not, generik. | dur=1.4, loop=False |
+| `foley.ocean_waves_shore` | Ombak berdebur di tepi pantai, naik, pecah, lalu surut. | dur=8.0, loop=True |
+| `foley.office_ac_room_tone` | Dengung halus AC dan ruang kantor yang sepi. | dur=4.0, loop=True |
+| `foley.paper_page_turn` | Membalik halaman kertas, kresek singkat. | dur=1.2, loop=False |
+| `foley.pen_scribble` | Pena menggores dan mencoret kertas. | dur=2.2, loop=False |
+| `foley.phone_vibrate` | Ponsel bergetar di atas meja kayu, dua denyut. | dur=1.5, loop=False |
+| `foley.pillow_flop` | Bantal dilempar ke kasur, empuk dan berkresek. | dur=0.8, loop=False |
+| `foley.pouring_water` | Air dituang ke gelas, nada gelembung naik saat penuh. | dur=3.0, loop=False |
+| `foley.printer_feed` | Printer menarik kertas: motor langkah dan gesekan rol. | dur=2.8, loop=False |
+| `foley.rain_on_roof_tin` | Hujan deras menimpa atap seng, tetesan nyaring dan dengung. | dur=4.0, loop=True |
+| `foley.rain_puddle_splash_step` | Injakan sepatu ke genangan air, cipratan. | dur=0.9, loop=False |
+| `foley.rice_cooker_click_steam` | Rice cooker klik matang lalu menyemburkan uap. | dur=2.4, loop=False |
+| `foley.river_stream` | Aliran sungai kecil, gelembung dan riak di batu. | dur=5.0, loop=True |
+| `foley.rooster_crow_far` | Ayam jantan berkokok dari kejauhan, gaya stilasi. | dur=3.0, loop=False |
+| `foley.spoon_on_plate_clink` | Sendok beradu dengan piring keramik, ting-ting kecil. | dur=1.0, loop=False |
+| `foley.street_vendor_bowl_ting` | Pedagang bakso mengetuk mangkuk ting-ting-ting sebagai penanda. | dur=2.4, loop=False, n_taps=4 |
+| `foley.switch_click` | Klik saklar lampu plastik, tak. | dur=0.4, loop=False |
+| `foley.thunder_far` | Guruh petir jauh bergemuruh panjang. | dur=6.0, loop=False |
+| `foley.toilet_bucket_gayung_splash` | Gayung mencedok dan mengguyur air dari bak kamar mandi. | dur=2.4, loop=False |
+| `foley.train_pass_far` | Kereta lewat jauh: klakson, gemuruh, dan ketak-ketuk rel. | dur=8.0, loop=False, horn=True |
+| `foley.tv_static_murmur` | Televisi samar-samar, desis statis dan gumam suara dari ruang sebelah. | dur=3.0, loop=True |
+| `foley.washing_machine_spin` | Mesin cuci berputar, motor, putaran drum, dan kecipak air. | dur=4.0, loop=True |
+| `foley.wind_gust_trees` | Embusan angin lewat dedaunan pohon, naik dan turun. | dur=5.0, loop=True |
+| `foley.wok_stir_clank` | Spatula mengaduk wajan besi, gesekan dan denting logam. | dur=2.2, loop=False |
+| `foley.zipper_bag` | Resleting tas ditarik, deretan klik halus. | dur=1.4, loop=False |
+
+## Bank skenario kehidupan nyata (ide episode lengkap) — `scenario_library`
+
+| nama | deskripsi | parameter |
+|---|---|---|
+| `scenario.adik_kakak_bandingan` | Dua saudara yang selalu dibandingkan akhirnya bicara jujur dan berbagi semangkuk mi. |  |
+| `scenario.arisan_dan_gengsi` | Seorang ibu yang tidak ingin ikut lomba pamer membawa kue sederhana dan mengubah arah obrolan arisan. |  |
+| `scenario.atasan_micromanage` | Seorang staf dan atasan sepakat soal laporan ringkas supaya pengawasan berubah jadi kepercayaan. |  |
+| `scenario.bangun_pagi_gagal` | Seorang anak kos mengganti perang melawan alarm dengan satu ritual pagi yang menyenangkan. |  |
+| `scenario.banjir_di_kampung` | Warga kampung saling membantu saat banjir naik dan setelah air surut. |  |
+| `scenario.begadang_dan_harganya` | Dua orang dengan pilihan tidur berbeda dan harga yang mereka bayar keesokan harinya. |  |
+| `scenario.belajar_skill_baru` | Seorang karyawan belajar desain malam hari dan belajar bertahan melewati fase karya jelek. |  |
+| `scenario.belanja_online_impulsif` | Seorang teman membantu memangkas keranjang belanja tengah malam dengan satu pertanyaan sederhana. |  |
+| `scenario.bukber_yang_canggung` | Teman-teman lama di acara buka bersama belajar bertanya kabar yang sebenarnya. |  |
+| `scenario.burnout_kantor` | Seorang karyawan yang kelelahan akhirnya jujur kepada rekannya dan belajar melepas satu beban. |  |
+| `scenario.cek_kesehatan_ditunda` | Seorang pekerja akhirnya memeriksakan diri setelah ditemani rekannya dan menyusun rencana bersama dokter. |  |
+| `scenario.cemas_menyelam_dalam` | Empat penyelam di laut dalam menunjukkan perbedaan antara melawan cemas dan bernapas bersamanya. |  |
+| `scenario.dana_darurat_gali` | Empat penggali berlomba menggali dalam-dalam sebelum badai, metafora membangun dana darurat. |  |
+| `scenario.doomscrolling_malam` | Seseorang yang terjebak scroll tengah malam ditarik keluar oleh teman serumah untuk melihat langit. |  |
+| `scenario.gaji_habis_tanggal_tua` | Dua teman membedah kebocoran uang bulanan dan menemukan kebiasaan kecil yang mengosongkan saldo. |  |
+| `scenario.generasi_sandwich` | Seorang kakak yang menanggung semuanya akhirnya membuka catatan keuangan dan membagi peran dengan adik. |  |
+| `scenario.ghosting_chat` | Dua cara menghadapi diamnya seseorang: menunggu terus atau melepas dan berjalan sore. |  |
+| `scenario.hemat_listrik_rumah` | Satu keluarga berkeliling rumah mencari sumber boros listrik dan membuat kesepakatan sederhana. |  |
+| `scenario.hoaks_di_grup_keluarga` | Seorang keponakan mengoreksi hoaks pamannya lewat telepon pribadi dengan sopan. |  |
+| `scenario.insecure_media_sosial` | Layar terbelah antara feed yang rapi dan kehidupan nyata, lalu keduanya saling melihat belakang layar. |  |
+| `scenario.jebakan_paylater` | Tiga tagihan paylater jatuh tempo bersamaan dan seorang pemuda belajar menyusun ulang prioritas. |  |
+| `scenario.kebaikan_kecil_di_jalan` | Seorang tukang tambal membantu pengendara yang ban motornya bocor dan kebaikan itu terus berpindah tangan. |  |
+| `scenario.kehilangan_orang_tua` | Dua bersaudara menjaga kenangan Ayah lewat resep teh sederhana di buku catatannya. |  |
+| `scenario.kerja_bakti_minggu_pagi` | Warga kampung membersihkan selokan bersama pada Minggu pagi dan mengobrol di pos ronda. |  |
+| `scenario.kerja_remote_batas` | Seorang ibu yang bekerja dari rumah menetapkan jam tutup laptop dan menemukan kembali makan malam bersama. |  |
+| `scenario.kesepian_di_kota` | Seorang perantau yang kesepian berkenalan dengan tetangga kos lewat sepiring gorengan. |  |
+| `scenario.konsistensi_satu_persen` | Seorang pembaca pemula menambah satu halaman per hari dan melihat hasilnya setahun kemudian. |  |
+| `scenario.kopi_berlebihan` | Seorang pekerja yang memesan kopi keempat disodori air putih dan sadar tubuhnya meminta hal lain. |  |
+| `scenario.kos_pertama` | Seorang mahasiswa baru menata kos pertamanya bersama sang ibu lalu belajar merasa di rumah. |  |
+| `scenario.ldr_beda_kota` | Pasangan LDR yang sama-sama lelah menunggu kabar menyepakati ritme call dan jadwal bertemu. |  |
+| `scenario.lembur_tanpa_akhir` | Seorang insinyur sadar sudah sebulan lembur dan memilih satu malam untuk pulang lebih awal. |  |
+| `scenario.macet_dan_waktu` | Seorang pengendara ojek dan penumpangnya mengubah macet menjadi waktu bercerita dan mendengar. |  |
+| `scenario.menabung_pertama` | Dua orang bergaji sama, hanya urutan menabungnya yang berbeda, dan enam bulan membuat hasilnya terlihat. |  |
+| `scenario.menolak_dengan_sopan` | Seorang perawat yang selalu menyanggupi belajar menolak dengan kalimat sopan dan jujur. |  |
+| `scenario.mimpi_yang_tertunda` | Seorang pekerja mengambil gitarnya yang tujuh tahun disimpan dan memberinya lima menit tiap malam. |  |
+| `scenario.minta_maaf_duluan` | Dua teman yang berselisih memilih menaruh gengsi dan memesan es teh bersama. |  |
+| `scenario.mudik_lebaran` | Seorang perantau mudik dan menyadari yang paling dirindukan adalah dapur ibunya. |  |
+| `scenario.notifikasi_tak_henti` | Dua orang dengan pengaturan ponsel berbeda dan perbedaan fokus yang mereka alami seharian. |  |
+| `scenario.ojek_hujan_deras` | Seorang penumpang dan pengemudi ojek berbagi jas hujan dan cerita singkat di tengah hujan deras. |  |
+| `scenario.olahraga_pertama_kali` | Seorang pekerja kantor memulai lari pertamanya dalam setahun dan memilih jalan-lari bergantian. |  |
+| `scenario.orang_tua_dan_anak_remaja` | Seorang ibu dan anak remajanya memulai obrolan sungguhan setelah ponsel diletakkan terbalik di meja. |  |
+| `scenario.overthinking_tengah_malam` | Seorang yang tidak bisa tidur menelepon teman dan menuliskan kekhawatirannya untuk dipikirkan besok. |  |
+| `scenario.pasar_pagi_tawar_menawar` | Seorang pembeli yang menawar sayur belajar menghargai kerja subuh sang penjual. |  |
+| `scenario.pindah_jurusan` | Seorang mahasiswa jujur kepada dosen wali tentang salah jurusan dan menyusun langkah pindah. |  |
+| `scenario.prokrastinasi_deadline` | Dua orang dengan deadline sama berjalan di dua lajur: yang mencicil tenang, yang menunda berlari. |  |
+| `scenario.pulang_kampung_selamanya` | Seorang perantau memutuskan pulang membuka warung bersama ibunya dan warga kampung ikut membantu. |  |
+| `scenario.sampah_plastik_sehari` | Seorang ibu dan anak menghitung plastik sehari dan menggantinya dengan tas kain dan botol sendiri. |  |
+| `scenario.skripsi_mandek` | Empat mahasiswa memanjat tebing skripsi; yang menulis draf jelek lebih dulu sampai di atas. |  |
+| `scenario.surat_resign` | Seorang pekerja menimbang resign bersama seorang mentor dan memilih bergerak dengan rencana. |  |
+| `scenario.teman_menjauh` | Dua sahabat lama bertemu lagi setelah berbulan-bulan saling menunggu pesan pertama. |  |
+| `scenario.tetangga_berisik` | Seorang bapak urung marah di grup RT dan memilih menyapa tetangga di teras. |  |
+| `scenario.ujian_malam_sebelum` | Dua mahasiswa memilih tidur dan tiga topik inti daripada memaksa membaca semua bab di malam sebelum ujian. |  |
+| `scenario.wawancara_kerja` | Seorang calon karyawan gugup menghadapi wawancara lalu memilih bicara jujur alih-alih menghafal. |  |
+
 ## Interior bawaan (scene.room) — `built-in`
 
 `airport_lounge`, `art_studio_loft`, `bedroom_midnight`, `greenhouse_botanical`, `laundromat_2am`, `library_study`, `office_modern`, `ramen_izakaya`, `subway_car`
@@ -327,7 +718,7 @@ Pakai nama persis di kolom **nama** dalam `story.json`. Detail parameter lengkap
 
 ## Siklus aksi tubuh (action_pose_solver) — `built-in`
 
-`climb`, `dig`, `float_idle`, `hold_carry`, `kick_off`, `pull_rope`, `strike`, `swim_flutter`, `swim_glide`
+`brush_teeth`, `carry_box_moving_house`, `carry_galon_shoulder`, `carry_groceries`, `chop_vegetables`, `clap_cheer`, `climb`, `cook_stir_wok`, `dig`, `feed_cat_crouch`, `float_idle`, `fold_clothes`, `hail_ojek_raise_hand`, `handshake_reach`, `hang_laundry`, `hold_carry`, `hug_open_arms`, `iron_clothes`, `jog_in_place`, `kick_off`, `lift_heavy_squat`, `look_around_lost`, `mop_floor`, `phone_call_ear`, `pray_hands_raised_generic`, `present_pointing`, `pull_rope`, `push_cart_vendor`, `read_book_standing`, `read_phone_scroll`, `sell_call_out`, `sit_chat_gesture`, `sit_drink_glass`, `sit_eat_spoon`, `sit_slumped_sleep`, `squat_rest`, `stretch_morning`, `strike`, `sweep_floor`, `swim_flutter`, `swim_glide`, `take_selfie`, `type_laptop_standing_desk`, `wait_check_watch`, `wash_dishes`, `water_plants`, `wave_goodbye_both`, `wave_hello`, `wipe_sweat_tired`, `write_notes_desk`, `yawn_stretch`
 
 ## Arena vertical_arena (story.arena) — `built-in`
 
