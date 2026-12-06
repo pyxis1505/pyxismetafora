@@ -30,9 +30,18 @@ python3 scripts/render_episode.py assets/stories/ep18_the_unsent_draft.json --ou
 
 ## Sinkronisasi & Validasi (`scripts/sync_skill.py`)
 ```bash
-python3 scripts/sync_skill.py --note "deskripsi perubahan" --out-dir out
+# Cek integritas saja, tanpa menulis file apa pun (aman untuk CI / sebelum commit)
+python3 scripts/sync_skill.py --check
+
+# Sinkronisasi penuh: MANIFEST, CHANGELOG, HANDOFF + zip di dist/
+python3 scripts/sync_skill.py --note "deskripsi perubahan"
 ```
 Alat ini mengompilasi semua skrip, mengecek modul/fungsi yatim, memblokir path absolut, mengecek konsistensi `VERSION`, menulis `MANIFEST.json` (SHA-256), memperbarui `CHANGELOG.md` & `HANDOFF.md`, dan mengemas `pyxismetafora-v16.7.0.zip`.
+
+## Repositori GitHub
+Root repo ini **adalah** folder skill `pyxismetafora/`. Folder bertitik (`.git`, `.github`), `dist/`, `out/`, dan zip diabaikan oleh `MANIFEST.json` maupun zip kemasan, jadi isi zip tetap identik dengan skill aslinya. Hasil render (`out/`, `*.mp4`) tidak di-commit (lihat `.gitignore`).
+
+Di Linux tanpa wheel `pycairo`, pasang dulu header sistem: `apt-get install python3-dev libcairo2-dev pkg-config`.
 
 ## Aturan Lintas Sesi
 Lihat `AGENTS.md`, `SKILL.md` (**PROTOKOL PENYIMPANAN**), dan `HANDOFF.md`.
