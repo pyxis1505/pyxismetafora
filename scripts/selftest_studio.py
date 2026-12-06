@@ -171,3 +171,50 @@ assert _p2["screen_x"] > _p1["screen_x"] and _p2["blur_sigma"] > _p1["blur_sigma
 assert _wop.eval_hud_pre_transition_fade(44.25, 40.6, 44.30) == 0.0
 
 assert abs(_wop.compute_exact_walk_phase(190.0 * 1.65, 1.65) - 10.0) < 1e-6
+
+# v16.7.0 audio richness: deterministic SFX, stereo layered arena groove, no machine-gun drums
+import render_audio_engine as _rae2
+_sd = _rae2.audit_sfx_determinism()
+assert _sd["ok"], f"SFX not deterministic across processes: {_sd}"
+with _tf.TemporaryDirectory() as _td2:
+    _sp2, _wp2 = os.path.join(_td2, "rich.json"), os.path.join(_td2, "rich.wav")
+    with open(_sp2, "w") as _f2:
+        _json.dump({"mode": "vertical_arena", "duration": 12.0, "bpm": 100.0,
+                    "timeline": {"cutaway_start_t": 5.0, "cutaway_end_t": 7.0, "twist_gasp_t": 8.5, "cta_start_t": 10.0},
+                    "audio": {"style": "deep_ocean", "climax_sec": 9.0, "silent_sec": 8.5, "stems": False}}, _f2)
+    _rae2.build_audio(_sp2, _wp2)
+    _rich = _rae2.audit_audio_richness(_wp2)
+    assert _rich["channels"] == 2 and _rich["stereo_corr"] > 0.3 and _rich["hit_jitter_ms"] > 2.0, _rich
+    assert abs(_rich["lufs"] + 14.0) < 1.5 and _rich["true_peak_dbtp"] <= -0.5, _rich
+print(f"v16.7.0 AUDIO RICHNESS: deterministic SFX, stereo corr={_rich['stereo_corr']}, hit jitter={_rich['hit_jitter_ms']}ms, LUFS={_rich['lufs']} -> PASSED!")
+
+# v16.7.0 Action pose solver: data-driven poses (swim/climb/dig/strike...), numeric audits + in-memory diver render smoke
+import action_pose_solver as _aps
+import arena_ocean_actors as _aoa
+assert _aps.run_selftest()
+_aps_rep = _aps.audit_all_action_cycles()
+assert _aps_rep["ok"], {k: v["issues"] for k, v in _aps_rep["actions"].items() if not v["ok"]}
+
+
+def _diver_bbox(state, **kw):
+    s_ = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
+    _aoa.draw_pyxis_diver(cairo.Context(s_), 360.0, 640.0, "hype", (0.96, 0.62, 0.04), "HYPE", 30.0, 0.8, 1.3, 0.0,
+                          state=state, label_scale=0.0, **kw)
+    al_ = np.ndarray((H, W, 4), np.uint8, s_.get_data())[:, :, 3] > 200
+    ys_, xs_ = np.nonzero(al_[576:, 292:])
+    return int(xs_.max() - xs_.min() + 1), int(ys_.max() - ys_.min() + 1), int(al_.sum())
+
+
+_dv = {}
+for _st, _kw in (("sprint", {}), ("swim", {}), ("steady", {}), ("rocket_up", {}), ("dizzy", {}), ("overthink", {}),
+                 ("gasp", {}), ("catch", {"holding_pearl": True}), ("floatie", {}), ("swim", {"stroke_phase": 0.37, "char_scale": 0.5})):
+    _bw, _bh, _px = _diver_bbox(_st, **_kw)
+    assert _px > 1500 and _bw > 30 and _bh > 20, (_st, _kw, _bw, _bh, _px)
+    _dv[_st + ("_s" if _kw.get("stroke_phase") is not None else "")] = (_bw, _bh)
+for _st in ("sprint", "swim", "steady"):
+    assert _dv[_st][0] > 1.3 * _dv[_st][1], f"{_st} must read as a horizontal swimmer, got bbox {_dv[_st]}"
+assert _dv["swim_s"][0] < _dv["swim"][0], "char_scale kwarg must scale the diver"
+_pose_a, _pose_b = _aps.eval_action_pose("swim_flutter", 0.2, params={"medium": "water"}), _aps.eval_action_pose("swim_flutter", 0.7, params={"medium": "water"})
+_hw = _aps.eval_action_pose("hold_carry", 0.0, params={"hand_target_b": (30.0, -88.0), "hand_target_f": (30.0, -88.0)})
+assert abs(_hw.hand_b[0] - 30.0) < 1.0 and _pose_a.ankle_b != _pose_b.ankle_b
+print(f"v16.7.0 ACTION POSES: {len(_aps_rep['actions'])} cycles audited ({', '.join(sorted(_aps_rep['actions']))}); diver bbox sprint={_dv['sprint']} swim={_dv['swim']} catch={_dv['catch']} -> PASSED!")

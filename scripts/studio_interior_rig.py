@@ -322,7 +322,7 @@ def draw_studio_character(
     ctx, cx, ground_y, role, action, expr, t, beat,
     facing=1, scale=1.0, mouth_open=0.0, seated=False,
     lean_deg=0.0, hop_y=0.0, rim_col=(1.0, 0.85, 0.55),
-    eye_dx=0.0, eye_dy=0.0, prop_fn=None, custom_preset=None, walk_phase=None, squash_x=1.0, squash_y=1.0, vel_x=0.0, torso_stain=0.0, light_dir_x=0.0, front_view=False, eyelid=0.0, head_nod=0.0, wind_gust=0.0, dark_bg=0.0, smile_val=None, brow_val=None, turn_scale=1.0, force_blink=False, walk_blend=1.0, exhale_drop=0.0, ambient_tint=None, ambient_mix=0.0, smear_vx=0.0, arm_angles=None, sip_prog=0.0, active_listen=0.0, mouth_vowel=0, build="average", back_view=False, rear_reach_side=0, rear_reach_u=0.0, rear_reach_dx=0.0, rear_reach_dy=0.0, footwear="shoes", mask_col=None
+    eye_dx=0.0, eye_dy=0.0, prop_fn=None, custom_preset=None, walk_phase=None, squash_x=1.0, squash_y=1.0, vel_x=0.0, torso_stain=0.0, light_dir_x=0.0, front_view=False, eyelid=0.0, head_nod=0.0, wind_gust=0.0, dark_bg=0.0, smile_val=None, brow_val=None, turn_scale=1.0, force_blink=False, walk_blend=1.0, exhale_drop=0.0, ambient_tint=None, ambient_mix=0.0, smear_vx=0.0, arm_angles=None, sip_prog=0.0, active_listen=0.0, mouth_vowel=0, build="average", back_view=False, rear_reach_side=0, rear_reach_u=0.0, rear_reach_dx=0.0, rear_reach_dy=0.0, footwear="shoes", mask_col=None, pose=None, medium="ground"
 ):
     """
     Studio Interior Acting Character Rig (v3):
@@ -495,8 +495,14 @@ def draw_studio_character(
     if seated:
         hop_y = 0.0
 
+    # v16.7.0 Action-pose rig: `pose` (action_pose_solver.Pose) drives legs/arms/lean/head from explicit joints (swim, climb,
+    # dig...). Seated lock stays absolute; medium != "ground" drops the floor shadow (nothing to stand on).
+    pose_on = pose is not None and not seated
+    medium_eff = medium if medium != "ground" else (getattr(pose, "medium", "ground") if pose_on else "ground")
+    pose_hip_x = pose.hip[0] if pose_on else 0.0
+
     # Directional light-aware ground shadow + tight contact shadow (stays planted on ground_y even during leaps!)
-    if not seated:
+    if not seated and medium_eff == "ground":
         h_atten = kl.clamp(1.0 - hop_y / 140.0, 0.25, 1.0)
         base_rx = (48.0 if action == "kneel_comfort" else (30.0 if action in ("walk", "walk_hold", "leap") else 34.0)) * scale
         if abs(light_dir_x) > 0.05:
@@ -536,7 +542,13 @@ def draw_studio_character(
     ctx.scale(facing * scale * squash_x * eff_turn * bx_m, scale * squash_y * by_m)
 
     # EXACT FLOOR-PLANTED LEGS (ay = -7.0 -> sole bottom rests flat at y = 0.0!)
-    if not seated:
+    if pose_on:
+        # Joint-explicit legs (swim/climb/dig): back leg darker & first, flippers follow the shin direction.
+        hip_y = pose.hip[1]
+        fl_off = 0.14 if footwear == "flippers" else 0.0
+        draw_clean_leg(ctx, *pose.hip_b, *pose.knee_b, *pose.ankle_b, kl.lerp_rgb(pants, (0, 0, 0), 0.24), kl.lerp_rgb(shoe, (0, 0, 0), 0.16), shoe_angle=math.radians(pose.foot_b_deg) - fl_off, footwear=footwear)
+        draw_clean_leg(ctx, *pose.hip_f, *pose.knee_f, *pose.ankle_f, pants, shoe, shoe_angle=math.radians(pose.foot_f_deg) - fl_off, footwear=footwear)
+    elif not seated:
         if action in ("walk", "walk_hold", "run") or (walk_phase is not None and walk_blend > 0.02 and action not in ("leap", "kneel")):
             wp_rad = walk_phase if walk_phase is not None else (t * 8.5)
             # Natural vertical walk bounce (contact low -> passing high)
@@ -601,9 +613,15 @@ def draw_studio_character(
 
     # TORSO + ARMS + HEAD
     ctx.save()
-    ctx.translate(0, hip_y if seated else (hip_y + hunch_drop * 0.35))
+    ctx.translate(pose_hip_x, hip_y if seated else (hip_y + hunch_drop * 0.35))
     listen_lean = active_listen * 4.5
     body_lean = lean_deg + listen_lean + (8 if action == "kneel_comfort" else 0) + (12 if action == "hunch_hide" else 0) - (8 if action == "recoil" else 0)
+    if pose_on:
+        body_lean += pose.torso_lean_deg
+        pose_cos, pose_sin = math.cos(math.radians(body_lean)), math.sin(math.radians(body_lean))
+        pose_ty = hip_y + hunch_drop * 0.35
+        # rig-local joint -> torso frame (arms are drawn inside the rotated torso transform)
+        to_torso = lambda p: ((p[0] - pose_hip_x) * pose_cos + (p[1] - pose_ty) * pose_sin, -(p[0] - pose_hip_x) * pose_sin + (p[1] - pose_ty) * pose_cos)
     ctx.rotate(math.radians(body_lean))
 
     sh_y = -50 + breathe * 0.45 + (hunch_drop * 0.28 if seated else 0.0)
@@ -612,7 +630,9 @@ def draw_studio_character(
         prop_fn(ctx, -36, -24, 0.32, 0.84 / scale, facing)
 
     back_sleeve = kl.lerp_rgb(dark, (0, 0, 0), 0.12)
-    if arm_angles is not None:
+    if pose_on:
+        draw_clean_arm(ctx, *to_torso(pose.shoulder_b), *to_torso(pose.elbow_b), *to_torso(pose.hand_b), back_sleeve, cuff, skin, skin_shade, gesture=pose.gesture_b)
+    elif arm_angles is not None:
         draw_rigid_arm(ctx, 10, sh_y + 2, 19.5, 20.0, arm_angles[0], arm_angles[1], back_sleeve, cuff, skin, skin_shade, gesture="open")
     elif action == "seated_idle":
         draw_rigid_arm(ctx, 10, sh_y + 2, 18.5, 19.0, 1.15, -0.65, back_sleeve, cuff, skin, skin_shade, gesture="open")
@@ -832,6 +852,8 @@ def draw_studio_character(
     ctx.save()
     ctx.translate(2, head_y)
     head_tilt = head_nod + ((mouth_open * 0.045) if talking else (0.10 if expr == "sad" else (-0.07 if expr == "angry" else 0.0)))
+    if pose_on:
+        head_tilt += math.radians(pose.head_tilt_deg)
     ctx.rotate(head_tilt)
 
     if hair_style == "bun":
@@ -1189,7 +1211,12 @@ def draw_studio_character(
 
     # FRONT ARM + HELD PROP
     front_sleeve = kl.lerp_rgb(shirt, (1, 1, 1), 0.08)
-    if arm_angles is not None:
+    if pose_on:
+        hx_p, hy_p = to_torso(pose.hand_f)
+        draw_clean_arm(ctx, *to_torso(pose.shoulder_f), *to_torso(pose.elbow_f), hx_p, hy_p, front_sleeve, cuff, skin, skin_shade, gesture=("grip" if prop_fn else pose.gesture_f))
+        if prop_fn:
+            prop_fn(ctx, hx_p + 10, hy_p - 4, -0.06, 0.90 / scale, facing)
+    elif arm_angles is not None:
         hx_a, hy_a = draw_rigid_arm(ctx, -6, sh_y + 2, 20.5, 20.0, arm_angles[2], arm_angles[3], front_sleeve, cuff, skin, skin_shade, gesture=("grip" if prop_fn else "open"))
         if prop_fn:
             prop_fn(ctx, hx_a + 10, hy_a - 4, -0.06, 0.90 / scale, facing)
