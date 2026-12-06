@@ -402,6 +402,7 @@ def _render_conversation_surf(sc: dict, t: float, fi: int, show_dialogue=True, s
     else:
         wb.draw_room_architecture(ctx, W, H, GY, arch=sc.get("room", "library_study"), t=t, weather=sc.get("weather", "rain"))
         cse.draw_volumetric_beam(ctx, 360, GY - 650, 185, GY, 535, GY, (0.76, 0.88, 1.0), alpha_start=0.10, alpha_end=0.0, origin_width=130.0)
+    _draw_set_props(ctx, sc, t)
     ctx.restore()
     if zoom > 1.24:
         cse.apply_shallow_dof_blur(surf, W, H, sigma=(zoom - 1.22) * 7.5)
@@ -556,6 +557,7 @@ def _render_rear_horizon_surf(sc: dict, t: float, fi: int, show_dialogue=True, s
     m = wb.draw_mood_sky(ctx, W, H, mood=sc.get("mood", "golden_dawn"), horizon_frac=0.72)
     wb.draw_kurzgesagt_celestial(ctx, 360, 445, r=60, kind=sc.get("celestial", "dawn_sun"), t=t)
     wb.draw_outdoor_composition(ctx, W, H, GY, comp=sc.get("world", "lakeside_boardwalk"), cam_x=0.0, t=t, mood_dict=m)
+    _draw_set_props(ctx, sc, t)
     wb.draw_horizon_haze(ctx, W, GY - 232, rgb=m["rim"], band_h=82, alpha=0.22)
     if sc.get("extras"):
         we.draw_background_extras(ctx, W, H, GY, t=t, kind=sc["extras"], tint_rgb=(0.22, 0.24, 0.38), alpha=0.68)
@@ -718,6 +720,7 @@ def _render_walking_metaphor_surf(sc: dict, t: float, fi: int, show_dialogue=Tru
     ctx = cairo.Context(surf)
     m = wb.draw_mood_sky(ctx, W, H, mood=sc.get("mood", "autumn_amber"), horizon_frac=0.72)
     wb.draw_outdoor_composition(ctx, W, H, GY - 32.0, comp=sc.get("world", "city_street_crosswalk"), cam_x=cam_x * 0.48, t=t, mood_dict=m)
+    _draw_set_props(ctx, sc, t)
     # Extended sidewalk plane starting at GY - 32 so background crowd walks strictly ON sidewalk (zero floating!)
     cse.draw_perspective_floor_texture(ctx, W, H, GY - 32.0, style=sc.get("floor", "office_tile"), cam_x=cam_x)
     if sc.get("weather") == "rain":
@@ -798,6 +801,7 @@ def _render_standing_confrontation_surf(sc: dict, t: float, fi: int, show_dialog
     ctx.save()
     ctx.translate(W * 0.5, GY - 180.0); ctx.scale(z, z); ctx.translate(-W * 0.5, -(GY - 180.0))
     wb.draw_outdoor_composition(ctx, W, H, GY - 30.0, comp=sc.get("world", "train_station_platform"), cam_x=0.0, t=t, mood_dict=m)
+    _draw_set_props(ctx, sc, t)
     we.draw_passing_commuter_train(ctx, W, GY, t)
     cse.draw_perspective_floor_texture(ctx, W, H, GY - 30.0, style="office_tile", cam_x=0.0)
     if sc.get("weather") == "rain":
@@ -903,6 +907,7 @@ def _render_light_walk_catharsis_surf(sc: dict, t: float, fi: int, show_dialogue
     ctx.translate(W * 0.5, anchor_y); ctx.scale(z_d, z_d); ctx.translate(-W * 0.5, -anchor_y)
     wb.draw_kurzgesagt_celestial(ctx, 520, 390, r=54, kind="dawn_sun", t=t)
     wb.draw_outdoor_composition(ctx, W, H, GY - 34.0, comp=sc.get("world", "coastal_cliff_lighthouse"), cam_x=cam_x * 0.35, t=t, mood_dict=m)
+    _draw_set_props(ctx, sc, t)
     we.draw_background_extras(ctx, W, H, GY - 34.0, t=t, kind="distant_boat_and_birds", tint_rgb=(0.20, 0.24, 0.36), alpha=0.65)
     # Extended coastal boardwalk promenade starting at GY - 34 with crisp scrolling planks synced 1:1 with cam_x!
     cse.draw_perspective_floor_texture(ctx, W, H, GY - 34.0, style="hardwood", cam_x=cam_x)
@@ -977,7 +982,54 @@ def _render_light_walk_catharsis_surf(sc: dict, t: float, fi: int, show_dialogue
     return surf, None
 
 
+def _draw_set_props(ctx, sc: dict, t: float):
+    """scene.set_props: [{"name": "prop.potted_monstera" | "creature.cat_sitting", "x": 600, "y": 980, "scale": 0.8, ...}]
+    drawn right after the backdrop (behind characters, same camera transform). Ground items anchor at (x, y) = contact point."""
+    items = sc.get("set_props")
+    if not items:
+        return
+    import prop_library as prl
+    import creature_library as crl
+    for it in items:
+        name = str(it["name"])
+        kw = {k: v for k, v in it.items() if k not in ("name", "x", "y")}
+        kw.setdefault("t", t)
+        lib = crl if name.startswith("creature.") else prl
+        lib.draw(name, ctx, float(it.get("x", 360.0)), float(it.get("y", 980.0)), **kw)
+
+
 def _render_scene_surf(sc: dict, t: float, fi: int, show_dialogue=True, show_cta=True, show_edge_anchor=True, show_watermark=True):
+    """Scene render + optional declarative library layers from story.json (absent fields = identical output):
+    scene.camera_moves: [{"name": "slow_push_in", "t0": 3.0, "dur": 2.0, "params": {...}}] (camera_moves.py, whole frame)
+    scene.fx_cues:      [{"name": "dust_puff", "t0": 5.2, "dur": 0.8, "x": 360, "y": 900, ...}] (fx_library.py, screen space)"""
+    moves, fx_cues = sc.get("camera_moves"), sc.get("fx_cues")
+    if not moves and not fx_cues:
+        return _render_scene_surf_base(sc, t, fi, show_dialogue, show_cta, show_edge_anchor, show_watermark)
+    surf, cam = _render_scene_surf_base(sc, t, fi, show_dialogue, show_cta, show_edge_anchor, show_watermark=False)
+    W, H = surf.get_width(), surf.get_height()
+    if moves:
+        import camera_moves as cmv
+        cm = cmv.compose_moves([(m["name"], float(m["t0"]), float(m.get("dur", 1.5)), m.get("params", {})) for m in moves], t)
+        cm["zoom"] = max(1.0, float(cm.get("zoom", 1.0)))  # never reveal the canvas edge
+        moved = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
+        mctx = cairo.Context(moved)
+        cmv.apply_camera_move(mctx, W, H, cm)
+        mctx.set_source_surface(surf, 0, 0)
+        mctx.paint()
+        surf = moved
+    ctx = cairo.Context(surf)
+    if fx_cues:
+        import fx_library as fxl
+        for cue in fx_cues:
+            extra = {k: v for k, v in cue.items() if k not in ("name", "t0", "dur", "x", "y")}
+            fxl.spawn_fx(ctx, cue["name"], float(cue.get("x", W * 0.5)), float(cue.get("y", H * 0.5)), t,
+                         float(cue["t0"]), float(cue.get("dur", 1.0)), **extra)
+    if show_watermark:
+        rig.draw_centered_watermark(ctx, W, H)
+    return surf, cam
+
+
+def _render_scene_surf_base(sc: dict, t: float, fi: int, show_dialogue=True, show_cta=True, show_edge_anchor=True, show_watermark=True):
     rig.qa_ledger_reset(True)  # faces recorded during this scene let bubbles steer clear of them
     stype = sc.get("type", "indoor_conversation")
     if stype in ("indoor_conversation", "outdoor_conversation"):

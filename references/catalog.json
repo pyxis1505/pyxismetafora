@@ -1,0 +1,5639 @@
+{
+ "version": "17.0.0",
+ "total_items": 393,
+ "sections": [
+  {
+   "kind": "fx",
+   "module": "fx_library",
+   "title": "Efek & partikel (story: scene.fx_cues)",
+   "items": [
+    {
+     "name": "fx.anger_vein_pop",
+     "kind": "emote",
+     "params": {},
+     "tags": [
+      "angry",
+      "comic",
+      "head",
+      "emote"
+     ],
+     "desc": "Urat marah berbentuk empat lengkung yang berdenyut."
+    },
+    {
+     "name": "fx.aurora_ribbon",
+     "kind": "atmosphere",
+     "params": {
+      "bands": 2
+     },
+     "tags": [
+      "night",
+      "magic",
+      "sky",
+      "atmosphere"
+     ],
+     "desc": "Pita aurora hijau-biru-ungu bergelombang di langit malam."
+    },
+    {
+     "name": "fx.blush_glow",
+     "kind": "emote",
+     "params": {
+      "gap": 60
+     },
+     "tags": [
+      "shy",
+      "love",
+      "face",
+      "emote"
+     ],
+     "desc": "Pipi merona dengan garis diagonal kecil khas komik."
+    },
+    {
+     "name": "fx.bokeh_orbs",
+     "kind": "atmosphere",
+     "params": {
+      "count": 12
+     },
+     "tags": [
+      "dreamy",
+      "night",
+      "loop",
+      "atmosphere"
+     ],
+     "desc": "Lingkaran bokeh lembut melayang untuk suasana mimpi atau kota malam."
+    },
+    {
+     "name": "fx.bubble_stream",
+     "kind": "atmosphere",
+     "params": {
+      "count": 12
+     },
+     "tags": [
+      "underwater",
+      "water",
+      "loop",
+      "atmosphere"
+     ],
+     "desc": "Aliran gelembung naik bergoyang untuk adegan bawah air."
+    },
+    {
+     "name": "fx.chain_link_snap",
+     "kind": "magic",
+     "params": {},
+     "tags": [
+      "chain",
+      "break",
+      "tension",
+      "magic"
+     ],
+     "desc": "Dua mata rantai terputus lalu terpental disertai percikan."
+    },
+    {
+     "name": "fx.checkmark_success_pop",
+     "kind": "ui",
+     "params": {},
+     "tags": [
+      "success",
+      "correct",
+      "quiz",
+      "ui"
+     ],
+     "desc": "Lingkaran mint dengan centang putih yang muncul membal."
+    },
+    {
+     "name": "fx.cherry_petals",
+     "kind": "atmosphere",
+     "params": {
+      "count": 14
+     },
+     "tags": [
+      "spring",
+      "romance",
+      "loop",
+      "atmosphere"
+     ],
+     "desc": "Kelopak sakura beterbangan, melambangkan musim semi atau romansa."
+    },
+    {
+     "name": "fx.coin_pop_shine",
+     "kind": "magic",
+     "params": {},
+     "tags": [
+      "reward",
+      "money",
+      "game",
+      "magic"
+     ],
+     "desc": "Koin emas melompat sambil berputar dan berkilau."
+    },
+    {
+     "name": "fx.confetti_burst",
+     "kind": "magic",
+     "params": {
+      "pieces": 34
+     },
+     "tags": [
+      "victory",
+      "party",
+      "celebration",
+      "magic"
+     ],
+     "desc": "Konfeti warna-warni meledak ke atas lalu jatuh berputar."
+    },
+    {
+     "name": "fx.cross_fail_pop",
+     "kind": "ui",
+     "params": {},
+     "tags": [
+      "fail",
+      "wrong",
+      "quiz",
+      "ui"
+     ],
+     "desc": "Lingkaran koral dengan silang putih yang bergetar saat salah."
+    },
+    {
+     "name": "fx.debris_chunks",
+     "kind": "impact",
+     "params": {
+      "chunks": 10
+     },
+     "tags": [
+      "explosion",
+      "smash",
+      "gravity",
+      "impact"
+     ],
+     "desc": "Pecahan batu/kayu terlempar membentuk busur gravitasi sambil berputar."
+    },
+    {
+     "name": "fx.dizzy_stars_orbit",
+     "kind": "emote",
+     "params": {},
+     "tags": [
+      "dizzy",
+      "hit",
+      "head",
+      "emote"
+     ],
+     "desc": "Bintang berputar mengitari kepala setelah terpukul atau pusing."
+    },
+    {
+     "name": "fx.domino_tap_ripple",
+     "kind": "interaction",
+     "params": {},
+     "tags": [
+      "chain_reaction",
+      "domino",
+      "trigger",
+      "interaction"
+     ],
+     "desc": "Domino terdorong miring dengan riak ketukan di lantai, pemicu reaksi berantai."
+    },
+    {
+     "name": "fx.dust_puff",
+     "kind": "impact",
+     "params": {
+      "spread": 1.0
+     },
+     "tags": [
+      "landing",
+      "footstep",
+      "ground",
+      "impact"
+     ],
+     "desc": "Kepulan debu di tanah saat mendarat, berlari, atau jatuh."
+    },
+    {
+     "name": "fx.ember_rise",
+     "kind": "atmosphere",
+     "params": {
+      "count": 16
+     },
+     "tags": [
+      "fire",
+      "warm",
+      "loop",
+      "atmosphere"
+     ],
+     "desc": "Bara api melayang naik sambil mengecil dan berubah warna."
+    },
+    {
+     "name": "fx.energy_charge_orb",
+     "kind": "magic",
+     "params": {},
+     "tags": [
+      "power",
+      "charge",
+      "tension",
+      "magic"
+     ],
+     "desc": "Bola energi membesar sambil menyedot partikel sekitar."
+    },
+    {
+     "name": "fx.exclamation_pop",
+     "kind": "emote",
+     "params": {},
+     "tags": [
+      "surprise",
+      "alert",
+      "head",
+      "emote"
+     ],
+     "desc": "Tanda seru muncul mengejut disertai garis kejut."
+    },
+    {
+     "name": "fx.falling_leaves",
+     "kind": "atmosphere",
+     "params": {
+      "count": 10
+     },
+     "tags": [
+      "autumn",
+      "loop",
+      "calm",
+      "atmosphere"
+     ],
+     "desc": "Daun berguguran berputar lembut; warna bisa diganti lewat color."
+    },
+    {
+     "name": "fx.fireflies",
+     "kind": "atmosphere",
+     "params": {
+      "count": 8
+     },
+     "tags": [
+      "night",
+      "magic",
+      "loop",
+      "atmosphere"
+     ],
+     "desc": "Kunang-kunang berpendar berkelok di malam hari."
+    },
+    {
+     "name": "fx.floating_dust_motes",
+     "kind": "atmosphere",
+     "params": {
+      "count": 28
+     },
+     "tags": [
+      "cozy",
+      "light",
+      "loop",
+      "atmosphere"
+     ],
+     "desc": "Butiran debu berkilau melayang pelan di berkas cahaya."
+    },
+    {
+     "name": "fx.fog_bank_drift",
+     "kind": "atmosphere",
+     "params": {
+      "layers": 6
+     },
+     "tags": [
+      "mist",
+      "mystery",
+      "loop",
+      "atmosphere"
+     ],
+     "desc": "Kabut tebal melayang pelan menutupi dasar adegan."
+    },
+    {
+     "name": "fx.god_rays",
+     "kind": "atmosphere",
+     "params": {
+      "rays": 6
+     },
+     "tags": [
+      "light",
+      "hope",
+      "forest",
+      "atmosphere"
+     ],
+     "desc": "Berkas cahaya diagonal dari sudut atas, memberi kesan harapan."
+    },
+    {
+     "name": "fx.ground_crack_spread",
+     "kind": "impact",
+     "params": {
+      "branches": 7
+     },
+     "tags": [
+      "slam",
+      "ground",
+      "heavy",
+      "impact"
+     ],
+     "desc": "Retakan tanah menyebar dari titik hantaman, dengan kerikil terlempar."
+    },
+    {
+     "name": "fx.growth_sprout_burst",
+     "kind": "magic",
+     "params": {},
+     "tags": [
+      "growth",
+      "time_lapse",
+      "plant",
+      "magic"
+     ],
+     "desc": "Tunas tumbuh dari tanah dengan daun membuka dan kilau, untuk adegan time-lapse."
+    },
+    {
+     "name": "fx.heart_pop",
+     "kind": "emote",
+     "params": {},
+     "tags": [
+      "love",
+      "happy",
+      "romance",
+      "emote"
+     ],
+     "desc": "Hati besar muncul membal dengan hati kecil melayang naik."
+    },
+    {
+     "name": "fx.heat_haze_shimmer",
+     "kind": "atmosphere",
+     "params": {
+      "bands": 5
+     },
+     "tags": [
+      "hot",
+      "desert",
+      "loop",
+      "atmosphere"
+     ],
+     "desc": "Pita tipis bergoyang naik meniru riak udara panas."
+    },
+    {
+     "name": "fx.idea_bulb_glow",
+     "kind": "emote",
+     "params": {},
+     "tags": [
+      "realization",
+      "idea",
+      "head",
+      "emote"
+     ],
+     "desc": "Bola lampu ide menyala dengan sinar berdenyut."
+    },
+    {
+     "name": "fx.impact_burst",
+     "kind": "impact",
+     "params": {
+      "spikes": 11
+     },
+     "tags": [
+      "hit",
+      "punch",
+      "comic",
+      "impact"
+     ],
+     "desc": "Ledakan bintang datar bergaya komik untuk pukulan atau tabrakan."
+    },
+    {
+     "name": "fx.lens_flare_soft",
+     "kind": "atmosphere",
+     "params": {
+      "axis": 0.35
+     },
+     "tags": [
+      "light",
+      "sun",
+      "cinematic",
+      "atmosphere"
+     ],
+     "desc": "Kilau lensa lembut dengan garis horizontal dan lingkaran hantu."
+    },
+    {
+     "name": "fx.level_up_ring",
+     "kind": "ui",
+     "params": {},
+     "tags": [
+      "progress",
+      "game",
+      "success",
+      "ui"
+     ],
+     "desc": "Cincin naik berlapis dengan panah untuk momen naik level."
+    },
+    {
+     "name": "fx.magic_swirl_trail",
+     "kind": "magic",
+     "params": {
+      "arms": 3
+     },
+     "tags": [
+      "magic",
+      "spell",
+      "energy",
+      "magic"
+     ],
+     "desc": "Pusaran partikel spiral bercahaya yang menutup ke pusat."
+    },
+    {
+     "name": "fx.motion_smear_trail",
+     "kind": "impact",
+     "params": {
+      "angle": 3.141592653589793
+     },
+     "tags": [
+      "speed",
+      "dash",
+      "throw",
+      "impact"
+     ],
+     "desc": "Bola bergerak dengan jejak bayangan memudar searah gerak."
+    },
+    {
+     "name": "fx.music_notes_float",
+     "kind": "emote",
+     "params": {},
+     "tags": [
+      "music",
+      "happy",
+      "singing",
+      "emote"
+     ],
+     "desc": "Nada musik melayang naik bergoyang, cocok untuk bersenandung."
+    },
+    {
+     "name": "fx.portal_ring",
+     "kind": "magic",
+     "params": {},
+     "tags": [
+      "portal",
+      "transition",
+      "fantasy",
+      "magic"
+     ],
+     "desc": "Portal oval berputar dengan percikan melayang dan bagian dalam gelap."
+    },
+    {
+     "name": "fx.progress_glow_pulse",
+     "kind": "ui",
+     "params": {
+      "value": 0.7
+     },
+     "tags": [
+      "progress",
+      "loading",
+      "hud",
+      "ui"
+     ],
+     "desc": "Bar progres yang terisi dengan ujung bercahaya berdenyut; atur value 0..1."
+    },
+    {
+     "name": "fx.question_marks_bob",
+     "kind": "emote",
+     "params": {},
+     "tags": [
+      "confused",
+      "curious",
+      "head",
+      "emote"
+     ],
+     "desc": "Tanda tanya melayang naik-turun saat bingung."
+    },
+    {
+     "name": "fx.rain_streaks_with_splashes",
+     "kind": "atmosphere",
+     "params": {
+      "count": 30
+     },
+     "tags": [
+      "rain",
+      "sad",
+      "loop",
+      "atmosphere"
+     ],
+     "desc": "Hujan miring dengan percikan kecil di tanah."
+    },
+    {
+     "name": "fx.sand_kickup",
+     "kind": "impact",
+     "params": {
+      "dir": 1
+     },
+     "tags": [
+      "desert",
+      "dash",
+      "ground",
+      "impact"
+     ],
+     "desc": "Pasir terlempar ke belakang saat berlari atau mengerem."
+    },
+    {
+     "name": "fx.shockwave_ring",
+     "kind": "impact",
+     "params": {
+      "squash": 1.0,
+      "rings": 3
+     },
+     "tags": [
+      "hit",
+      "slam",
+      "reveal",
+      "impact"
+     ],
+     "desc": "Cincin gelombang kejut melebar dengan kilau tipis."
+    },
+    {
+     "name": "fx.shooting_star",
+     "kind": "magic",
+     "params": {
+      "angle": 0.5
+     },
+     "tags": [
+      "night",
+      "wish",
+      "sky",
+      "magic"
+     ],
+     "desc": "Bintang jatuh meluncur diagonal dengan ekor bercahaya."
+    },
+    {
+     "name": "fx.sigh_breath_puff",
+     "kind": "emote",
+     "params": {
+      "dir": 1
+     },
+     "tags": [
+      "relief",
+      "cold",
+      "head",
+      "emote"
+     ],
+     "desc": "Hembusan napas atau helaan lega yang mengembang dan memudar."
+    },
+    {
+     "name": "fx.smoke_plume",
+     "kind": "impact",
+     "params": {
+      "wind": 0.4
+     },
+     "tags": [
+      "smoke",
+      "fire",
+      "aftermath",
+      "impact"
+     ],
+     "desc": "Asap tebal yang naik, melebar, dan terseret angin."
+    },
+    {
+     "name": "fx.snowfall_flakes",
+     "kind": "atmosphere",
+     "params": {
+      "count": 28
+     },
+     "tags": [
+      "winter",
+      "loop",
+      "calm",
+      "atmosphere"
+     ],
+     "desc": "Salju turun pelan: bulatan lembut dan beberapa kristal kecil."
+    },
+    {
+     "name": "fx.spark_shower",
+     "kind": "impact",
+     "params": {
+      "sparks": 22
+     },
+     "tags": [
+      "spark",
+      "weld",
+      "celebration",
+      "impact"
+     ],
+     "desc": "Hujan percikan api emas dengan jejak cahaya pendek."
+    },
+    {
+     "name": "fx.sparkle_twinkles",
+     "kind": "emote",
+     "params": {
+      "count": 6
+     },
+     "tags": [
+      "magic",
+      "shiny",
+      "happy",
+      "emote"
+     ],
+     "desc": "Bintang-bintang kecil berkedip bergantian untuk kesan berkilau."
+    },
+    {
+     "name": "fx.speed_lines",
+     "kind": "impact",
+     "params": {
+      "mode": "radial",
+      "angle": 0.0
+     },
+     "tags": [
+      "speed",
+      "dash",
+      "focus",
+      "impact"
+     ],
+     "desc": "Garis kecepatan: radial untuk fokus/kejutan atau searah untuk lari."
+    },
+    {
+     "name": "fx.splash_droplets",
+     "kind": "impact",
+     "params": {
+      "drops": 14
+     },
+     "tags": [
+      "water",
+      "splash",
+      "drop",
+      "impact"
+     ],
+     "desc": "Cipratan air berbentuk mahkota dengan butiran berkilau."
+    },
+    {
+     "name": "fx.steam_wisps",
+     "kind": "atmosphere",
+     "params": {
+      "wisps": 3
+     },
+     "tags": [
+      "steam",
+      "hot",
+      "loop",
+      "atmosphere"
+     ],
+     "desc": "Uap tipis meliuk naik, cocok untuk minuman panas atau mesin."
+    },
+    {
+     "name": "fx.sweat_drop",
+     "kind": "emote",
+     "params": {},
+     "tags": [
+      "nervous",
+      "awkward",
+      "head",
+      "emote"
+     ],
+     "desc": "Tetes keringat gugup di dekat kepala."
+    },
+    {
+     "name": "fx.tear_drop_trail",
+     "kind": "emote",
+     "params": {},
+     "tags": [
+      "sad",
+      "cry",
+      "head",
+      "emote"
+     ],
+     "desc": "Air mata menetes dengan jejak basah tipis di pipi."
+    },
+    {
+     "name": "fx.thought_cloud_puffs",
+     "kind": "emote",
+     "params": {},
+     "tags": [
+      "thinking",
+      "daydream",
+      "head",
+      "emote"
+     ],
+     "desc": "Awan pikiran dengan gelembung kecil yang muncul berurutan; isi dengan ikon."
+    },
+    {
+     "name": "fx.water_ripple_rings",
+     "kind": "impact",
+     "params": {
+      "rings": 3
+     },
+     "tags": [
+      "water",
+      "calm",
+      "ripple",
+      "impact"
+     ],
+     "desc": "Riak air konsentris di permukaan, cocok untuk tetesan atau pijakan."
+    },
+    {
+     "name": "fx.zzz_sleep",
+     "kind": "emote",
+     "params": {},
+     "tags": [
+      "sleep",
+      "tired",
+      "head",
+      "emote"
+     ],
+     "desc": "Huruf Z membesar naik pelan untuk karakter yang tertidur."
+    }
+   ]
+  },
+  {
+   "kind": "prop",
+   "module": "prop_library",
+   "title": "Prop / objek",
+   "items": [
+    {
+     "name": "prop.alarm_clock",
+     "kind": "daily",
+     "params": {
+      "state": "ring",
+      "color": "#c44555",
+      "t": 0.0,
+      "scale": 1.0
+     },
+     "tags": [
+      "bedroom",
+      "time",
+      "morning"
+     ],
+     "desc": "Jam weker berlonceng; state ring membuatnya bergetar, state idle diam.",
+     "anchor": "ground",
+     "size": [
+      84,
+      90
+     ]
+    },
+    {
+     "name": "prop.backpack",
+     "kind": "daily",
+     "params": {
+      "color": "#d1884d",
+      "t": 0.0,
+      "scale": 1.0
+     },
+     "tags": [
+      "school",
+      "travel",
+      "bag"
+     ],
+     "desc": "Ransel sekolah dengan kantong depan dan tali bahu.",
+     "anchor": "ground",
+     "size": [
+      90,
+      120
+     ]
+    },
+    {
+     "name": "prop.balance_scale",
+     "kind": "metaphor",
+     "params": {
+      "state": null,
+      "t": 0.0,
+      "scale": 1.0
+     },
+     "tags": [
+      "decision",
+      "compare",
+      "justice",
+      "tradeoff"
+     ],
+     "desc": "Timbangan dua piring; `state` -1..1 memiringkan neraca (positif = kanan lebih berat).",
+     "anchor": "ground",
+     "size": [
+      190,
+      160
+     ]
+    },
+    {
+     "name": "prop.bicycle",
+     "kind": "daily",
+     "params": {
+      "color": "#0f9eb8",
+      "travel": 0.0,
+      "t": 0.0,
+      "scale": 1.0
+     },
+     "tags": [
+      "transport",
+      "street",
+      "outdoor"
+     ],
+     "desc": "Sepeda dengan roda berputar; `travel` (px) menggerakkan putaran roda.",
+     "anchor": "ground",
+     "size": [
+      190,
+      110
+     ]
+    },
+    {
+     "name": "prop.calendar_page_flip",
+     "kind": "metaphor",
+     "params": {
+      "progress": null,
+      "t": 0.0,
+      "scale": 1.0
+     },
+     "tags": [
+      "time",
+      "date",
+      "days"
+     ],
+     "desc": "Kalender sobek-halaman; halaman atas terbalik sesuai `progress` 0..1.",
+     "anchor": "centre",
+     "size": [
+      100,
+      120
+     ]
+    },
+    {
+     "name": "prop.camera_retro",
+     "kind": "daily",
+     "params": {
+      "state": "idle",
+      "color": "#6c7a90",
+      "t": 0.0,
+      "scale": 1.0
+     },
+     "tags": [
+      "photo",
+      "retro",
+      "travel"
+     ],
+     "desc": "Kamera retro dengan lensa berlapis; state flash membuat lampu kilat menyala.",
+     "anchor": "ground",
+     "size": [
+      110,
+      80
+     ]
+    },
+    {
+     "name": "prop.candle_flame",
+     "kind": "daily",
+     "params": {
+      "color": "#fef3c7",
+      "t": 0.0,
+      "scale": 1.0
+     },
+     "tags": [
+      "light",
+      "cozy",
+      "ritual"
+     ],
+     "desc": "Lilin dengan nyala api yang berkedip lembut dan cahaya hangat.",
+     "anchor": "ground",
+     "size": [
+      50,
+      110
+     ]
+    },
+    {
+     "name": "prop.chess_king",
+     "kind": "metaphor",
+     "params": {
+      "color": "#704274",
+      "t": 0.0,
+      "scale": 1.0
+     },
+     "tags": [
+      "strategy",
+      "leader",
+      "game"
+     ],
+     "desc": "Bidak raja catur dengan mahkota salib emas dan alas membulat.",
+     "anchor": "ground",
+     "size": [
+      60,
+      120
+     ]
+    },
+    {
+     "name": "prop.coffee_mug_steam",
+     "kind": "daily",
+     "params": {
+      "color": "#3b83ba",
+      "t": 0.0,
+      "scale": 1.0
+     },
+     "tags": [
+      "table",
+      "warm",
+      "steam",
+      "cafe"
+     ],
+     "desc": "Mug kopi di meja dengan uap tipis yang naik terus-menerus.",
+     "anchor": "ground",
+     "size": [
+      70,
+      110
+     ]
+    },
+    {
+     "name": "prop.coin_stack",
+     "kind": "metaphor",
+     "params": {
+      "color": "#fbbf24",
+      "t": 0.0,
+      "scale": 1.0
+     },
+     "tags": [
+      "money",
+      "savings",
+      "finance"
+     ],
+     "desc": "Tiga tumpukan koin emas dengan kilau berkedip.",
+     "anchor": "ground",
+     "size": [
+      110,
+      90
+     ]
+    },
+    {
+     "name": "prop.crate_wooden",
+     "kind": "scene",
+     "params": {
+      "color": "#b27044",
+      "t": 0.0,
+      "scale": 1.0
+     },
+     "tags": [
+      "storage",
+      "warehouse",
+      "box"
+     ],
+     "desc": "Peti kayu bersilang diagonal dengan paku di sudut.",
+     "anchor": "ground",
+     "size": [
+      90,
+      90
+     ]
+    },
+    {
+     "name": "prop.desk_lamp",
+     "kind": "daily",
+     "params": {
+      "state": "on",
+      "t": 0.0,
+      "scale": 1.0
+     },
+     "tags": [
+      "desk",
+      "light",
+      "warm"
+     ],
+     "desc": "Lampu meja berlengan dengan kerucut cahaya hangat; state on/off.",
+     "anchor": "ground",
+     "size": [
+      100,
+      150
+     ]
+    },
+    {
+     "name": "prop.dominoes_row",
+     "kind": "metaphor",
+     "params": {
+      "progress": null,
+      "t": 0.0,
+      "scale": 1.0
+     },
+     "tags": [
+      "chain",
+      "cause",
+      "effect",
+      "domino"
+     ],
+     "desc": "Barisan domino yang jatuh berurutan sesuai `progress` 0..1 (efek berantai).",
+     "anchor": "ground",
+     "size": [
+      190,
+      70
+     ]
+    },
+    {
+     "name": "prop.door_wooden",
+     "kind": "scene",
+     "params": {
+      "state": "ajar",
+      "t": 0.0,
+      "scale": 1.0
+     },
+     "tags": [
+      "door",
+      "entrance",
+      "threshold",
+      "mystery"
+     ],
+     "desc": "Pintu kayu; state closed/ajar atau angka 0..1 mengatur celah cahaya yang terbuka.",
+     "anchor": "ground",
+     "size": [
+      110,
+      190
+     ]
+    },
+    {
+     "name": "prop.floor_fan",
+     "kind": "daily",
+     "params": {
+      "color": "#7dd3fc",
+      "t": 0.0,
+      "scale": 1.0
+     },
+     "tags": [
+      "summer",
+      "air",
+      "room"
+     ],
+     "desc": "Kipas angin berdiri dengan baling-baling berputar dan motion blur halus.",
+     "anchor": "ground",
+     "size": [
+      90,
+      150
+     ]
+    },
+    {
+     "name": "prop.gift_box_ribbon",
+     "kind": "daily",
+     "params": {
+      "color": "#f472b6",
+      "t": 0.0,
+      "scale": 1.0
+     },
+     "tags": [
+      "celebration",
+      "birthday",
+      "reward"
+     ],
+     "desc": "Kotak kado dengan pita silang dan simpul yang bergoyang halus.",
+     "anchor": "ground",
+     "size": [
+      96,
+      100
+     ]
+    },
+    {
+     "name": "prop.guitar_acoustic",
+     "kind": "daily",
+     "params": {
+      "color": "#d58a1b",
+      "tilt": 0.08,
+      "t": 0.0,
+      "scale": 1.0
+     },
+     "tags": [
+      "music",
+      "instrument",
+      "cafe"
+     ],
+     "desc": "Gitar akustik bersandar; senar bergetar halus saat state=strum.",
+     "anchor": "ground",
+     "size": [
+      80,
+      180
+     ]
+    },
+    {
+     "name": "prop.handbag",
+     "kind": "daily",
+     "params": {
+      "color": "#c44555",
+      "t": 0.0,
+      "scale": 1.0
+     },
+     "tags": [
+      "fashion",
+      "bag"
+     ],
+     "desc": "Tas tangan dengan pegangan lengkung dan kancing emas.",
+     "anchor": "ground",
+     "size": [
+      100,
+      100
+     ]
+    },
+    {
+     "name": "prop.headphones",
+     "kind": "daily",
+     "params": {
+      "color": "#a855f7",
+      "t": 0.0,
+      "scale": 1.0
+     },
+     "tags": [
+      "music",
+      "audio",
+      "tech"
+     ],
+     "desc": "Headphone over-ear dengan bantalan empuk dan lampu kecil berdenyut.",
+     "anchor": "centre",
+     "size": [
+      100,
+      100
+     ]
+    },
+    {
+     "name": "prop.hourglass_sand",
+     "kind": "metaphor",
+     "params": {
+      "progress": null,
+      "t": 0.0,
+      "scale": 1.0
+     },
+     "tags": [
+      "time",
+      "deadline",
+      "patience"
+     ],
+     "desc": "Jam pasir; pasir mengalir sesuai `progress` 0..1 (otomatis berulang tiap 8 detik jika kosong).",
+     "anchor": "ground",
+     "size": [
+      70,
+      130
+     ]
+    },
+    {
+     "name": "prop.key_golden",
+     "kind": "metaphor",
+     "params": {
+      "color": "#ffd166",
+      "t": 0.0,
+      "scale": 1.0
+     },
+     "tags": [
+      "secret",
+      "access",
+      "reward"
+     ],
+     "desc": "Kunci emas berhias yang berayun dan berkilau saat dipegang.",
+     "anchor": "centre",
+     "size": [
+      110,
+      70
+     ]
+    },
+    {
+     "name": "prop.ladder_wooden",
+     "kind": "scene",
+     "params": {
+      "color": "#b27044",
+      "tilt": 0.0,
+      "t": 0.0,
+      "scale": 1.0
+     },
+     "tags": [
+      "climb",
+      "progress",
+      "steps"
+     ],
+     "desc": "Tangga kayu dengan anak tangga yang bisa disandarkan miring.",
+     "anchor": "ground",
+     "size": [
+      70,
+      170
+     ]
+    },
+    {
+     "name": "prop.lantern_hanging",
+     "kind": "light",
+     "params": {
+      "color": "#d58a1b",
+      "t": 0.0,
+      "scale": 1.0
+     },
+     "tags": [
+      "light",
+      "night",
+      "cozy",
+      "hanging"
+     ],
+     "desc": "Lentera gantung yang berayun dan apinya berkedip dengan cahaya hangat.",
+     "anchor": "centre",
+     "size": [
+      70,
+      150
+     ]
+    },
+    {
+     "name": "prop.laptop_open",
+     "kind": "daily",
+     "params": {
+      "state": "typing",
+      "t": 0.0,
+      "scale": 1.0
+     },
+     "tags": [
+      "desk",
+      "tech",
+      "screen",
+      "work"
+     ],
+     "desc": "Laptop terbuka; state idle/typing/notification mengubah isi dan cahaya layar.",
+     "anchor": "ground",
+     "size": [
+      150,
+      110
+     ]
+    },
+    {
+     "name": "prop.letter_envelope",
+     "kind": "daily",
+     "params": {
+      "state": "sealed",
+      "color": "#fef3c7",
+      "t": 0.0,
+      "scale": 1.0
+     },
+     "tags": [
+      "mail",
+      "message",
+      "story"
+     ],
+     "desc": "Surat dalam amplop; state sealed (tersegel lilin) atau open (surat menyembul).",
+     "anchor": "ground",
+     "size": [
+      100,
+      90
+     ]
+    },
+    {
+     "name": "prop.light_bulb_idea",
+     "kind": "metaphor",
+     "params": {
+      "state": "on",
+      "t": 0.0,
+      "scale": 1.0
+     },
+     "tags": [
+      "idea",
+      "insight",
+      "eureka"
+     ],
+     "desc": "Bohlam ide yang menyala hangat dengan sinar berdenyut; state on/off atau 0..1.",
+     "anchor": "centre",
+     "size": [
+      90,
+      130
+     ]
+    },
+    {
+     "name": "prop.magnifying_glass",
+     "kind": "tool",
+     "params": {
+      "color": "#fbbf24",
+      "t": 0.0,
+      "scale": 1.0
+     },
+     "tags": [
+      "investigate",
+      "detail",
+      "search",
+      "zoom"
+     ],
+     "desc": "Kaca pembesar berbingkai emas dengan kilau yang menyapu lensa.",
+     "anchor": "centre",
+     "size": [
+      100,
+      130
+     ]
+    },
+    {
+     "name": "prop.maze_wall_block",
+     "kind": "scene",
+     "params": {
+      "color": "#318570",
+      "t": 0.0,
+      "scale": 1.0
+     },
+     "tags": [
+      "maze",
+      "puzzle",
+      "obstacle",
+      "hedge"
+     ],
+     "desc": "Blok dinding labirin semak-batu bergaya isometrik untuk menyusun labirin.",
+     "anchor": "ground",
+     "size": [
+      120,
+      100
+     ]
+    },
+    {
+     "name": "prop.medal_ribbon",
+     "kind": "metaphor",
+     "params": {
+      "color": "#c44555",
+      "t": 0.0,
+      "scale": 1.0
+     },
+     "tags": [
+      "success",
+      "award",
+      "hanging"
+     ],
+     "desc": "Medali emas bertali V yang berayun pelan dari titik gantung.",
+     "anchor": "centre",
+     "size": [
+      70,
+      130
+     ]
+    },
+    {
+     "name": "prop.open_notebook_pen",
+     "kind": "daily",
+     "params": {
+      "color": "#fef3c7",
+      "t": 0.0,
+      "scale": 1.0
+     },
+     "tags": [
+      "study",
+      "desk",
+      "writing"
+     ],
+     "desc": "Buku catatan terbuka; garis tulisan muncul perlahan oleh pena yang bergerak.",
+     "anchor": "ground",
+     "size": [
+      130,
+      70
+     ]
+    },
+    {
+     "name": "prop.padlock",
+     "kind": "metaphor",
+     "params": {
+      "state": "locked",
+      "t": 0.0,
+      "scale": 1.0
+     },
+     "tags": [
+      "security",
+      "access",
+      "secret"
+     ],
+     "desc": "Gembok emas; state locked/unlocked atau `progress` 0..1 membuka kait.",
+     "anchor": "centre",
+     "size": [
+      80,
+      110
+     ]
+    },
+    {
+     "name": "prop.photo_frame",
+     "kind": "daily",
+     "params": {
+      "color": "#b27044",
+      "t": 0.0,
+      "scale": 1.0
+     },
+     "tags": [
+      "memory",
+      "room",
+      "table"
+     ],
+     "desc": "Bingkai foto berdiri di meja dengan siluet dua sahabat dalam foto.",
+     "anchor": "ground",
+     "size": [
+      80,
+      100
+     ]
+    },
+    {
+     "name": "prop.pickaxe",
+     "kind": "tool",
+     "params": {
+      "tilt": 0.28,
+      "t": 0.0,
+      "scale": 1.0
+     },
+     "tags": [
+      "mining",
+      "dig",
+      "work"
+     ],
+     "desc": "Beliung tambang bersandar dengan kepala baja melengkung.",
+     "anchor": "ground",
+     "size": [
+      110,
+      140
+     ]
+    },
+    {
+     "name": "prop.piggy_bank",
+     "kind": "metaphor",
+     "params": {
+      "color": "#f472b6",
+      "t": 0.0,
+      "scale": 1.0
+     },
+     "tags": [
+      "money",
+      "savings",
+      "finance"
+     ],
+     "desc": "Celengan babi dengan koin yang jatuh ke lubang di punggung.",
+     "anchor": "ground",
+     "size": [
+      120,
+      100
+     ]
+    },
+    {
+     "name": "prop.potted_monstera",
+     "kind": "daily",
+     "params": {
+      "color": "#318570",
+      "t": 0.0,
+      "scale": 1.0
+     },
+     "tags": [
+      "plant",
+      "room",
+      "green"
+     ],
+     "desc": "Monstera berdaun lebar dalam pot terakota, daun bergoyang pelan.",
+     "anchor": "ground",
+     "size": [
+      130,
+      160
+     ]
+    },
+    {
+     "name": "prop.rope_coil",
+     "kind": "scene",
+     "params": {
+      "color": "#d9a27a",
+      "t": 0.0,
+      "scale": 1.0
+     },
+     "tags": [
+      "adventure",
+      "camp",
+      "knot"
+     ],
+     "desc": "Gulungan tali tambang melingkar dengan ujung tali menjuntai.",
+     "anchor": "ground",
+     "size": [
+      100,
+      50
+     ]
+    },
+    {
+     "name": "prop.seedling_pot",
+     "kind": "metaphor",
+     "params": {
+      "progress": null,
+      "t": 0.0,
+      "scale": 1.0
+     },
+     "tags": [
+      "growth",
+      "time_lapse",
+      "learning",
+      "plant"
+     ],
+     "desc": "Bibit dalam pot; `progress` 0..1 menumbuhkan batang dan daun (time-lapse).",
+     "anchor": "ground",
+     "size": [
+      80,
+      120
+     ]
+    },
+    {
+     "name": "prop.shovel",
+     "kind": "tool",
+     "params": {
+      "color": "#6c7a90",
+      "t": 0.0,
+      "scale": 1.0
+     },
+     "tags": [
+      "dig",
+      "garden",
+      "work"
+     ],
+     "desc": "Sekop menancap di gundukan tanah, dengan genggaman D.",
+     "anchor": "ground",
+     "size": [
+      80,
+      140
+     ]
+    },
+    {
+     "name": "prop.signpost_arrows",
+     "kind": "scene",
+     "params": {
+      "color": "#f472b6",
+      "t": 0.0,
+      "scale": 1.0
+     },
+     "tags": [
+      "direction",
+      "choice",
+      "crossroads"
+     ],
+     "desc": "Tiang petunjuk arah dengan tiga papan panah berlainan arah yang bergoyang pelan.",
+     "anchor": "ground",
+     "size": [
+      130,
+      180
+     ]
+    },
+    {
+     "name": "prop.smartphone_handheld",
+     "kind": "daily",
+     "params": {
+      "state": "notification",
+      "t": 0.0,
+      "scale": 1.0
+     },
+     "tags": [
+      "handheld",
+      "tech",
+      "screen"
+     ],
+     "desc": "Smartphone dipegang tangan; state idle/chat/notification mengubah layar.",
+     "anchor": "centre",
+     "size": [
+      80,
+      150
+     ]
+    },
+    {
+     "name": "prop.sneakers_pair",
+     "kind": "daily",
+     "params": {
+      "color": "#c44555",
+      "t": 0.0,
+      "scale": 1.0
+     },
+     "tags": [
+      "fashion",
+      "shoes",
+      "sport"
+     ],
+     "desc": "Sepasang sepatu sneaker dengan sol putih, tali, dan ujung berwarna.",
+     "anchor": "ground",
+     "size": [
+      130,
+      60
+     ]
+    },
+    {
+     "name": "prop.stacked_books",
+     "kind": "daily",
+     "params": {
+      "color": "#c44555",
+      "t": 0.0,
+      "scale": 1.0
+     },
+     "tags": [
+      "study",
+      "table",
+      "library"
+     ],
+     "desc": "Tumpukan empat buku warna-warni yang sedikit miring.",
+     "anchor": "ground",
+     "size": [
+      110,
+      90
+     ]
+    },
+    {
+     "name": "prop.stopwatch",
+     "kind": "metaphor",
+     "params": {
+      "color": "#6c7a90",
+      "t": 0.0,
+      "scale": 1.0
+     },
+     "tags": [
+      "time",
+      "race",
+      "deadline"
+     ],
+     "desc": "Stopwatch dengan jarum detik yang menyapu dan sektor waktu berwarna.",
+     "anchor": "centre",
+     "size": [
+      90,
+      110
+     ]
+    },
+    {
+     "name": "prop.succulent_pot",
+     "kind": "daily",
+     "params": {
+      "color": "#22b89b",
+      "t": 0.0,
+      "scale": 1.0
+     },
+     "tags": [
+      "plant",
+      "desk",
+      "green"
+     ],
+     "desc": "Sukulen mungil berdaun roset dalam pot kecil.",
+     "anchor": "ground",
+     "size": [
+      80,
+      80
+     ]
+    },
+    {
+     "name": "prop.tea_cup_saucer",
+     "kind": "daily",
+     "params": {
+      "color": "#f472b6",
+      "t": 0.0,
+      "scale": 1.0
+     },
+     "tags": [
+      "table",
+      "steam",
+      "cafe"
+     ],
+     "desc": "Cangkir teh dengan tatakan dan uap lembut.",
+     "anchor": "ground",
+     "size": [
+      90,
+      100
+     ]
+    },
+    {
+     "name": "prop.treasure_chest",
+     "kind": "metaphor",
+     "params": {
+      "state": "open",
+      "t": 0.0,
+      "scale": 1.0
+     },
+     "tags": [
+      "reward",
+      "treasure",
+      "discovery",
+      "glow"
+     ],
+     "desc": "Peti harta; state closed/open atau 0..1 membuka tutup dengan cahaya emas dan koin berkilau.",
+     "anchor": "ground",
+     "size": [
+      130,
+      150
+     ]
+    },
+    {
+     "name": "prop.trophy_cup",
+     "kind": "metaphor",
+     "params": {
+      "color": "#fbbf24",
+      "t": 0.0,
+      "scale": 1.0
+     },
+     "tags": [
+      "success",
+      "winner",
+      "reward"
+     ],
+     "desc": "Piala emas di atas alas kayu dengan kilau yang menyapu badan piala.",
+     "anchor": "ground",
+     "size": [
+      100,
+      140
+     ]
+    },
+    {
+     "name": "prop.umbrella",
+     "kind": "daily",
+     "params": {
+      "state": "open",
+      "color": "#a855f7",
+      "t": 0.0,
+      "scale": 1.0
+     },
+     "tags": [
+      "rain",
+      "weather",
+      "accessory"
+     ],
+     "desc": "Payung; state open/closed (atau angka 0..1) mengatur bukaan kanopi.",
+     "anchor": "ground",
+     "size": [
+      130,
+      130
+     ]
+    },
+    {
+     "name": "prop.wall_poster_frame",
+     "kind": "daily",
+     "params": {
+      "color": "#93553a",
+      "t": 0.0,
+      "scale": 1.0
+     },
+     "tags": [
+      "wall",
+      "room",
+      "art"
+     ],
+     "desc": "Poster berbingkai kayu bergambar gunung dan matahari, menempel di dinding.",
+     "anchor": "centre",
+     "size": [
+      110,
+      140
+     ]
+    },
+    {
+     "name": "prop.water_bottle",
+     "kind": "daily",
+     "params": {
+      "color": "#38bdf8",
+      "t": 0.0,
+      "scale": 1.0
+     },
+     "tags": [
+      "sport",
+      "health",
+      "table"
+     ],
+     "desc": "Botol minum olahraga dengan label dan permukaan air berkilau.",
+     "anchor": "ground",
+     "size": [
+      44,
+      120
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "creature",
+   "module": "creature_library",
+   "title": "Hewan & makhluk pendamping",
+   "items": [
+    {
+     "name": "creature.butterfly_flutter",
+     "kind": "creature",
+     "params": {
+      "color": "#f59e0b",
+      "t": 0.0,
+      "scale": 1.0,
+      "facing": 1
+     },
+     "tags": [
+      "insect",
+      "spring",
+      "flying",
+      "loop"
+     ],
+     "desc": "Kupu-kupu mengepak dengan melayang naik-turun yang halus.",
+     "anchor": "centre",
+     "layer": "character",
+     "size": [
+      90,
+      80
+     ]
+    },
+    {
+     "name": "creature.cat_sitting",
+     "kind": "creature",
+     "params": {
+      "color": "#d1884d",
+      "t": 0.0,
+      "scale": 1.0,
+      "facing": 1
+     },
+     "tags": [
+      "pet",
+      "cat",
+      "cozy",
+      "idle"
+     ],
+     "desc": "Kucing duduk manis: ekor bergoyang, telinga berkedut, dan berkedip halus.",
+     "anchor": "ground",
+     "layer": "character",
+     "size": [
+      110,
+      120
+     ]
+    },
+    {
+     "name": "creature.cat_walking",
+     "kind": "creature",
+     "params": {
+      "color": "#d9a27a",
+      "travel": 0.0,
+      "t": 0.0,
+      "scale": 1.0,
+      "facing": 1
+     },
+     "tags": [
+      "pet",
+      "cat",
+      "walk",
+      "loop"
+     ],
+     "desc": "Kucing berjalan; langkah kaki terkunci pada jarak tempuh `travel` (piksel).",
+     "anchor": "ground",
+     "layer": "character",
+     "size": [
+      120,
+      100
+     ]
+    },
+    {
+     "name": "creature.dog_running",
+     "kind": "creature",
+     "params": {
+      "color": "#b27044",
+      "travel": 0.0,
+      "t": 0.0,
+      "scale": 1.0,
+      "facing": 1
+     },
+     "tags": [
+      "pet",
+      "dog",
+      "run",
+      "loop"
+     ],
+     "desc": "Anjing berlari galop; ayunan kaki dan telinga terkunci pada `travel`.",
+     "anchor": "ground",
+     "layer": "character",
+     "size": [
+      140,
+      100
+     ]
+    },
+    {
+     "name": "creature.dog_sitting",
+     "kind": "creature",
+     "params": {
+      "color": "#d9a27a",
+      "t": 0.0,
+      "scale": 1.0,
+      "facing": 1
+     },
+     "tags": [
+      "pet",
+      "dog",
+      "happy",
+      "idle"
+     ],
+     "desc": "Anjing duduk riang: ekor mengibas, telinga berkedut, lidah bernapas.",
+     "anchor": "ground",
+     "layer": "character",
+     "size": [
+      110,
+      120
+     ]
+    },
+    {
+     "name": "creature.firefly_swarm",
+     "kind": "creature",
+     "params": {
+      "color": "#fbbf24",
+      "n": 14,
+      "t": 0.0,
+      "scale": 1.0,
+      "facing": 1
+     },
+     "tags": [
+      "night",
+      "ambient",
+      "glow",
+      "magic"
+     ],
+     "desc": "Kumpulan kunang-kunang melayang acak dengan kerlip cahaya lembut; `n` = jumlah.",
+     "anchor": "centre",
+     "layer": "midground",
+     "size": [
+      240,
+      180
+     ]
+    },
+    {
+     "name": "creature.fish_school",
+     "kind": "creature",
+     "params": {
+      "color": "#38bdf8",
+      "n": 9,
+      "t": 0.0,
+      "scale": 1.0,
+      "facing": 1
+     },
+     "tags": [
+      "ocean",
+      "school",
+      "ambient",
+      "loop"
+     ],
+     "desc": "Kawanan ikan kecil berputar melingkar dengan ekor menyapu; `n` = jumlah ikan.",
+     "anchor": "centre",
+     "layer": "midground",
+     "size": [
+      200,
+      120
+     ]
+    },
+    {
+     "name": "creature.jellyfish_drift",
+     "kind": "creature",
+     "params": {
+      "color": "#fb7185",
+      "t": 0.0,
+      "scale": 1.0,
+      "facing": 1
+     },
+     "tags": [
+      "ocean",
+      "ambient",
+      "glow",
+      "drift"
+     ],
+     "desc": "Ubur-ubur melayang berdenyut dengan lengan bergelombang dan tepi lonceng bergerigi.",
+     "anchor": "centre",
+     "layer": "midground",
+     "size": [
+      100,
+      150
+     ]
+    },
+    {
+     "name": "creature.koi_fish",
+     "kind": "creature",
+     "params": {
+      "color": "#f9edc8",
+      "travel": 0.0,
+      "t": 0.0,
+      "scale": 1.0,
+      "facing": 1
+     },
+     "tags": [
+      "pond",
+      "zen",
+      "swim",
+      "loop"
+     ],
+     "desc": "Ikan koi tampak atas berenang meliuk dengan sirip dan ekor tembus cahaya.",
+     "anchor": "centre",
+     "layer": "midground",
+     "size": [
+      170,
+      80
+     ]
+    },
+    {
+     "name": "creature.owl_blink",
+     "kind": "creature",
+     "params": {
+      "color": "#93553a",
+      "t": 0.0,
+      "scale": 1.0,
+      "facing": 1
+     },
+     "tags": [
+      "bird",
+      "night",
+      "wise",
+      "blink"
+     ],
+     "desc": "Burung hantu bijak di dahan: kelopak mata menutup halus, kepala bergoyang pelan.",
+     "anchor": "ground",
+     "layer": "character",
+     "size": [
+      90,
+      120
+     ]
+    },
+    {
+     "name": "creature.pigeon_walking",
+     "kind": "creature",
+     "params": {
+      "color": "#6c7a90",
+      "travel": 0.0,
+      "t": 0.0,
+      "scale": 1.0,
+      "facing": 1
+     },
+     "tags": [
+      "bird",
+      "city",
+      "walk",
+      "loop"
+     ],
+     "desc": "Merpati berjalan dengan kepala mengangguk mengikuti langkah (`travel`).",
+     "anchor": "ground",
+     "layer": "character",
+     "size": [
+      100,
+      90
+     ]
+    },
+    {
+     "name": "creature.sea_turtle_swim",
+     "kind": "creature",
+     "params": {
+      "color": "#318570",
+      "t": 0.0,
+      "scale": 1.0,
+      "facing": 1
+     },
+     "tags": [
+      "ocean",
+      "turtle",
+      "calm",
+      "swim"
+     ],
+     "desc": "Penyu berenang santai: sirip depan mengayuh, tubuh naik-turun pelan.",
+     "anchor": "centre",
+     "layer": "midground",
+     "size": [
+      150,
+      90
+     ]
+    },
+    {
+     "name": "creature.sheep_grazing",
+     "kind": "creature",
+     "params": {
+      "color": "#f9edc8",
+      "t": 0.0,
+      "scale": 1.0,
+      "facing": 1
+     },
+     "tags": [
+      "farm",
+      "nature",
+      "graze",
+      "calm"
+     ],
+     "desc": "Domba berbulu tebal merumput: kepala menunduk mengunyah di rumput.",
+     "anchor": "ground",
+     "layer": "character",
+     "size": [
+      130,
+      100
+     ]
+    },
+    {
+     "name": "creature.small_robot_helper",
+     "kind": "creature",
+     "params": {
+      "color": "#69afc0",
+      "t": 0.0,
+      "scale": 1.0,
+      "facing": 1
+     },
+     "tags": [
+      "robot",
+      "helper",
+      "tech",
+      "companion"
+     ],
+     "desc": "Robot kecil pendamping melayang dengan roket bergetar, antena berdenyut, mata berkedip.",
+     "anchor": "ground",
+     "layer": "character",
+     "size": [
+      90,
+      130
+     ]
+    },
+    {
+     "name": "creature.songbird_perched",
+     "kind": "creature",
+     "params": {
+      "color": "#d1884d",
+      "t": 0.0,
+      "scale": 1.0,
+      "facing": 1
+     },
+     "tags": [
+      "bird",
+      "nature",
+      "idle",
+      "cute"
+     ],
+     "desc": "Burung kecil bertengger: melompat sesekali dan memiringkan kepala.",
+     "anchor": "ground",
+     "layer": "character",
+     "size": [
+      80,
+      80
+     ]
+    },
+    {
+     "name": "creature.squirrel_nibble",
+     "kind": "creature",
+     "params": {
+      "color": "#b27044",
+      "t": 0.0,
+      "scale": 1.0,
+      "facing": 1
+     },
+     "tags": [
+      "forest",
+      "nature",
+      "snack",
+      "idle"
+     ],
+     "desc": "Tupai duduk menggerogoti biji ek dengan pipi dan ekor lebat yang bergoyang.",
+     "anchor": "ground",
+     "layer": "character",
+     "size": [
+      100,
+      130
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "location",
+   "module": "location_library",
+   "title": "Lokasi baru (story: scene.room untuk interior / scene.world untuk eksterior)",
+   "items": [
+    {
+     "name": "loc.beach_sunset_pier",
+     "kind": "location_outdoor",
+     "params": {
+      "t": 0.0,
+      "cam_x": 0.0,
+      "mood": null,
+      "weather": null
+     },
+     "tags": [
+      "pantai",
+      "senja",
+      "laut",
+      "romantis"
+     ],
+     "desc": "Dermaga kayu di tepi laut saat senja, ombak berkilau dan camar terbang."
+    },
+    {
+     "name": "loc.cafe_terrace_paris_style",
+     "kind": "location_outdoor",
+     "params": {
+      "t": 0.0,
+      "cam_x": 0.0,
+      "mood": null,
+      "weather": null
+     },
+     "tags": [
+      "kafe",
+      "eropa",
+      "teras",
+      "romantis"
+     ],
+     "desc": "Teras kafe jalan Eropa dengan awning bergaris dan lampu string."
+    },
+    {
+     "name": "loc.cozy_bookstore",
+     "kind": "location_indoor",
+     "params": {
+      "t": 0.0,
+      "cam_x": 0.0,
+      "mood": null,
+      "weather": null
+     },
+     "tags": [
+      "toko buku",
+      "hangat",
+      "malam",
+      "membaca"
+     ],
+     "desc": "Toko buku hangat dengan rak tinggi, tangga geser, dan tanda buka."
+    },
+    {
+     "name": "loc.desert_dunes_night",
+     "kind": "location_outdoor",
+     "params": {
+      "t": 0.0,
+      "cam_x": 0.0,
+      "mood": null,
+      "weather": null
+     },
+     "tags": [
+      "gurun",
+      "malam",
+      "bintang",
+      "api unggun"
+     ],
+     "desc": "Bukit pasir malam hari, bulan besar, kaktus, dan api unggun kecil."
+    },
+    {
+     "name": "loc.farm_field_golden_hour",
+     "kind": "location_outdoor",
+     "params": {
+      "t": 0.0,
+      "cam_x": 0.0,
+      "mood": null,
+      "weather": null
+     },
+     "tags": [
+      "ladang",
+      "pedesaan",
+      "jam emas"
+     ],
+     "desc": "Ladang jam emas dengan lumbung merah, kincir angin, dan jerami."
+    },
+    {
+     "name": "loc.gym_locker_room",
+     "kind": "location_indoor",
+     "params": {
+      "t": 0.0,
+      "cam_x": 0.0,
+      "mood": null,
+      "weather": null
+     },
+     "tags": [
+      "gym",
+      "olahraga",
+      "loker"
+     ],
+     "desc": "Ruang ganti gym dengan loker biru-oranye, bangku kayu, dan handuk."
+    },
+    {
+     "name": "loc.home_kitchen_morning",
+     "kind": "location_indoor",
+     "params": {
+      "t": 0.0,
+      "cam_x": 0.0,
+      "mood": null,
+      "weather": null
+     },
+     "tags": [
+      "rumah",
+      "dapur",
+      "pagi",
+      "hangat"
+     ],
+     "desc": "Dapur rumah pagi hari dengan sinar matahari dan teko beruap."
+    },
+    {
+     "name": "loc.hospital_corridor",
+     "kind": "location_indoor",
+     "params": {
+      "t": 0.0,
+      "cam_x": 0.0,
+      "mood": null,
+      "weather": null
+     },
+     "tags": [
+      "rumah sakit",
+      "koridor",
+      "tenang"
+     ],
+     "desc": "Koridor rumah sakit bersih dengan lampu langit-langit dan siluet lewat."
+    },
+    {
+     "name": "loc.mosque_courtyard_dusk",
+     "kind": "location_outdoor",
+     "params": {
+      "t": 0.0,
+      "cam_x": 0.0,
+      "mood": null,
+      "weather": null
+     },
+     "tags": [
+      "masjid",
+      "senja",
+      "arsitektur",
+      "tenang"
+     ],
+     "desc": "Halaman masjid senja dengan kubah, menara, arkade, dan kolam (tanpa figur)."
+    },
+    {
+     "name": "loc.mountain_summit_dawn",
+     "kind": "location_outdoor",
+     "params": {
+      "t": 0.0,
+      "cam_x": 0.0,
+      "mood": null,
+      "weather": null
+     },
+     "tags": [
+      "gunung",
+      "fajar",
+      "puncak",
+      "inspirasi"
+     ],
+     "desc": "Puncak gunung saat fajar dengan lautan awan dan bendera berkibar."
+    },
+    {
+     "name": "loc.music_stage_backstage",
+     "kind": "location_indoor",
+     "params": {
+      "t": 0.0,
+      "cam_x": 0.0,
+      "mood": null,
+      "weather": null
+     },
+     "tags": [
+      "musik",
+      "panggung",
+      "konser"
+     ],
+     "desc": "Belakang panggung dengan tirai, speaker, dan lampu sorot menyapu."
+    },
+    {
+     "name": "loc.night_market_stalls",
+     "kind": "location_outdoor",
+     "params": {
+      "t": 0.0,
+      "cam_x": 0.0,
+      "mood": null,
+      "weather": null
+     },
+     "tags": [
+      "pasar malam",
+      "ramai",
+      "lampion",
+      "kuliner"
+     ],
+     "desc": "Pasar malam penuh lapak, lampu bohlam, lampion, dan uap makanan."
+    },
+    {
+     "name": "loc.park_playground",
+     "kind": "location_outdoor",
+     "params": {
+      "t": 0.0,
+      "cam_x": 0.0,
+      "mood": null,
+      "weather": null
+     },
+     "tags": [
+      "taman",
+      "anak",
+      "bermain",
+      "ceria"
+     ],
+     "desc": "Taman bermain dengan ayunan, perosotan, jungkat-jungkit, dan balon."
+    },
+    {
+     "name": "loc.rainy_bus_stop_night",
+     "kind": "location_outdoor",
+     "params": {
+      "t": 0.0,
+      "cam_x": 0.0,
+      "mood": null,
+      "weather": null
+     },
+     "tags": [
+      "hujan",
+      "malam",
+      "halte",
+      "melankolis"
+     ],
+     "desc": "Halte bus malam hujan dengan lampu jalan, genangan, dan mobil lewat."
+    },
+    {
+     "name": "loc.riverside_rice_terraces",
+     "kind": "location_outdoor",
+     "params": {
+      "t": 0.0,
+      "cam_x": 0.0,
+      "mood": null,
+      "weather": null
+     },
+     "tags": [
+      "sawah",
+      "terasering",
+      "sungai",
+      "pagi"
+     ],
+     "desc": "Sawah terasering tepi sungai dengan gunung berkabut dan bangau."
+    },
+    {
+     "name": "loc.school_classroom",
+     "kind": "location_indoor",
+     "params": {
+      "t": 0.0,
+      "cam_x": 0.0,
+      "mood": null,
+      "weather": null
+     },
+     "tags": [
+      "sekolah",
+      "belajar",
+      "kelas"
+     ],
+     "desc": "Ruang kelas dengan papan tulis hijau, meja, jam dinding, dan jendela."
+    },
+    {
+     "name": "loc.science_lab",
+     "kind": "location_indoor",
+     "params": {
+      "t": 0.0,
+      "cam_x": 0.0,
+      "mood": null,
+      "weather": null
+     },
+     "tags": [
+      "lab",
+      "sains",
+      "eksperimen"
+     ],
+     "desc": "Laboratorium dengan labu bergelembung, monitor data, dan papan rumus."
+    },
+    {
+     "name": "loc.snowy_village_square",
+     "kind": "location_outdoor",
+     "params": {
+      "t": 0.0,
+      "cam_x": 0.0,
+      "mood": null,
+      "weather": null
+     },
+     "tags": [
+      "salju",
+      "desa",
+      "musim dingin",
+      "hangat"
+     ],
+     "desc": "Alun-alun desa bersalju dengan rumah berjendela hangat dan lampu jalan."
+    },
+    {
+     "name": "loc.space_station_window",
+     "kind": "location_indoor",
+     "params": {
+      "t": 0.0,
+      "cam_x": 0.0,
+      "mood": null,
+      "weather": null
+     },
+     "tags": [
+      "luar angkasa",
+      "sains",
+      "futuristik"
+     ],
+     "desc": "Modul stasiun luar angkasa dengan jendela panorama ke planet."
+    },
+    {
+     "name": "loc.temple_courtyard_lanterns",
+     "kind": "location_outdoor",
+     "params": {
+      "t": 0.0,
+      "cam_x": 0.0,
+      "mood": null,
+      "weather": null
+     },
+     "tags": [
+      "kuil",
+      "lampion",
+      "senja",
+      "tenang"
+     ],
+     "desc": "Halaman kuil senja dengan pagoda, lampion merah, dan kelopak jatuh."
+    },
+    {
+     "name": "loc.tropical_forest_trail",
+     "kind": "location_outdoor",
+     "params": {
+      "t": 0.0,
+      "cam_x": 0.0,
+      "mood": null,
+      "weather": null
+     },
+     "tags": [
+      "hutan",
+      "tropis",
+      "petualangan",
+      "alam"
+     ],
+     "desc": "Jalur tanah di hutan tropis dengan palem bergoyang dan kupu-kupu."
+    },
+    {
+     "name": "loc.underwater_coral_reef",
+     "kind": "location_outdoor",
+     "params": {
+      "t": 0.0,
+      "cam_x": 0.0,
+      "mood": null,
+      "weather": null
+     },
+     "tags": [
+      "laut",
+      "bawah air",
+      "terumbu",
+      "ikan"
+     ],
+     "desc": "Terumbu karang berwarna dengan ikan bergerombol dan gelembung naik."
+    }
+   ]
+  },
+  {
+   "kind": "cast",
+   "module": "cast_library",
+   "title": "Preset karakter siap pakai (story: characters.*.preset)",
+   "items": [
+    {
+     "name": "cast.anxious_planner",
+     "kind": "cast",
+     "params": {
+      "shirt": "#EF4444",
+      "dark": "#7F1D1D",
+      "cuff": "#F8FAFC",
+      "hair": "#6B3F2A",
+      "hair_style": "side_part_short",
+      "pants": "#1F2937",
+      "shoe": "#F8FAFC",
+      "skin": "#F0C39E",
+      "skin_shade": "#D49E76",
+      "outfit": "polo",
+      "glasses": "rect",
+      "accessory": "lanyard_badge",
+      "acc_color": "#F59E0B"
+     },
+     "tags": [
+      "young_adult",
+      "anxious",
+      "planner",
+      "stressed",
+      "perfectionist",
+      "boy",
+      "office",
+      "protagonist",
+      "cast"
+     ],
+     "desc": "Perencana berpolo merah dan lanyard; cemas, perfeksionis, jadwalnya selalu penuh."
+    },
+    {
+     "name": "cast.athlete_basketball",
+     "kind": "cast",
+     "params": {
+      "shirt": "#6D28D9",
+      "dark": "#4B1F9A",
+      "cuff": "#F5B841",
+      "hair": "#1E1B2E",
+      "hair_style": "buzz_clean",
+      "pants": "#111827",
+      "shoe": "#F5B841",
+      "skin": "#6B4330",
+      "skin_shade": "#4E2E20",
+      "outfit": "varsity_jacket"
+     },
+     "tags": [
+      "young_adult",
+      "athlete",
+      "basketball",
+      "confident",
+      "team",
+      "boy",
+      "sporty",
+      "cast"
+     ],
+     "desc": "Pemain basket berjaket varsity ungu-emas; percaya diri, jiwa tim, motivator di lapangan."
+    },
+    {
+     "name": "cast.athlete_runner",
+     "kind": "cast",
+     "params": {
+      "shirt": "#F59E0B",
+      "dark": "#A56D12",
+      "cuff": "#F8FAFC",
+      "hair": "#2B1B17",
+      "hair_style": "ponytail",
+      "pants": "#111827",
+      "shoe": "#38BDF8",
+      "skin": "#C98E68",
+      "skin_shade": "#A36B49",
+      "outfit": "jersey",
+      "headwear": "headband",
+      "headwear_color": "#EF4444"
+     },
+     "tags": [
+      "young_adult",
+      "athlete",
+      "runner",
+      "disciplined",
+      "sporty",
+      "woman",
+      "energetic",
+      "cast"
+     ],
+     "desc": "Pelari berikat kepala merah; disiplin, tahan banting, mengejar rekor pribadi."
+    },
+    {
+     "name": "cast.calm_mentor",
+     "kind": "cast",
+     "params": {
+      "shirt": "#22B89B",
+      "dark": "#1A7E71",
+      "cuff": "#F5D58A",
+      "hair": "#94A3B8",
+      "hair_style": "wavy_bob",
+      "pants": "#1F3B52",
+      "shoe": "#E2E8F0",
+      "skin": "#C98E68",
+      "skin_shade": "#A36B49",
+      "outfit": "kurta",
+      "glasses": "round",
+      "facial_hair": "full_beard",
+      "facial_hair_color": "#CBD5E1"
+     },
+     "tags": [
+      "adult",
+      "calm",
+      "mentor",
+      "wise",
+      "patient",
+      "boy",
+      "teacher",
+      "cast"
+     ],
+     "desc": "Mentor berkurta toska dan janggut kelabu; tenang, sabar, memberi ruang untuk bernapas."
+    },
+    {
+     "name": "cast.chef_apprentice",
+     "kind": "cast",
+     "params": {
+      "shirt": "#334155",
+      "dark": "#252F43",
+      "cuff": "#1E2639",
+      "hair": "#1E1B2E",
+      "hair_style": "ponytail",
+      "pants": "#1E293B",
+      "shoe": "#F8FAFC",
+      "skin": "#F0C39E",
+      "skin_shade": "#D49E76",
+      "outfit": "apron",
+      "headwear": "bandana",
+      "headwear_color": "#EF4444"
+     },
+     "tags": [
+      "young_adult",
+      "chef",
+      "apprentice",
+      "kitchen",
+      "eager",
+      "woman",
+      "food",
+      "cast"
+     ],
+     "desc": "Koki magang berbandana merah dan celemek; gugup tapi bersemangat belajar resep."
+    },
+    {
+     "name": "cast.chef_energetic",
+     "kind": "cast",
+     "params": {
+      "shirt": "#F8FAFC",
+      "dark": "#CBD5E1",
+      "cuff": "#EF4444",
+      "hair": "#2B1B17",
+      "hair_style": "buzz_clean",
+      "pants": "#1F2937",
+      "shoe": "#1E293B",
+      "skin": "#D99B72",
+      "skin_shade": "#B57850",
+      "outfit": "chef_coat",
+      "headwear": "chef_hat",
+      "headwear_color": "#F8FAFC",
+      "facial_hair": "mustache"
+     },
+     "tags": [
+      "adult",
+      "chef",
+      "kitchen",
+      "energetic",
+      "passionate",
+      "food",
+      "cast"
+     ],
+     "desc": "Kepala koki bertopi tinggi dan kumis tebal; bersemangat, tegas, perfeksionis soal rasa."
+    },
+    {
+     "name": "cast.creative_photographer",
+     "kind": "cast",
+     "params": {
+      "shirt": "#E11D48",
+      "dark": "#98173A",
+      "cuff": "#F8FAFC",
+      "hair": "#1F2A44",
+      "hair_style": "locs_tied",
+      "pants": "#334155",
+      "shoe": "#F8FAFC",
+      "skin": "#8D5A3C",
+      "skin_shade": "#6B412A",
+      "outfit": "overalls",
+      "accessory": "crossbody_bag",
+      "acc_color": "#F5B841",
+      "headwear": "bucket_hat",
+      "headwear_color": "#F5B841"
+     },
+     "tags": [
+      "young_adult",
+      "photographer",
+      "creative",
+      "artist",
+      "free_spirit",
+      "woman",
+      "cast"
+     ],
+     "desc": "Fotografer lepas berbucket hat dan tas kamera; kreatif, peka cahaya, mudah terpesona."
+    },
+    {
+     "name": "cast.dad_casual",
+     "kind": "cast",
+     "params": {
+      "shirt": "#3B82F6",
+      "dark": "#2A5AAD",
+      "cuff": "#F8FAFC",
+      "hair": "#4A2C22",
+      "hair_style": "side_part_short",
+      "pants": "#374151",
+      "shoe": "#E2E8F0",
+      "skin": "#F7D0B0",
+      "skin_shade": "#D9A682",
+      "outfit": "polo",
+      "facial_hair": "stubble"
+     },
+     "tags": [
+      "adult",
+      "dad",
+      "family",
+      "casual",
+      "relaxed",
+      "boy",
+      "parent",
+      "cast"
+     ],
+     "desc": "Ayah berpolo biru dengan jenggot tipis; santai, humoris, pelan-pelan belajar jadi ayah."
+    },
+    {
+     "name": "cast.delivery_rider",
+     "kind": "cast",
+     "params": {
+      "shirt": "#10B981",
+      "dark": "#0E7E60",
+      "cuff": "#F8FAFC",
+      "hair": "#1E1B2E",
+      "hair_style": "buzz_clean",
+      "pants": "#1F2937",
+      "shoe": "#F59E0B",
+      "skin": "#C98E68",
+      "skin_shade": "#A36B49",
+      "outfit": "bomber_jacket",
+      "headwear": "baseball_cap",
+      "headwear_color": "#10B981",
+      "accessory": "crossbody_bag",
+      "acc_color": "#F59E0B"
+     },
+     "tags": [
+      "adult",
+      "delivery",
+      "rider",
+      "hardworking",
+      "hustle",
+      "street",
+      "cast"
+     ],
+     "desc": "Kurir bertas selempang dan topi hijau; kerja cepat, sabar menghadapi macet dan pelanggan."
+    },
+    {
+     "name": "cast.doctor_calm",
+     "kind": "cast",
+     "params": {
+      "shirt": "#F1F5F9",
+      "dark": "#CBD5E1",
+      "cuff": "#0284C7",
+      "hair": "#334155",
+      "hair_style": "pixie_cut",
+      "pants": "#0F172A",
+      "shoe": "#334155",
+      "skin": "#E8B490",
+      "skin_shade": "#C68F6B",
+      "outfit": "lab_coat",
+      "accessory": "stethoscope",
+      "acc_color": "#94A3B8",
+      "glasses": "rect"
+     },
+     "tags": [
+      "adult",
+      "doctor",
+      "health",
+      "calm",
+      "professional",
+      "hospital",
+      "cast"
+     ],
+     "desc": "Dokter berjas lab putih dan stetoskop; tenang, jelas, menenangkan pasien yang cemas."
+    },
+    {
+     "name": "cast.elder_grandma_hijab",
+     "kind": "cast",
+     "params": {
+      "shirt": "#9A4E04",
+      "dark": "#69380D",
+      "cuff": "#F5D58A",
+      "hair": "#94A3B8",
+      "hair_style": "side_part",
+      "pants": "#4B5563",
+      "shoe": "#E2E8F0",
+      "skin": "#F0C39E",
+      "skin_shade": "#D49E76",
+      "outfit": "kurta",
+      "headwear": "hijab_wrap",
+      "headwear_color": "#0D7D72",
+      "glasses": "round"
+     },
+     "tags": [
+      "elder",
+      "grandma",
+      "hijab",
+      "wise",
+      "warm",
+      "woman",
+      "family",
+      "cast"
+     ],
+     "desc": "Nenek berhijab toska dan kurta cokelat; penyayang, bijak, resep dan petuahnya turun-temurun."
+    },
+    {
+     "name": "cast.elder_grandpa_storyteller",
+     "kind": "cast",
+     "params": {
+      "shirt": "#6B7280",
+      "dark": "#4A505F",
+      "cuff": "#374151",
+      "hair": "#E2E8F0",
+      "hair_style": "side_part_short",
+      "pants": "#374151",
+      "shoe": "#78350F",
+      "skin": "#C98E68",
+      "skin_shade": "#A36B49",
+      "outfit": "cardigan",
+      "headwear": "newsboy_cap",
+      "headwear_color": "#A16207",
+      "facial_hair": "full_beard",
+      "facial_hair_color": "#F1F5F9",
+      "glasses": "round"
+     },
+     "tags": [
+      "elder",
+      "grandpa",
+      "storyteller",
+      "wise",
+      "warm",
+      "boy",
+      "mentor",
+      "cast"
+     ],
+     "desc": "Kakek berjanggut putih dan kacamata bulat; pendongeng yang selalu punya kisah untuk setiap masalah."
+    },
+    {
+     "name": "cast.engineer_site",
+     "kind": "cast",
+     "params": {
+      "shirt": "#F59E0B",
+      "dark": "#A56D12",
+      "cuff": "#F8FAFC",
+      "hair": "#334155",
+      "hair_style": "side_part_short",
+      "pants": "#334155",
+      "shoe": "#78350F",
+      "skin": "#C98E68",
+      "skin_shade": "#A36B49",
+      "outfit": "puffer_vest",
+      "headwear": "hard_hat",
+      "headwear_color": "#F5B841",
+      "facial_hair": "stubble"
+     },
+     "tags": [
+      "adult",
+      "engineer",
+      "construction",
+      "practical",
+      "diligent",
+      "boy",
+      "cast"
+     ],
+     "desc": "Insinyur lapangan berhelm kuning dan rompi oranye; praktis, teliti soal keselamatan."
+    },
+    {
+     "name": "cast.farmer_elder",
+     "kind": "cast",
+     "params": {
+      "shirt": "#78716C",
+      "dark": "#534F52",
+      "cuff": "#F8FAFC",
+      "hair": "#E2E8F0",
+      "hair_style": "side_part_short",
+      "pants": "#2F4F6F",
+      "shoe": "#78350F",
+      "skin": "#8D5A3C",
+      "skin_shade": "#6B412A",
+      "outfit": "overalls",
+      "headwear": "sun_hat",
+      "headwear_color": "#F5D58A",
+      "facial_hair": "full_beard",
+      "facial_hair_color": "#E2E8F0"
+     },
+     "tags": [
+      "elder",
+      "farmer",
+      "patient",
+      "wise",
+      "nature",
+      "village",
+      "boy",
+      "cast"
+     ],
+     "desc": "Petani sepuh berjanggut putih dan topi jerami; sabar, bijak membaca musim."
+    },
+    {
+     "name": "cast.farmer_woman",
+     "kind": "cast",
+     "params": {
+      "shirt": "#84CC16",
+      "dark": "#4D7C0F",
+      "cuff": "#F8FAFC",
+      "hair": "#6B3F2A",
+      "hair_style": "ponytail",
+      "pants": "#4B5563",
+      "shoe": "#78350F",
+      "skin": "#B97C56",
+      "skin_shade": "#945D3B",
+      "outfit": "polo",
+      "headwear": "sun_hat",
+      "headwear_color": "#F5D58A"
+     },
+     "tags": [
+      "adult",
+      "farmer",
+      "hardworking",
+      "nature",
+      "village",
+      "woman",
+      "resilient",
+      "cast"
+     ],
+     "desc": "Petani perempuan bertopi lebar dan kemeja hijau; tangguh, hangat, akrab dengan tanah."
+    },
+    {
+     "name": "cast.festival_kurta_man",
+     "kind": "cast",
+     "params": {
+      "shirt": "#14B8A6",
+      "dark": "#117E78",
+      "cuff": "#F5D58A",
+      "hair": "#1E1B2E",
+      "hair_style": "slicked_back",
+      "pants": "#F1F5F9",
+      "shoe": "#78350F",
+      "skin": "#B97C56",
+      "skin_shade": "#945D3B",
+      "outfit": "kurta",
+      "facial_hair": "short_beard"
+     },
+     "tags": [
+      "adult",
+      "festival",
+      "cultural",
+      "friendly",
+      "boy",
+      "kurta",
+      "cast"
+     ],
+     "desc": "Pria berkurta toska dan celana putih; ramah, bangga akan budaya dan perayaan keluarga."
+    },
+    {
+     "name": "cast.gym_trainer",
+     "kind": "cast",
+     "params": {
+      "shirt": "#0EA5E9",
+      "dark": "#0D71A4",
+      "cuff": "#F8FAFC",
+      "hair": "#6B3F2A",
+      "hair_style": "pixie_cut",
+      "pants": "#111827",
+      "shoe": "#F43F5E",
+      "skin": "#FFE1C6",
+      "skin_shade": "#E6B08A",
+      "outfit": "jersey",
+      "headwear": "headband",
+      "headwear_color": "#F8FAFC"
+     },
+     "tags": [
+      "adult",
+      "trainer",
+      "athlete",
+      "motivator",
+      "energetic",
+      "woman",
+      "sporty",
+      "cast"
+     ],
+     "desc": "Pelatih kebugaran berikat kepala putih; motivator, positif, percaya konsistensi kecil."
+    },
+    {
+     "name": "cast.kid_curious_girl",
+     "kind": "cast",
+     "params": {
+      "shirt": "#F5B841",
+      "dark": "#A57E35",
+      "cuff": "#F8FAFC",
+      "hair": "#2B1B17",
+      "hair_style": "twin_buns",
+      "pants": "#2C3E66",
+      "shoe": "#E0565B",
+      "skin": "#B97C56",
+      "skin_shade": "#945D3B",
+      "outfit": "overalls"
+     },
+     "tags": [
+      "kid",
+      "curious",
+      "student",
+      "girl",
+      "playful",
+      "cast"
+     ],
+     "desc": "Anak perempuan SD yang rasa ingin tahunya besar, selalu bertanya 'kenapa?'."
+    },
+    {
+     "name": "cast.kid_rain_explorer",
+     "kind": "cast",
+     "params": {
+      "shirt": "#F5B841",
+      "dark": "#A57E35",
+      "cuff": "#7B5F2F",
+      "hair": "#6B3F2A",
+      "hair_style": "pixie_cut",
+      "pants": "#38598B",
+      "shoe": "#E0565B",
+      "skin": "#FFE1C6",
+      "skin_shade": "#E6B08A",
+      "outfit": "raincoat",
+      "headwear": "bucket_hat",
+      "headwear_color": "#38BDF8"
+     },
+     "tags": [
+      "kid",
+      "adventurous",
+      "outdoor",
+      "cheerful",
+      "rain",
+      "cast"
+     ],
+     "desc": "Anak berjas hujan kuning dan topi bucket biru, suka bermain genangan dan menjelajah."
+    },
+    {
+     "name": "cast.kid_shy_bookworm",
+     "kind": "cast",
+     "params": {
+      "shirt": "#8B5CF6",
+      "dark": "#5F41AD",
+      "cuff": "#483386",
+      "hair": "#1F2A44",
+      "hair_style": "pixie_cut",
+      "pants": "#334155",
+      "shoe": "#F8FAFC",
+      "skin": "#F0C39E",
+      "skin_shade": "#D49E76",
+      "outfit": "cardigan",
+      "glasses": "round"
+     },
+     "tags": [
+      "kid",
+      "shy",
+      "bookish",
+      "student",
+      "quiet",
+      "cast"
+     ],
+     "desc": "Anak pemalu berkacamata bulat yang lebih nyaman dengan buku daripada keramaian."
+    },
+    {
+     "name": "cast.kid_sporty_boy",
+     "kind": "cast",
+     "params": {
+      "shirt": "#EF4444",
+      "dark": "#A13137",
+      "cuff": "#F8FAFC",
+      "hair": "#1E1B2E",
+      "hair_style": "buzz_clean",
+      "pants": "#1F2937",
+      "shoe": "#F8FAFC",
+      "skin": "#E8B490",
+      "skin_shade": "#C68F6B",
+      "outfit": "jersey"
+     },
+     "tags": [
+      "kid",
+      "sporty",
+      "energetic",
+      "boy",
+      "athlete",
+      "cast"
+     ],
+     "desc": "Anak laki-laki lincah berseragam jersey merah, penuh energi dan tak bisa diam."
+    },
+    {
+     "name": "cast.librarian_gentle",
+     "kind": "cast",
+     "params": {
+      "shirt": "#8B7355",
+      "dark": "#5F5043",
+      "cuff": "#5E4B33",
+      "hair": "#94A3B8",
+      "hair_style": "bun",
+      "pants": "#4B5563",
+      "shoe": "#E2E8F0",
+      "skin": "#F7D0B0",
+      "skin_shade": "#D9A682",
+      "outfit": "cardigan",
+      "glasses": "round",
+      "scarf": "#D97706"
+     },
+     "tags": [
+      "elder",
+      "librarian",
+      "gentle",
+      "quiet",
+      "books",
+      "woman",
+      "wise",
+      "cast"
+     ],
+     "desc": "Pustakawan berambut kelabu dan syal oranye; lembut, hening, tahu semua rak buku."
+    },
+    {
+     "name": "cast.mom_busy",
+     "kind": "cast",
+     "params": {
+      "shirt": "#F97316",
+      "dark": "#A85019",
+      "cuff": "#7D3E1A",
+      "hair": "#1E1B2E",
+      "hair_style": "top_knot",
+      "pants": "#1F2937",
+      "shoe": "#F8FAFC",
+      "skin": "#E8B490",
+      "skin_shade": "#C68F6B",
+      "outfit": "hoodie",
+      "accessory": "crossbody_bag",
+      "acc_color": "#0EA5E9"
+     },
+     "tags": [
+      "adult",
+      "mom",
+      "family",
+      "busy",
+      "multitasker",
+      "woman",
+      "parent",
+      "cast"
+     ],
+     "desc": "Ibu berhoodie oranye dengan tas selempang; serba bisa, selalu mengatur segalanya sekaligus."
+    },
+    {
+     "name": "cast.nurse_caring",
+     "kind": "cast",
+     "params": {
+      "shirt": "#22B89B",
+      "dark": "#1A7E71",
+      "cuff": "#E0F2FE",
+      "hair": "#6B3F2A",
+      "hair_style": "bun",
+      "pants": "#1F3B52",
+      "shoe": "#F8FAFC",
+      "skin": "#F7D0B0",
+      "skin_shade": "#D9A682",
+      "outfit": "scrubs",
+      "accessory": "stethoscope",
+      "acc_color": "#CBD5E1"
+     },
+     "tags": [
+      "adult",
+      "nurse",
+      "health",
+      "caring",
+      "calm",
+      "woman",
+      "hospital",
+      "cast"
+     ],
+     "desc": "Perawat berseragam scrub toska dengan stetoskop; lembut, tenang, sigap saat darurat."
+    },
+    {
+     "name": "cast.office_manager_sharp",
+     "kind": "cast",
+     "params": {
+      "shirt": "#0F766E",
+      "dark": "#0D5253",
+      "cuff": "#F8FAFC",
+      "hair": "#1F2A44",
+      "hair_style": "long_straight",
+      "pants": "#0F172A",
+      "shoe": "#1E293B",
+      "skin": "#F0C39E",
+      "skin_shade": "#D49E76",
+      "outfit": "blazer",
+      "glasses": "rect",
+      "accessory": "lanyard_badge",
+      "acc_color": "#F59E0B"
+     },
+     "tags": [
+      "adult",
+      "manager",
+      "office",
+      "sharp",
+      "decisive",
+      "woman",
+      "professional",
+      "cast"
+     ],
+     "desc": "Manajer berblazer teal dan lanyard; tajam, tegas mengambil keputusan, deadline selalu jelas."
+    },
+    {
+     "name": "cast.rescue_worker",
+     "kind": "cast",
+     "params": {
+      "shirt": "#EF4444",
+      "dark": "#A13137",
+      "cuff": "#F5B841",
+      "hair": "#1E1B2E",
+      "hair_style": "buzz_clean",
+      "pants": "#1F2937",
+      "shoe": "#1E293B",
+      "skin": "#6B4330",
+      "skin_shade": "#4E2E20",
+      "outfit": "raincoat",
+      "headwear": "hard_hat",
+      "headwear_color": "#F8FAFC",
+      "facial_hair": "stubble"
+     },
+     "tags": [
+      "adult",
+      "firefighter",
+      "rescue",
+      "brave",
+      "serious",
+      "emergency",
+      "boy",
+      "cast"
+     ],
+     "desc": "Petugas penyelamat berjas reflektif merah dan helm putih; berani, tenang saat genting."
+    },
+    {
+     "name": "cast.scientist_lab",
+     "kind": "cast",
+     "params": {
+      "shirt": "#F1F5F9",
+      "dark": "#CBD5E1",
+      "cuff": "#6366F1",
+      "hair": "#1E1B2E",
+      "hair_style": "afro_puff",
+      "pants": "#1E293B",
+      "shoe": "#38BDF8",
+      "skin": "#8D5A3C",
+      "skin_shade": "#6B412A",
+      "outfit": "lab_coat",
+      "glasses": "round",
+      "accessory": "earrings_small",
+      "acc_color": "#FFD166"
+     },
+     "tags": [
+      "adult",
+      "scientist",
+      "curious",
+      "smart",
+      "lab",
+      "woman",
+      "research",
+      "cast"
+     ],
+     "desc": "Ilmuwan berambut afro dan jas lab; penasaran, analitis, antusias pada data."
+    },
+    {
+     "name": "cast.shop_owner_warm",
+     "kind": "cast",
+     "params": {
+      "shirt": "#D97706",
+      "dark": "#93530E",
+      "cuff": "#783B03",
+      "hair": "#2B1B17",
+      "hair_style": "side_part_short",
+      "pants": "#334155",
+      "shoe": "#1E293B",
+      "skin": "#D99B72",
+      "skin_shade": "#B57850",
+      "outfit": "apron",
+      "headwear": "newsboy_cap",
+      "headwear_color": "#78716C",
+      "facial_hair": "mustache"
+     },
+     "tags": [
+      "adult",
+      "shop_owner",
+      "friendly",
+      "community",
+      "market",
+      "boy",
+      "warm",
+      "cast"
+     ],
+     "desc": "Pemilik warung bertopi pet dan celemek; ramah, hafal pelanggan dan harga langganan."
+    },
+    {
+     "name": "cast.street_musician",
+     "kind": "cast",
+     "params": {
+      "shirt": "#F43F5E",
+      "dark": "#A52E48",
+      "cuff": "#7A253D",
+      "hair": "#2B1B17",
+      "hair_style": "locs_tied",
+      "pants": "#1F2937",
+      "shoe": "#F8FAFC",
+      "skin": "#6B4330",
+      "skin_shade": "#4E2E20",
+      "outfit": "denim_jacket",
+      "headwear": "bandana",
+      "headwear_color": "#F5B841",
+      "accessory": "earrings_small",
+      "acc_color": "#FFD166"
+     },
+     "tags": [
+      "young_adult",
+      "musician",
+      "creative",
+      "free_spirit",
+      "street",
+      "artist",
+      "cast"
+     ],
+     "desc": "Musisi jalanan berlocs dan bandana kuning; bebas, hangat, bercerita lewat lagu."
+    },
+    {
+     "name": "cast.student_coder_boy",
+     "kind": "cast",
+     "params": {
+      "shirt": "#0EA5E9",
+      "dark": "#0D71A4",
+      "cuff": "#0C5680",
+      "hair": "#2B1B17",
+      "hair_style": "curly",
+      "pants": "#1E293B",
+      "shoe": "#F59E0B",
+      "skin": "#E8B490",
+      "skin_shade": "#C68F6B",
+      "outfit": "hoodie",
+      "glasses": "rect",
+      "facial_hair": "stubble",
+      "headwear": "beanie",
+      "headwear_color": "#334155"
+     },
+     "tags": [
+      "young_adult",
+      "student",
+      "programmer",
+      "tech",
+      "nerd",
+      "boy",
+      "cast"
+     ],
+     "desc": "Mahasiswa informatika berberanie dengan janggut tipis, begadang demi debugging."
+    },
+    {
+     "name": "cast.student_uni_girl",
+     "kind": "cast",
+     "params": {
+      "shirt": "#F472B6",
+      "dark": "#A55083",
+      "cuff": "#7A3D67",
+      "hair": "#6B3F2A",
+      "hair_style": "wavy_bob",
+      "pants": "#334155",
+      "shoe": "#F8FAFC",
+      "skin": "#F7D0B0",
+      "skin_shade": "#D9A682",
+      "outfit": "denim_jacket",
+      "accessory": "backpack_straps",
+      "acc_color": "#0EA5E9"
+     },
+     "tags": [
+      "young_adult",
+      "student",
+      "university",
+      "social",
+      "girl",
+      "backpack",
+      "cast"
+     ],
+     "desc": "Mahasiswi ceria dengan jaket denim dan ransel biru; sibuk organisasi dan tugas kelompok."
+    },
+    {
+     "name": "cast.teacher_strict",
+     "kind": "cast",
+     "params": {
+      "shirt": "#1E293B",
+      "dark": "#171F31",
+      "cuff": "#D93B58",
+      "hair": "#1E1B2E",
+      "hair_style": "side_part_short",
+      "pants": "#0F172A",
+      "shoe": "#1E293B",
+      "skin": "#E8B490",
+      "skin_shade": "#C68F6B",
+      "outfit": "blazer",
+      "glasses": "rect",
+      "facial_hair": "short_beard",
+      "necktie": "#D93B58"
+     },
+     "tags": [
+      "adult",
+      "teacher",
+      "strict",
+      "disciplined",
+      "school",
+      "boy",
+      "serious",
+      "cast"
+     ],
+     "desc": "Guru berblazer gelap dan dasi merah; disiplin, tegas, tapi diam-diam peduli."
+    },
+    {
+     "name": "cast.teacher_warm",
+     "kind": "cast",
+     "params": {
+      "shirt": "#EC4899",
+      "dark": "#9F346F",
+      "cuff": "#9D174D",
+      "hair": "#4A2C22",
+      "hair_style": "wavy_bob",
+      "pants": "#334155",
+      "shoe": "#F8FAFC",
+      "skin": "#F7D0B0",
+      "skin_shade": "#D9A682",
+      "outfit": "cardigan",
+      "glasses": "round",
+      "accessory": "lanyard_badge",
+      "acc_color": "#F59E0B"
+     },
+     "tags": [
+      "adult",
+      "teacher",
+      "warm",
+      "patient",
+      "school",
+      "woman",
+      "mentor",
+      "cast"
+     ],
+     "desc": "Guru kelas berkardigan merah muda; sabar, hangat, selalu punya contoh yang mudah dipahami."
+    },
+    {
+     "name": "cast.teen_bookish_boy",
+     "kind": "cast",
+     "params": {
+      "shirt": "#14B8A6",
+      "dark": "#117E78",
+      "cuff": "#0F5F60",
+      "hair": "#1E1B2E",
+      "hair_style": "undercut_quiff",
+      "pants": "#334155",
+      "shoe": "#E2E8F0",
+      "skin": "#8D5A3C",
+      "skin_shade": "#6B412A",
+      "outfit": "polo",
+      "glasses": "round",
+      "accessory": "backpack_straps",
+      "acc_color": "#F59E0B"
+     },
+     "tags": [
+      "teen",
+      "student",
+      "smart",
+      "ambitious",
+      "boy",
+      "backpack",
+      "cast"
+     ],
+     "desc": "Siswa berkacamata dengan ransel kuning; ambisius dan selalu siap dengan jawaban."
+    },
+    {
+     "name": "cast.teen_gamer",
+     "kind": "cast",
+     "params": {
+      "shirt": "#6366F1",
+      "dark": "#4548A9",
+      "cuff": "#353884",
+      "hair": "#1E1B2E",
+      "hair_style": "side_part_short",
+      "pants": "#1F2937",
+      "shoe": "#F43F5E",
+      "skin": "#F7D0B0",
+      "skin_shade": "#D9A682",
+      "outfit": "hoodie",
+      "glasses": "rect",
+      "headwear": "headphones_over_ear",
+      "headwear_color": "#334155"
+     },
+     "tags": [
+      "teen",
+      "gamer",
+      "tech",
+      "introvert",
+      "hoodie",
+      "cast"
+     ],
+     "desc": "Remaja gamer berheadphone dan hoodie ungu; jago strategi, canggung di dunia nyata."
+    },
+    {
+     "name": "cast.teen_skater_girl",
+     "kind": "cast",
+     "params": {
+      "shirt": "#10B981",
+      "dark": "#0E7E60",
+      "cuff": "#0D5F4E",
+      "hair": "#2B1B17",
+      "hair_style": "long_straight",
+      "pants": "#1F2937",
+      "shoe": "#F43F5E",
+      "skin": "#C98E68",
+      "skin_shade": "#A36B49",
+      "outfit": "denim_jacket",
+      "headwear": "baseball_cap",
+      "headwear_color": "#EF4444"
+     },
+     "tags": [
+      "teen",
+      "skater",
+      "bold",
+      "rebel",
+      "girl",
+      "sporty",
+      "cast"
+     ],
+     "desc": "Remaja perempuan skater bertopi merah; berani, blak-blakan, tidak takut jatuh."
+    },
+    {
+     "name": "cast.teen_student_hijab",
+     "kind": "cast",
+     "params": {
+      "shirt": "#0EA5E9",
+      "dark": "#0D71A4",
+      "cuff": "#E0F2FE",
+      "hair": "#334155",
+      "hair_style": "side_part",
+      "pants": "#1E293B",
+      "shoe": "#F8FAFC",
+      "skin": "#F0C39E",
+      "skin_shade": "#D49E76",
+      "outfit": "cardigan",
+      "headwear": "hijab_wrap",
+      "headwear_color": "#F59E0B",
+      "accessory": "none"
+     },
+     "tags": [
+      "teen",
+      "student",
+      "hijab",
+      "diligent",
+      "friendly",
+      "girl",
+      "cast"
+     ],
+     "desc": "Pelajar berhijab mustard yang rajin dan hangat, teman belajar yang bisa diandalkan."
+    },
+    {
+     "name": "cast.young_entrepreneur",
+     "kind": "cast",
+     "params": {
+      "shirt": "#1E293B",
+      "dark": "#171F31",
+      "cuff": "#F59E0B",
+      "hair": "#2B1B17",
+      "hair_style": "slicked_back",
+      "pants": "#0F172A",
+      "shoe": "#F8FAFC",
+      "skin": "#D99B72",
+      "skin_shade": "#B57850",
+      "outfit": "blazer",
+      "facial_hair": "short_beard",
+      "necktie": "#F59E0B"
+     },
+     "tags": [
+      "young_adult",
+      "entrepreneur",
+      "ambitious",
+      "hustle",
+      "business",
+      "boy",
+      "cast"
+     ],
+     "desc": "Pendiri startup berblazer gelap dengan aksen emas; ambisius, selalu terburu-buru."
+    },
+    {
+     "name": "cast.young_programmer_woman",
+     "kind": "cast",
+     "params": {
+      "shirt": "#8B5CF6",
+      "dark": "#5F41AD",
+      "cuff": "#483386",
+      "hair": "#1E1B2E",
+      "hair_style": "top_knot",
+      "pants": "#1E293B",
+      "shoe": "#E2E8F0",
+      "skin": "#F0C39E",
+      "skin_shade": "#D49E76",
+      "outfit": "hoodie",
+      "glasses": "round",
+      "accessory": "lanyard_badge",
+      "acc_color": "#38BDF8"
+     },
+     "tags": [
+      "young_adult",
+      "programmer",
+      "tech",
+      "focused",
+      "woman",
+      "office",
+      "cast"
+     ],
+     "desc": "Programmer perempuan berkonde atas dengan lanyard biru; fokus, teliti, kopi nomor satu."
+    }
+   ]
+  },
+  {
+   "kind": "camera_move",
+   "module": "camera_moves",
+   "title": "Gerakan kamera (story: scene.camera_moves)",
+   "items": [
+    {
+     "name": "cam.crane_down",
+     "kind": "camera_move",
+     "params": {
+      "drop": 160.0,
+      "zoom_to": 1.06,
+      "easing": "ease_in_out"
+     },
+     "tags": [
+      "crane",
+      "vertical"
+     ],
+     "desc": "Kamera turun perlahan menuju subjek di bawah.",
+     "speed": "slow",
+     "duration": 1.5
+    },
+    {
+     "name": "cam.crane_up",
+     "kind": "camera_move",
+     "params": {
+      "rise": 160.0,
+      "zoom_to": 1.04,
+      "easing": "ease_in_out"
+     },
+     "tags": [
+      "crane",
+      "vertical"
+     ],
+     "desc": "Kamera naik seperti derek, memperlihatkan pemandangan dari atas.",
+     "speed": "slow",
+     "duration": 1.5
+    },
+    {
+     "name": "cam.crash_zoom",
+     "kind": "camera_move",
+     "params": {
+      "zoom_to": 1.7,
+      "shake": 5.0,
+      "easing": "ease_in_out"
+     },
+     "tags": [
+      "zoom",
+      "shock"
+     ],
+     "desc": "Crash zoom dramatis dengan getar kecil untuk kejutan atau komedi.",
+     "speed": "fast",
+     "duration": 1.5
+    },
+    {
+     "name": "cam.dolly_zoom_vertigo",
+     "kind": "camera_move",
+     "params": {
+      "strength": 0.28,
+      "easing": "ease_in_out"
+     },
+     "tags": [
+      "vertigo",
+      "tension"
+     ],
+     "desc": "Efek vertigo: subjek tetap, latar melebar; untuk momen sadar atau ngeri.",
+     "speed": "slow",
+     "duration": 1.5
+    },
+    {
+     "name": "cam.dramatic_low_angle_rise",
+     "kind": "camera_move",
+     "params": {
+      "start_y": -120.0,
+      "zoom_from": 1.18,
+      "zoom_to": 1.04,
+      "tilt_deg": 2.5,
+      "easing": "ease_in_out"
+     },
+     "tags": [
+      "low_angle",
+      "hero"
+     ],
+     "desc": "Kamera bangkit dari sudut rendah, membuat subjek tampak heroik.",
+     "speed": "slow",
+     "duration": 1.5
+    },
+    {
+     "name": "cam.drift_hold",
+     "kind": "camera_move",
+     "params": {
+      "amp": 5.0,
+      "cycles": 1.0
+     },
+     "tags": [
+      "hold",
+      "ambient"
+     ],
+     "desc": "Hanyut sangat halus untuk shot diam agar tidak pernah statis (aturan L08).",
+     "speed": "slow",
+     "duration": 5.0
+    },
+    {
+     "name": "cam.dutch_tilt_in",
+     "kind": "camera_move",
+     "params": {
+      "deg": 7.0,
+      "easing": "ease_in_out"
+     },
+     "tags": [
+      "dutch",
+      "tension"
+     ],
+     "desc": "Kamera miring perlahan (dutch angle) untuk rasa tidak nyaman.",
+     "speed": "medium",
+     "duration": 1.5
+    },
+    {
+     "name": "cam.earthquake_shake",
+     "kind": "camera_move",
+     "params": {
+      "amp": 22.0,
+      "freq": 9.0,
+      "decay": 3.2,
+      "seed": 0,
+      "dur": 1.5
+     },
+     "tags": [
+      "shake",
+      "impact"
+     ],
+     "desc": "Guncangan kuat yang meluruh, untuk ledakan atau benturan.",
+     "speed": "medium",
+     "duration": 1.5
+    },
+    {
+     "name": "cam.follow_lead",
+     "kind": "camera_move",
+     "params": {
+      "path": [
+       [
+        360,
+        640
+       ],
+       [
+        460,
+        600
+       ],
+       [
+        560,
+        700
+       ]
+      ],
+      "lag": 0.18,
+      "gain": 0.35,
+      "zoom": 1.06
+     },
+     "tags": [
+      "follow",
+      "tracking"
+     ],
+     "desc": "Kamera mengikuti subjek di sepanjang lintasan dengan sedikit tertinggal.",
+     "speed": "slow",
+     "duration": 1.5
+    },
+    {
+     "name": "cam.handheld_breath",
+     "kind": "camera_move",
+     "params": {
+      "amp": 6.0,
+      "rot": 0.35,
+      "seed": 0,
+      "dur": 4.0
+     },
+     "tags": [
+      "handheld",
+      "ambient"
+     ],
+     "desc": "Getar kamera genggam halus seperti bernapas; hidupkan adegan tenang.",
+     "speed": "slow",
+     "duration": 4.0
+    },
+    {
+     "name": "cam.heartbeat_pulse_zoom",
+     "kind": "camera_move",
+     "params": {
+      "beats": 2.0,
+      "amp": 0.035
+     },
+     "tags": [
+      "pulse",
+      "emotion"
+     ],
+     "desc": "Denyut zoom lub-dub seperti detak jantung untuk momen emosional.",
+     "speed": "medium",
+     "duration": 2.0
+    },
+    {
+     "name": "cam.orbit_fake_parallax",
+     "kind": "camera_move",
+     "params": {
+      "sweep": 90.0,
+      "easing": "ease_in_out"
+     },
+     "tags": [
+      "orbit",
+      "parallax"
+     ],
+     "desc": "Orbit semu: tiap lapisan bergeser berbeda sehingga terasa berputar 3D.",
+     "speed": "slow",
+     "duration": 1.5
+    },
+    {
+     "name": "cam.pan_reveal",
+     "kind": "camera_move",
+     "params": {
+      "x_from": -320.0,
+      "easing": "ease_out"
+     },
+     "tags": [
+      "pan",
+      "reveal"
+     ],
+     "desc": "Pan menyamping yang berhenti halus tepat pada objek yang diungkap.",
+     "speed": "medium",
+     "duration": 1.5
+    },
+    {
+     "name": "cam.pull_back_reveal",
+     "kind": "camera_move",
+     "params": {
+      "zoom_from": 1.25,
+      "easing": "ease_in_out"
+     },
+     "tags": [
+      "pull",
+      "reveal"
+     ],
+     "desc": "Kamera mundur perlahan untuk mengungkap tempat atau skala sebenarnya.",
+     "speed": "slow",
+     "duration": 1.5
+    },
+    {
+     "name": "cam.push_and_tilt_combo",
+     "kind": "camera_move",
+     "params": {
+      "zoom_to": 1.15,
+      "tilt": 70.0,
+      "rot_deg": 1.2,
+      "easing": "ease_in_out"
+     },
+     "tags": [
+      "push",
+      "tilt",
+      "combo"
+     ],
+     "desc": "Dorong maju sambil tilt naik; gerakan sinematik serbaguna.",
+     "speed": "slow",
+     "duration": 1.5
+    },
+    {
+     "name": "cam.rack_focus",
+     "kind": "camera_move",
+     "params": {
+      "blur_from": 0.0,
+      "blur_to": 8.0,
+      "easing": "ease_in_out"
+     },
+     "tags": [
+      "focus",
+      "dof"
+     ],
+     "desc": "Rack focus: fokus pindah dari latar depan ke belakang (blur pindah).",
+     "speed": "slow",
+     "duration": 1.5
+    },
+    {
+     "name": "cam.slow_push_in",
+     "kind": "camera_move",
+     "params": {
+      "zoom_to": 1.12,
+      "drift_x": 0.0,
+      "drift_y": 0.0,
+      "easing": "ease_in_out"
+     },
+     "tags": [
+      "push",
+      "zoom"
+     ],
+     "desc": "Dorong kamera perlahan mendekat untuk menumbuhkan fokus dan ketegangan.",
+     "speed": "slow",
+     "duration": 1.5
+    },
+    {
+     "name": "cam.snap_zoom",
+     "kind": "camera_move",
+     "params": {
+      "zoom_to": 1.35,
+      "easing": "ease_in_out"
+     },
+     "tags": [
+      "zoom",
+      "emphasis"
+     ],
+     "desc": "Zoom cepat dan bersih ke detail penting lalu bertahan.",
+     "speed": "fast",
+     "duration": 1.5
+    },
+    {
+     "name": "cam.spiral_in",
+     "kind": "camera_move",
+     "params": {
+      "zoom_to": 1.3,
+      "deg": 10.0,
+      "easing": "ease_in_out"
+     },
+     "tags": [
+      "spiral",
+      "dream"
+     ],
+     "desc": "Zoom masuk sambil berputar pelan; peralihan ke dunia mimpi atau ingatan.",
+     "speed": "medium",
+     "duration": 1.5
+    },
+    {
+     "name": "cam.tilt_down",
+     "kind": "camera_move",
+     "params": {
+      "dist": 260.0,
+      "easing": "ease_in_out"
+     },
+     "tags": [
+      "tilt"
+     ],
+     "desc": "Tilt ke bawah mengikuti pandangan menuju detail di dasar.",
+     "speed": "slow",
+     "duration": 1.5
+    },
+    {
+     "name": "cam.tilt_up_reveal",
+     "kind": "camera_move",
+     "params": {
+      "dist": 260.0,
+      "easing": "ease_in_out"
+     },
+     "tags": [
+      "tilt",
+      "reveal"
+     ],
+     "desc": "Tilt ke atas mengungkap sesuatu yang besar atau menjulang.",
+     "speed": "slow",
+     "duration": 1.5
+    },
+    {
+     "name": "cam.truck_left",
+     "kind": "camera_move",
+     "params": {
+      "dist": 220.0,
+      "zoom": 1.05,
+      "easing": "ease_in_out"
+     },
+     "tags": [
+      "truck",
+      "lateral"
+     ],
+     "desc": "Kamera bergeser ke kiri sejajar subjek (adegan meluncur ke kanan).",
+     "speed": "slow",
+     "duration": 1.5
+    },
+    {
+     "name": "cam.truck_right",
+     "kind": "camera_move",
+     "params": {
+      "dist": 220.0,
+      "zoom": 1.05,
+      "easing": "ease_in_out"
+     },
+     "tags": [
+      "truck",
+      "lateral"
+     ],
+     "desc": "Kamera bergeser ke kanan sejajar subjek (adegan meluncur ke kiri).",
+     "speed": "slow",
+     "duration": 1.5
+    },
+    {
+     "name": "cam.vertical_scroll_reveal",
+     "kind": "camera_move",
+     "params": {
+      "distance": 900.0,
+      "easing": "ease_out"
+     },
+     "tags": [
+      "vertical",
+      "scroll",
+      "reveal"
+     ],
+     "desc": "Gulir vertikal untuk arena 9:16: konten naik masuk lalu berhenti lembut.",
+     "speed": "fast",
+     "duration": 1.5
+    },
+    {
+     "name": "cam.whip_pan_left",
+     "kind": "camera_move",
+     "params": {
+      "dist": 720.0,
+      "blur_peak": 14.0,
+      "easing": "ease_in_out"
+     },
+     "tags": [
+      "whip",
+      "cut"
+     ],
+     "desc": "Whip pan cepat ke kiri dengan motion blur; pas menutupi potongan adegan.",
+     "speed": "fast",
+     "duration": 1.5
+    },
+    {
+     "name": "cam.whip_pan_right",
+     "kind": "camera_move",
+     "params": {
+      "dist": 720.0,
+      "blur_peak": 14.0,
+      "easing": "ease_in_out"
+     },
+     "tags": [
+      "whip",
+      "cut"
+     ],
+     "desc": "Whip pan cepat ke kanan dengan motion blur; pas menutupi potongan adegan.",
+     "speed": "fast",
+     "duration": 1.5
+    }
+   ]
+  },
+  {
+   "kind": "transition",
+   "module": "transition_library",
+   "title": "Transisi baru (story: scene.transition_in.kind)",
+   "items": [
+    {
+     "name": "trans.blinds_venetian",
+     "kind": "transition",
+     "params": {
+      "slats": 12,
+      "soft": 0.25,
+      "vertical": false
+     },
+     "tags": [
+      "blinds",
+      "stripes"
+     ],
+     "desc": "Kerai venetian terbuka; strip horizontal memperlihatkan adegan baru."
+    },
+    {
+     "name": "trans.bubble_wipe",
+     "kind": "transition",
+     "params": {
+      "count": 26,
+      "rim": 0.03,
+      "seed": 4
+     },
+     "tags": [
+      "bubble",
+      "playful"
+     ],
+     "desc": "Gelembung-gelembung tumbuh dan menyatu membuka adegan baru; ceria."
+    },
+    {
+     "name": "trans.cross_zoom",
+     "kind": "transition",
+     "params": {
+      "strength": 0.35
+     },
+     "tags": [
+      "zoom",
+      "blur"
+     ],
+     "desc": "Cross zoom: dua adegan saling zoom dengan blur radial lalu menyatu."
+    },
+    {
+     "name": "trans.diagonal_shape_wipe",
+     "kind": "transition",
+     "params": {
+      "angle_deg": 35.0,
+      "teeth": 9,
+      "soft": 0.08
+     },
+     "tags": [
+      "wipe",
+      "diagonal"
+     ],
+     "desc": "Sapuan diagonal bergerigi gaya komik untuk pergantian cepat."
+    },
+    {
+     "name": "trans.film_burn_warm",
+     "kind": "transition",
+     "params": {
+      "soft": 0.14,
+      "seed": 5
+     },
+     "tags": [
+      "film",
+      "burn",
+      "warm"
+     ],
+     "desc": "Efek film terbakar: tepi bara oranye-emas menyapu ke adegan baru."
+    },
+    {
+     "name": "trans.glitch_rgb_split",
+     "kind": "transition",
+     "params": {
+      "amount": 14,
+      "bands": 24,
+      "seed": 3
+     },
+     "tags": [
+      "glitch",
+      "tech"
+     ],
+     "desc": "Glitch singkat dengan pemisahan warna RGB, tetap rapi dan cepat."
+    },
+    {
+     "name": "trans.heart_shape_wipe",
+     "kind": "transition",
+     "params": {
+      "soft": 0.1
+     },
+     "tags": [
+      "shape",
+      "heart",
+      "emotion"
+     ],
+     "desc": "Hati membesar membuka adegan baru; untuk momen hangat atau cinta."
+    },
+    {
+     "name": "trans.ink_bleed_dissolve",
+     "kind": "transition",
+     "params": {
+      "soft": 0.18,
+      "seed": 1
+     },
+     "tags": [
+      "organic",
+      "dissolve"
+     ],
+     "desc": "Adegan baru merembes seperti tinta menyebar di kertas."
+    },
+    {
+     "name": "trans.iris_circle_close_open",
+     "kind": "transition",
+     "params": {
+      "color": [
+       48,
+       28,
+       20
+      ],
+      "soft": 0.06
+     },
+     "tags": [
+      "iris",
+      "shape"
+     ],
+     "desc": "Iris lingkaran menutup ke warna gelap lalu membuka ke adegan baru."
+    },
+    {
+     "name": "trans.light_flash_white",
+     "kind": "transition",
+     "params": {
+      "peak": 0.96,
+      "width": 0.22
+     },
+     "tags": [
+      "flash",
+      "warm"
+     ],
+     "desc": "Kilatan putih hangat (bukan putih murni) menutupi potongan adegan."
+    },
+    {
+     "name": "trans.liquid_wave_wipe",
+     "kind": "transition",
+     "params": {
+      "amp": 0.09,
+      "waves": 3.0,
+      "soft": 0.06,
+      "vertical": true
+     },
+     "tags": [
+      "liquid",
+      "wave"
+     ],
+     "desc": "Gelombang cair menyapu layar, tepinya bergoyang seperti air."
+    },
+    {
+     "name": "trans.match_dissolve_luma",
+     "kind": "transition",
+     "params": {
+      "soft": 0.3,
+      "invert": false
+     },
+     "tags": [
+      "dissolve",
+      "luma"
+     ],
+     "desc": "Larut berdasarkan kecerahan: area gelap adegan lama berganti lebih dulu."
+    },
+    {
+     "name": "trans.page_curl_fake",
+     "kind": "transition",
+     "params": {
+      "shade": 0.45
+     },
+     "tags": [
+      "page",
+      "curl"
+     ],
+     "desc": "Halaman terkelupas dari kanan ke kiri dengan lipatan berbayang."
+    },
+    {
+     "name": "trans.paper_tear_reveal",
+     "kind": "transition",
+     "params": {
+      "jag": 0.07,
+      "rim": 0.035,
+      "seed": 2
+     },
+     "tags": [
+      "paper",
+      "tear"
+     ],
+     "desc": "Kertas robek bergerigi dari atas ke bawah memperlihatkan adegan baru."
+    },
+    {
+     "name": "trans.slide_push_down",
+     "kind": "transition",
+     "params": {
+      "shadow": 0.25
+     },
+     "tags": [
+      "push",
+      "slide",
+      "vertical"
+     ],
+     "desc": "Adegan baru turun dari atas mendorong adegan lama ke bawah."
+    },
+    {
+     "name": "trans.slide_push_left",
+     "kind": "transition",
+     "params": {
+      "shadow": 0.25
+     },
+     "tags": [
+      "push",
+      "slide"
+     ],
+     "desc": "Adegan baru mendorong adegan lama keluar ke kiri."
+    },
+    {
+     "name": "trans.slide_push_right",
+     "kind": "transition",
+     "params": {
+      "shadow": 0.25
+     },
+     "tags": [
+      "push",
+      "slide"
+     ],
+     "desc": "Adegan baru mendorong adegan lama keluar ke kanan."
+    },
+    {
+     "name": "trans.slide_push_up",
+     "kind": "transition",
+     "params": {
+      "shadow": 0.25
+     },
+     "tags": [
+      "push",
+      "slide",
+      "vertical"
+     ],
+     "desc": "Adegan baru naik dari bawah mendorong adegan lama ke atas (cocok 9:16)."
+    },
+    {
+     "name": "trans.soft_radial_wipe",
+     "kind": "transition",
+     "params": {
+      "soft": 0.4,
+      "cx": 0.0,
+      "cy": 0.0
+     },
+     "tags": [
+      "radial",
+      "soft"
+     ],
+     "desc": "Adegan baru tumbuh dari tengah dengan tepi lembut."
+    },
+    {
+     "name": "trans.spin_zoom_swirl",
+     "kind": "transition",
+     "params": {
+      "turns": 0.35,
+      "zoom": 1.5
+     },
+     "tags": [
+      "swirl",
+      "spin"
+     ],
+     "desc": "Pusaran berputar dengan zoom yang melarutkan adegan lama ke adegan baru."
+    },
+    {
+     "name": "trans.split_doors_open",
+     "kind": "transition",
+     "params": {
+      "shade": 0.5
+     },
+     "tags": [
+      "doors",
+      "split"
+     ],
+     "desc": "Adegan lama terbelah dua dan pintunya bergeser membuka adegan baru."
+    },
+    {
+     "name": "trans.star_shape_wipe",
+     "kind": "transition",
+     "params": {
+      "points": 5,
+      "soft": 0.1
+     },
+     "tags": [
+      "shape",
+      "star"
+     ],
+     "desc": "Bintang membesar dari tengah layar membuka adegan baru."
+    },
+    {
+     "name": "trans.zoom_through_blur",
+     "kind": "transition",
+     "params": {
+      "zoom": 1.9,
+      "haze": 0.55
+     },
+     "tags": [
+      "zoom",
+      "blur",
+      "warm"
+     ],
+     "desc": "Zoom menembus adegan lama lewat kabut emas hangat ke adegan baru."
+    }
+   ]
+  },
+  {
+   "kind": "interior",
+   "module": "built-in",
+   "title": "Interior bawaan (scene.room)",
+   "items": [
+    {
+     "name": "airport_lounge",
+     "kind": "interior",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "art_studio_loft",
+     "kind": "interior",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "bedroom_midnight",
+     "kind": "interior",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "greenhouse_botanical",
+     "kind": "interior",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "library_study",
+     "kind": "interior",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "office_modern",
+     "kind": "interior",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "ramen_izakaya",
+     "kind": "interior",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "subway_car",
+     "kind": "interior",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    }
+   ]
+  },
+  {
+   "kind": "outdoor",
+   "module": "built-in",
+   "title": "Eksterior bawaan (scene.world)",
+   "items": [
+    {
+     "name": "alleyway_lantern_night",
+     "kind": "outdoor",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "city_street_crosswalk",
+     "kind": "outdoor",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "coastal_cliff_lighthouse",
+     "kind": "outdoor",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "lakeside_boardwalk",
+     "kind": "outdoor",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "rooftop_skyline_deck",
+     "kind": "outdoor",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "train_station_platform",
+     "kind": "outdoor",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    }
+   ]
+  },
+  {
+   "kind": "transition_builtin",
+   "module": "built-in",
+   "title": "Transisi bawaan (transition_in.kind)",
+   "items": [
+    {
+     "name": "door_wipe",
+     "kind": "transition_builtin",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "eyelid_blink",
+     "kind": "transition_builtin",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "golden_bloom",
+     "kind": "transition_builtin",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "lamppost_pan_wipe",
+     "kind": "transition_builtin",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "leaf_gust",
+     "kind": "transition_builtin",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "paper_plane",
+     "kind": "transition_builtin",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "passerby_wipe",
+     "kind": "transition_builtin",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "whip_pan",
+     "kind": "transition_builtin",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    }
+   ]
+  },
+  {
+   "kind": "ending",
+   "module": "built-in",
+   "title": "Gaya ending dramatis (scene.ending_style)",
+   "items": [
+    {
+     "name": "breathing_stillness",
+     "kind": "ending",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "cinema_letterbox_push",
+     "kind": "ending",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "dutch_settle_resolve",
+     "kind": "ending",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "grand_pull_back",
+     "kind": "ending",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "horizon_tilt_up",
+     "kind": "ending",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "intimate_push_in",
+     "kind": "ending",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    }
+   ]
+  },
+  {
+   "kind": "camera_angle",
+   "module": "built-in",
+   "title": "Preset sudut kamera (scene.angle)",
+   "items": [
+    {
+     "name": "dutch_tension",
+     "kind": "camera_angle",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "eye_level",
+     "kind": "camera_angle",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "high_angle_vulnerable",
+     "kind": "camera_angle",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "intimate_closeup",
+     "kind": "camera_angle",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "low_angle_hero",
+     "kind": "camera_angle",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "rear_horizon",
+     "kind": "camera_angle",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "wide_establishing",
+     "kind": "camera_angle",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    }
+   ]
+  },
+  {
+   "kind": "micro_gesture",
+   "module": "built-in",
+   "title": "Mikro-gestur (scene.micro_gesture.kind)",
+   "items": [
+    {
+     "name": "empathy.double_nod_encourage",
+     "kind": "micro_gesture",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "empathy.gentle_head_tilt",
+     "kind": "micro_gesture",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "empathy.glance_to_friend",
+     "kind": "micro_gesture",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "empathy.silent_nod_empathy",
+     "kind": "micro_gesture",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "everyday.coffee_sip_pause",
+     "kind": "micro_gesture",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "everyday.phone_or_book_close",
+     "kind": "micro_gesture",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "everyday.pocket_hands_calm",
+     "kind": "micro_gesture",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "everyday.shoulder_shrug_honest",
+     "kind": "micro_gesture",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "reflection.chin_thoughtful_rest",
+     "kind": "micro_gesture",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "reflection.deep_relief_exhale",
+     "kind": "micro_gesture",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "reflection.look_up_hope",
+     "kind": "micro_gesture",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "reflection.warm_hand_heart",
+     "kind": "micro_gesture",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "relational.arm_lean_together",
+     "kind": "micro_gesture",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "relational.shared_toast_clink",
+     "kind": "micro_gesture",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "relational.shoulder_touch",
+     "kind": "micro_gesture",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "relational.subtle_wave_goodbye",
+     "kind": "micro_gesture",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    }
+   ]
+  },
+  {
+   "kind": "posture",
+   "module": "built-in",
+   "title": "Preset postur (lines[].posture)",
+   "items": [
+    {
+     "name": "apologetic_bow",
+     "kind": "posture",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "carrying_heavy",
+     "kind": "posture",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "celebrate_relief",
+     "kind": "posture",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "comforting_lean",
+     "kind": "posture",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "confident_stand",
+     "kind": "posture",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "curious_tilt",
+     "kind": "posture",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "defensive_recoil",
+     "kind": "posture",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "focused_typing",
+     "kind": "posture",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "impatient_tap",
+     "kind": "posture",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "laughing_back",
+     "kind": "posture",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "lean_in_empathy",
+     "kind": "posture",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "lean_on_railing",
+     "kind": "posture",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "paused_breathe",
+     "kind": "posture",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "proud_hands_hips",
+     "kind": "posture",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "relaxed_sit",
+     "kind": "posture",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "scrolling_phone",
+     "kind": "posture",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "shielding_rain",
+     "kind": "posture",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "shy_hunch",
+     "kind": "posture",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "slumped_tired",
+     "kind": "posture",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "staring_horizon",
+     "kind": "posture",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "thinking_chin",
+     "kind": "posture",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "waiting_bored",
+     "kind": "posture",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "walking_casual",
+     "kind": "posture",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "walking_hurried",
+     "kind": "posture",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    }
+   ]
+  },
+  {
+   "kind": "cast_builtin",
+   "module": "built-in",
+   "title": "Preset karakter bawaan rig (role)",
+   "items": [
+    {
+     "name": "artist",
+     "kind": "cast_builtin",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "athlete",
+     "kind": "cast_builtin",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "barista",
+     "kind": "cast_builtin",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "calm_parent",
+     "kind": "cast_builtin",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "child",
+     "kind": "cast_builtin",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "commuter",
+     "kind": "cast_builtin",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "coworker",
+     "kind": "cast_builtin",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "creative",
+     "kind": "cast_builtin",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "creative_protag",
+     "kind": "cast_builtin",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "doctor",
+     "kind": "cast_builtin",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "elder_guide",
+     "kind": "cast_builtin",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "exec",
+     "kind": "cast_builtin",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "hijabi_friend",
+     "kind": "cast_builtin",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "mentor",
+     "kind": "cast_builtin",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "musician",
+     "kind": "cast_builtin",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "passerby",
+     "kind": "cast_builtin",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "scholar",
+     "kind": "cast_builtin",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "skater",
+     "kind": "cast_builtin",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "strict_parent",
+     "kind": "cast_builtin",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "teen",
+     "kind": "cast_builtin",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    }
+   ]
+  },
+  {
+   "kind": "action_cycle",
+   "module": "built-in",
+   "title": "Siklus aksi tubuh (action_pose_solver)",
+   "items": [
+    {
+     "name": "climb",
+     "kind": "action_cycle",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "dig",
+     "kind": "action_cycle",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "float_idle",
+     "kind": "action_cycle",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "hold_carry",
+     "kind": "action_cycle",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "kick_off",
+     "kind": "action_cycle",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "pull_rope",
+     "kind": "action_cycle",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "strike",
+     "kind": "action_cycle",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "swim_flutter",
+     "kind": "action_cycle",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "swim_glide",
+     "kind": "action_cycle",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    }
+   ]
+  },
+  {
+   "kind": "arena",
+   "module": "built-in",
+   "title": "Arena vertical_arena (story.arena)",
+   "items": [
+    {
+     "name": "cliff_climb",
+     "kind": "arena",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "ocean_dive",
+     "kind": "arena",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "parallel_contrast",
+     "kind": "arena",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "sky_tower",
+     "kind": "arena",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "underground_dig",
+     "kind": "arena",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    }
+   ]
+  },
+  {
+   "kind": "mood",
+   "module": "built-in",
+   "title": "Mood pencahayaan (scene.mood)",
+   "items": [
+    {
+     "name": "autumn_amber",
+     "kind": "mood",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "bright_noon",
+     "kind": "mood",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "cafe_warm_night",
+     "kind": "mood",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "cozy_lamp_night",
+     "kind": "mood",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "crisp_morning",
+     "kind": "mood",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "golden_dawn",
+     "kind": "mood",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "golden_hour",
+     "kind": "mood",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "harsh_midday_heat",
+     "kind": "mood",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "late_afternoon_slant",
+     "kind": "mood",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "misty_sunrise",
+     "kind": "mood",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "moonlit_silver",
+     "kind": "mood",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "neon_midnight",
+     "kind": "mood",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "office_fluorescent",
+     "kind": "mood",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "overcast_mist",
+     "kind": "mood",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "pink_sunset",
+     "kind": "mood",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "pre_dawn_blue",
+     "kind": "mood",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "purple_twilight",
+     "kind": "mood",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "rainy_dusk",
+     "kind": "mood",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "starlit_clarity",
+     "kind": "mood",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "stormy_grey",
+     "kind": "mood",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "subway_tungsten",
+     "kind": "mood",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "tropical_high_sun",
+     "kind": "mood",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "warm_afternoon",
+     "kind": "mood",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "winter_pale",
+     "kind": "mood",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    }
+   ]
+  },
+  {
+   "kind": "weather",
+   "module": "built-in",
+   "title": "Cuaca (scene.weather)",
+   "items": [
+    {
+     "name": "autumn_leaves",
+     "kind": "weather",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "blizzard_gust",
+     "kind": "weather",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "city_bokeh_lights",
+     "kind": "weather",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "dandelion_seeds",
+     "kind": "weather",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "drizzle_mist",
+     "kind": "weather",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "fireflies",
+     "kind": "weather",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "heat_shimmer",
+     "kind": "weather",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "heavy_downpour",
+     "kind": "weather",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "lightning_flash",
+     "kind": "weather",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "morning_fog",
+     "kind": "weather",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "rain_puddles",
+     "kind": "weather",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "sakura_petals",
+     "kind": "weather",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "snow_drift",
+     "kind": "weather",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "sun_motes",
+     "kind": "weather",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    }
+   ]
+  },
+  {
+   "kind": "biome",
+   "module": "built-in",
+   "title": "Palet biome",
+   "items": [
+    {
+     "name": "botanical",
+     "kind": "biome",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "cosmic",
+     "kind": "biome",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "cozy_studio",
+     "kind": "biome",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "desert_temple",
+     "kind": "biome",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "neon_city",
+     "kind": "biome",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "ocean",
+     "kind": "biome",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "rose_dusk",
+     "kind": "biome",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    }
+   ]
+  },
+  {
+   "kind": "palette",
+   "module": "built-in",
+   "title": "Palet mood",
+   "items": [
+    {
+     "name": "cozy_study",
+     "kind": "palette",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "daylight_boulevard",
+     "kind": "palette",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "emerald_growth_lab",
+     "kind": "palette",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "neon_midnight_mind",
+     "kind": "palette",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "storm_to_sunrise",
+     "kind": "palette",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    }
+   ]
+  },
+  {
+   "kind": "audio_style",
+   "module": "built-in",
+   "title": "Gaya audio arena (audio.style)",
+   "items": [
+    {
+     "name": "arena_pulse",
+     "kind": "audio_style",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "deep_ocean",
+     "kind": "audio_style",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "sky_rush",
+     "kind": "audio_style",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    },
+    {
+     "name": "underground_grit",
+     "kind": "audio_style",
+     "params": {},
+     "tags": [],
+     "desc": ""
+    }
+   ]
+  }
+ ]
+}
