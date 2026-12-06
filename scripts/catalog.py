@@ -267,13 +267,59 @@ def validate_story_names(story: dict) -> list:
     return errs
 
 
+def write_contact_sheets(out_dir: str, cols: int = 6, cell: int = 230) -> list:
+    """Visual review: one labelled PNG grid per component namespace (fx, prop, vehicle, ...) from the style_dna
+    registry, each item drawn at its audit sample settings. Returns the written paths."""
+    import cv2
+    import numpy as np
+    import style_dna as sd
+    sd.register_seed_components()
+    groups = {}
+    for name in sorted(sd.COMPONENT_REGISTRY):
+        groups.setdefault(name.split(".", 1)[0] if "." in name else "misc", []).append(name)
+    out = Path(out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    paths = []
+    label_h = 30
+    for grp, names in groups.items():
+        tall = grp in ("loc", "cast")
+        ch = int(cell * (1.6 if tall else 1.0)) + label_h
+        rows = (len(names) + cols - 1) // cols
+        sheet = np.zeros((rows * ch + 56, cols * cell, 3), np.uint8)
+        sheet[:] = (52, 38, 30)  # BGR deep slate, close to the channel's night backgrounds
+        cv2.putText(sheet, f"{grp}  ({len(names)})", (14, 38), cv2.FONT_HERSHEY_SIMPLEX, 1.0, (130, 214, 255), 2, cv2.LINE_AA)
+        for i, name in enumerate(names):
+            rgba = sd.render_component_rgba(name).astype(np.float32)
+            ys, xs = np.nonzero(rgba[..., 3] > 6)
+            if len(xs):  # crop to drawn content so small items fill their cell
+                rgba = rgba[max(0, ys.min() - 4):ys.max() + 5, max(0, xs.min() - 4):xs.max() + 5]
+            h, w = rgba.shape[:2]
+            k = min((cell - 16) / w, (ch - label_h - 12) / h)
+            rgba = cv2.resize(rgba, (max(1, int(w * k)), max(1, int(h * k))), interpolation=cv2.INTER_AREA)
+            r, c = divmod(i, cols)
+            y0, x0 = 56 + r * ch + 6, c * cell + (cell - rgba.shape[1]) // 2
+            tile = sheet[y0:y0 + rgba.shape[0], x0:x0 + rgba.shape[1]].astype(np.float32)
+            a = rgba[..., 3:4] / 255.0
+            sheet[y0:y0 + rgba.shape[0], x0:x0 + rgba.shape[1]] = (rgba[..., [2, 1, 0]] * a + tile * (1 - a)).astype(np.uint8)
+            label = name.split(".", 1)[-1][:28]
+            cv2.putText(sheet, label, (c * cell + 8, 56 + r * ch + ch - 10), cv2.FONT_HERSHEY_SIMPLEX, 0.42, (225, 232, 240), 1, cv2.LINE_AA)
+        p = out / f"sheet_{grp}.png"
+        cv2.imwrite(str(p), sheet)
+        paths.append(str(p))
+    return paths
+
+
 def main():
     ap = argparse.ArgumentParser(description="PyxisMetafora v17.0.0 building-block catalog")
     ap.add_argument("--write", action="store_true")
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--selftest", action="store_true")
     ap.add_argument("--list", nargs="?", const="__all__")
+    ap.add_argument("--sheets", metavar="OUT_DIR", help="write one labelled contact-sheet PNG per component namespace")
     a = ap.parse_args()
+    if a.sheets:
+        for p in write_contact_sheets(a.sheets):
+            print("SHEET:", p)
     if a.write:
         cat = write_catalog()
         print(f"CATALOG WRITTEN: {cat['total_items']} items -> {CATALOG_MD.relative_to(SKILL_ROOT)}")

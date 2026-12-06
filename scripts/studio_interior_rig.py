@@ -472,18 +472,29 @@ def _rig_facial_hair(ctx, kind, col, mx, my, skin_shade):
         ctx.rectangle(-40, -40, 80, 80)
         ctx.set_fill_rule(cairo.FILL_RULE_EVEN_ODD); ctx.clip()
         ctx.set_fill_rule(cairo.FILL_RULE_WINDING)
+    # Beards follow the jawline: a crescent between the head contour and an inner arc, so they never read as a disc on the cheek.
+    def jaw_band(inner_cx, inner_cy, inner_r, a0=0.02 * math.pi, a1=0.95 * math.pi):
+        ctx.new_path()
+        ctx.arc(0, 0, 25.8, a0, a1)
+        ctx.arc_negative(inner_cx, inner_cy, inner_r, a1, a0)
+        ctx.close_path()
+
     if kind == "stubble":
-        ctx.arc(4, 22, 17.5, 0, math.tau); ctx.set_source_rgba(*col, 0.26); ctx.fill()
-        ctx.set_source_rgba(*col, 0.40)
-        for k in range(16):
-            ctx.arc(-6 + (k * 7) % 25, 10 + (k * 5) % 14, 0.75, 0, math.tau); ctx.fill()
+        jaw_band(3.0, -3.0, 21.0)
+        ctx.set_source_rgba(*kl.lerp_rgb(col, skin_shade, 0.35), 0.30); ctx.fill()
+        ctx.set_source_rgba(*col, 0.45)
+        for k in range(18):
+            ang = math.pi * (0.10 + 0.78 * k / 17.0)
+            rr = 22.6 + (k % 3) * 0.9
+            ctx.arc(rr * math.cos(ang), rr * math.sin(ang), 0.7, 0, math.tau); ctx.fill()
     elif kind == "short_beard":
-        ctx.arc(4, 19, 20.5, 0, math.tau); ctx.set_source_rgba(*col, 0.94); ctx.fill()
+        jaw_band(4.0, -4.0, 18.0)
+        ctx.set_source_rgba(*col, 0.94); ctx.fill()
     elif kind == "full_beard":
-        ctx.arc(2, 20, 25.0, 0, math.tau); ctx.new_sub_path(); ctx.arc(-16, 9, 9.5, 0, math.tau)
+        jaw_band(5.0, -4.5, 16.5, a1=0.96 * math.pi)
         ctx.set_source_rgba(*col, 0.96); ctx.fill()
-        ctx.set_source_rgba(1, 1, 1, 0.10); ctx.set_line_width(1.8); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
-        ctx.arc(2, 20, 21, math.pi * 0.15, math.pi * 0.62); ctx.stroke()
+        ctx.set_source_rgba(1, 1, 1, 0.12); ctx.set_line_width(1.6); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+        ctx.arc(0, 0, 22.5, math.pi * 0.22, math.pi * 0.68); ctx.stroke()
     ctx.restore()
     if kind != "stubble":
         _rig_mustache(ctx, col, mx, my)

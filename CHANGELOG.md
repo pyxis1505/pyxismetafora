@@ -1,6 +1,8 @@
 # CHANGELOG — PyxisMetafora v17.0.0
 
 ## v17.0.0 (2026-12-06)
+- Preview tooling (catalog.py --sheets), jawline beard fix, ep20 swim heading capped at 52 deg after visual review
+## v17.0.0 (2026-12-06)
 - v17.0.0 real-life libraries: 24 vehicles, 25 street, 25 nature, 34 food, 36 furniture, 42 phone UI/kinetic text, 42 daily-action extras, 56 foley sounds, 53 real-life scenarios with story skeletons; ui_cues/foley_cues/extras hooks; bubble face-lift fix; importlib-aware orphan check
 ## v17.0.0 (2026-12-06)
 - Refresh manifest after README packaging-path fix

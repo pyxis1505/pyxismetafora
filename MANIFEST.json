@@ -8,12 +8,12 @@
       "bytes": 283
     },
     "CHANGELOG.md": {
-      "sha256": "6e16ed47b1324b25f2d09ef1b98a24385451985a9f13536958e053cd71e3cb2c",
-      "bytes": 6807
+      "sha256": "12e0bcaf398fc75455c96bb85e901db13fe068a5eec4692bd82ec77dcb131561",
+      "bytes": 6946
     },
     "HANDOFF.md": {
-      "sha256": "17265b37e0c38878c5107dd209f1d10c3dc6f79f9944b66040b9bc6b88232b2a",
-      "bytes": 6838
+      "sha256": "455ff99621ae9330e9e42d01369492a11658efc4ae2ad789ae3d538593b120a9",
+      "bytes": 6668
     },
     "README.md": {
       "sha256": "38ad22b1ec2b2b5a31f1b06f7bf7c6c392ffe6fb86ec6a2dc0875c5638c36557",
@@ -164,8 +164,8 @@
       "bytes": 21148
     },
     "scripts/arena_ocean_actors.py": {
-      "sha256": "2059b2d760647d8fb7d2a7dc2b77b1ac64b0be4ce0f18cb2e7a39acfc6b8ebc3",
-      "bytes": 17860
+      "sha256": "6b5bfd10596210d037ffacddeb7dd620e1f029632db37170efe2e4a9fd566c50",
+      "bytes": 17961
     },
     "scripts/arena_ocean_dive.py": {
       "sha256": "ad671f25344685d084a05c7f66655e99a4457e79b8b91a986c7bdd0897c501ae",
@@ -208,8 +208,8 @@
       "bytes": 24948
     },
     "scripts/catalog.py": {
-      "sha256": "b825462b6cfbb203cc2cb574baeb307d4a5fabb83b68c399b264c05deb506e25",
-      "bytes": 14921
+      "sha256": "3315afd27054c875d6f16ac9dcb68eb6a910fcf47caff7c70645700f6e53da8f",
+      "bytes": 17463
     },
     "scripts/cinema_look.py": {
       "sha256": "69446dc5a84ece5b6492d7a46fe8c4c493cc934861d73208975dcbd3a90dfa9d",
@@ -344,8 +344,8 @@
       "bytes": 39665
     },
     "scripts/studio_interior_rig.py": {
-      "sha256": "69e4e61f418f0a94d6ab12bb543162632b16f14fb05c453236b29e47201c03b4",
-      "bytes": 133003
+      "sha256": "a876d2f080645f819971fd29ffff1dfb47a80a38e7b13a02591029b7cfec9f66",
+      "bytes": 133443
     },
     "scripts/style_dna.py": {
       "sha256": "9f85801cf0bf325df8214b6b401c63da54a0fce145964dca48f5fc8aa97c026f",

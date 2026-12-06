@@ -41,7 +41,7 @@
 ## Blok Otomatis
 <!-- AUTO-SYNC:START -->
 - **Synced Version**: `v17.0.0`
-- **Last Sync**: `2026-12-06 07:52 UTC`
+- **Last Sync**: `2026-12-06 08:31 UTC`
 - **Scripts Compiled & Wired**: `59` modules (0 orphan modules, 0 absolute paths)
-- **Last Sync Note**: v17.0.0 real-life libraries: 24 vehicles, 25 street, 25 nature, 34 food, 36 furniture, 42 phone UI/kinetic text, 42 daily-action extras, 56 foley sounds, 53 real-life scenarios with story skeletons; ui_cues/foley_cues/extras hooks; bubble face-lift fix; importlib-aware orphan check
+- **Last Sync Note**: Preview tooling (catalog.py --sheets), jawline beard fix, ep20 swim heading capped at 52 deg after visual review
 <!-- AUTO-SYNC:END -->

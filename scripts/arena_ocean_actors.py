@@ -145,7 +145,8 @@ def draw_pyxis_diver(ctx, x, y, key, accent_rgb, name, depth_m, o2_frac, t, beat
     # Swimmers point along their travel direction (diving down = head down); upright poses ignore heading.
     body_rot = extra_pitch
     if heading_rad is not None and swim_w > 0.0:
-        body_rot += clamp(float(heading_rad), -1.45, 1.45) * swim_w
+        # Capped at ~52 deg: steeper reads as a falling ragdoll, not a diver (seen in ep20 preflight).
+        body_rot += clamp(float(heading_rad), -0.9, 0.9) * swim_w
     piv = (cx + pose.hip[0] * char_scale, RIG_GROUND_Y + pose.hip[1] * char_scale) if pose is not None else (0.0, 0.0)
     cos_r, sin_r = math.cos(body_rot), math.sin(body_rot)
 
