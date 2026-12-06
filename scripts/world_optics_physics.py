@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-# PyxisMetafora v16.7.0
+# PyxisMetafora v17.0.0
 """
-world_optics_physics.py — PyxisMetafora v16.7.0 World-Space Camera Optics & Physical Logic Laws
+world_optics_physics.py — PyxisMetafora v17.0.0 World-Space Camera Optics & Physical Logic Laws
 
 Enforces real-world cinematography physics globally across all episodes:
   1. World-Space Foreground Parallax (`project_foreground_object`):
@@ -146,6 +146,19 @@ def audit_motion_continuity(
         "max_pitch_rad_per_frame": round(max_dpitch, 4),
         "issues": issues[:12],
     }
+
+
+def audit_camera_smoothness(frames_data: list[dict], max_accel_px: float = 12.0, max_zoom_accel: float = 0.01) -> dict:
+    """C1 check: a velocity *jump* between consecutive frames (acceleration spike) means a hard cut in camera speed.
+    Critically-damped staging keeps acceleration bounded; the numbers returned are px/frame^2 and zoom/frame^2."""
+    if len(frames_data) < 3:
+        return {"ok": True, "max_cam_accel_px_per_frame2": 0.0, "max_zoom_accel_per_frame2": 0.0}
+    pos = [(f["cam_x"], f["cam_y"], f["cam_z"]) for f in frames_data]
+    vel = [(b[0] - a[0], b[1] - a[1], b[2] - a[2]) for a, b in zip(pos, pos[1:])]
+    acc_px = max(math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(vel, vel[1:]))
+    acc_z = max(abs(b[2] - a[2]) for a, b in zip(vel, vel[1:]))
+    return {"ok": acc_px <= max_accel_px and acc_z <= max_zoom_accel,
+            "max_cam_accel_px_per_frame2": round(acc_px, 3), "max_zoom_accel_per_frame2": round(acc_z, 5)}
 
 
 def validate_safe_area_box(

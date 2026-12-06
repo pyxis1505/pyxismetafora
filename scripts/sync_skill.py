@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 r"""
-sync_skill.py — PyxisMetafora v16.7.0 Automated Integrity Validator, Manifest & Packager
+sync_skill.py — PyxisMetafora v17.0.0 Automated Integrity Validator, Manifest & Packager
 Usage:
     python3 scripts/sync_skill.py --note "ringkasan perubahan" [--out-dir dist]
     python3 scripts/sync_skill.py --check
@@ -271,7 +271,7 @@ def package_zip(version: str, out_dir: Path) -> Path:
 
 
 def main():
-    ap = argparse.ArgumentParser(description="PyxisMetafora v16.7.0 Sync, Audit & Packager")
+    ap = argparse.ArgumentParser(description="PyxisMetafora v17.0.0 Sync, Audit & Packager")
     ap.add_argument("--note", help="Short changelog/sync note (required unless --check)")
     ap.add_argument("--out-dir", default="dist", help="Directory to write pyxismetafora-vX.Y.Z.zip")
     ap.add_argument("--check", action="store_true", help="Run integrity checks only; write nothing (CI mode)")

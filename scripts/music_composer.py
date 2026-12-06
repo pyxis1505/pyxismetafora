@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# PyxisMetafora v16.7.0
+# PyxisMetafora v17.0.0
 """
 PYXISMETAFORA v15.0 — PROCEDURAL CINEMA MUSIC COMPOSER & MICRO-FOLEY
 Replaces flat static sine pads with warm, expressive, BPM-locked musical textures:

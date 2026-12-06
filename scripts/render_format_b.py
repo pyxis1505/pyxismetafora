@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# PyxisMetafora v16.7.0
+# PyxisMetafora v17.0.0
 """PyxisMetafora Format B Cinema Engine v2 (60 FPS default, Zero-Morph Exact 1-Period Loop!).
 Fixes all audited gaps:
 - Defaults to 60 FPS (configurable via story.json "fps": 60 or 30)

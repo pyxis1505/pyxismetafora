@@ -1,5 +1,5 @@
 {
-  "version": "16.7.0",
+  "version": "17.0.0",
   "lessons": [
     {
       "id": "L01_no_seated_chair_float",
@@ -91,6 +91,55 @@
       "root_cause": "Visual inspection only checked 6 shrunk thumbnails without 2x character crops or transition/climax frames.",
       "general_rule": "Always inspect 2x zoomed character/accessory close-ups AND unseen transition/climax/loop frames before shipping.",
       "detector": "SKILL.md::Forensic 2x Close-Up & Transition Gate"
+    },
+    {
+      "id": "L14_action_pose_not_tilted_walker",
+      "symptom": "Swimmers in vertical_arena looked like walking characters tilted 30 degrees, legs still planted on an invisible floor.",
+      "root_cause": "The rig only had floor-bound walk/stand/sit actions; arenas rotated the whole walker instead of posing the limbs for the medium.",
+      "general_rule": "Drive arena bodies with action_pose_solver cycles (pose=, medium=) and orient swimmers along their velocity (heading_rad); never rotate a walk cycle.",
+      "detector": "action_pose_solver.py::audit_all_action_cycles (no floor-locked ankles off-ground) + selftest diver bbox aspect"
+    },
+    {
+      "id": "L15_timeline_shift_invariance",
+      "symptom": "Editing story.json timeline moved audio cues but visuals kept firing at old hardcoded seconds/pixels.",
+      "root_cause": "Kinematics mixed timeline keys with ~19 literal times and ~11 literal x positions.",
+      "general_rule": "Every time/position in arena kinematics derives from story.timeline / lanes / layout; shifting the timeline must shift every event equally.",
+      "detector": "arena_ocean_dive.py::audit_timeline_shift"
+    },
+    {
+      "id": "L16_hero_size_per_shot",
+      "symptom": "Four parallel lanes shrank heroes to ~4.5% of screen height and QA still passed.",
+      "root_cause": "Hero-size threshold was 0.045 and the camera had no shot grammar.",
+      "general_rule": "Stage multi-lane arenas with camera_staging (alternating close-ups, C1 springs) and require hero height wide>=12%, medium>=15%, close>=22%.",
+      "detector": "arena_ocean_dive.py::audit_frame_bboxes (per_shot)"
+    },
+    {
+      "id": "L17_physical_interaction_layers",
+      "symptom": "Characters glided over flat gradients without touching or changing the world.",
+      "root_cause": "Arenas had no layer contract for textured midground, dynamic light or contact particles.",
+      "general_rule": "Every arena registers 4 craft layers (backdrop, textured midground lit by light_cone, interaction particles, DoF foreground) and spawns contact events on each action beat.",
+      "detector": "arena_craft_layers.py::validate_layers + arena_ocean_dive.py::audit_interaction_events"
+    },
+    {
+      "id": "L18_deterministic_humanized_audio",
+      "symptom": "Arena groove sounded machine-gun synthetic and SFX changed between runs.",
+      "root_cause": "Identical one-shots per hit, no humanization/space, and RNG seeded with Python's salted hash().",
+      "general_rule": "Layered round-robin drums with humanized timing, sidechained bass, reverb and stereo; seed every RNG with zlib.crc32, never hash().",
+      "detector": "render_audio_engine.py::audit_audio_richness + audit_sfx_determinism"
+    },
+    {
+      "id": "L19_bubble_height_follows_reveal_and_avoids_faces",
+      "symptom": "Two-line bubbles showed an empty white lower half while only line 1 was revealed, and some bubbles covered faces.",
+      "root_cause": "Bubble height was fixed at 72px once wrapped, and bubble placement ignored where faces were.",
+      "general_rule": "Grow bubble height with the smooth reveal of line 2 (reveal_smooth) and lift bubbles above recorded faces with a continuous, safe-area-clamped lift (avoid_faces).",
+      "detector": "render_living_world.py::audit_face_bubble_overlap + selftest bubble growth step"
+    },
+    {
+      "id": "L20_style_dna_component_gate",
+      "symptom": "New elements risked drifting off the channel look (outlines, foreign hues, neon, unseeded randomness).",
+      "root_cause": "No shared style tokens or automatic check for newly authored components.",
+      "general_rule": "Register every new visual component with style_dna.register_component; palette learned from approved demo stills, lineless, no neon, deterministic.",
+      "detector": "style_dna.py::audit_all_components"
     }
   ]
 }

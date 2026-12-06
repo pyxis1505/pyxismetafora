@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# PyxisMetafora v16.7.0
+# PyxisMetafora v17.0.0
 """Check a fusion story.json before spending minutes on a render. Standard library only."""
 import json, sys
 

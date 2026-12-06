@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-build_episode.py — PyxisMetafora v16.7.0 Backwards-Compatible Wrapper -> render_episode.py
+build_episode.py — PyxisMetafora v17.0.0 Backwards-Compatible Wrapper -> render_episode.py
 Delegates all rendering & QA directly to the single entry point `render_episode.py`.
 """
 import argparse

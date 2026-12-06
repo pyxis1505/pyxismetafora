@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# PyxisMetafora v16.7.0
+# PyxisMetafora v17.0.0
 """
 cinema_transitions.py — PyxisMetafora v15.4 Creative Cinema Transitions & Seamless Loop Engine
 100% Pure Procedural Cairo + OpenCV Depth-of-Field & Motion Blur (ZERO SVG, Kurzgesagt PyxisLearn DNA).

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# PyxisMetafora v16.7.0
+# PyxisMetafora v17.0.0
 """
 PyxisMetafora v10.0 — Generative Anti-Floating World & Perspective Builder
 NOT static recycled room templates! Provides modular perspective & lighting building blocks

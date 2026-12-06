@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-# PyxisMetafora v16.7.0
+# PyxisMetafora v17.0.0
 """
-render_living_world.py — PyxisMetafora v16.7.0 Universal Data-Driven Living-World Cinema Renderer
+render_living_world.py — PyxisMetafora v17.0.0 Universal Data-Driven Living-World Cinema Renderer
 Reads declarative `"scenes": [...]` from ANY story.json (zero episode-specific Python required!):
   Supported scene types:
     - "indoor_conversation"   : Any of 10 rooms, 10 moods, 6 weathers, camera angles, spotlight beats, cold-open cards, ghost thoughts
@@ -497,7 +497,7 @@ def _render_conversation_surf(sc: dict, t: float, fi: int, show_dialogue=True, s
             ctx, W, bx_c, by_c, ln["text"], col, pop, rev,
             highlight_words=ln.get("hl", []), active_amp=(ma if is_left else mk),
             mood=ln.get("mood", "calm"), t=t, speaker_screen_x=sp_sx + (18 if is_left else -18),
-            tail_side=tside, max_bubble_w=mbw,
+            tail_side=tside, max_bubble_w=mbw, avoid_faces=True, reveal_smooth=mle.get_synced_word_reveal_smooth(ln, t),
         )
 
     if show_watermark:
@@ -619,7 +619,7 @@ def _render_rear_horizon_surf(sc: dict, t: float, fi: int, show_dialogue=True, s
             ctx, W, bx_c, by_c, ln["text"], col, pop, rev,
             highlight_words=ln.get("hl", []), active_amp=(ma if is_left else mk),
             mood=("calm" if is_left else "happy"), t=t,
-            speaker_screen_x=sp_sx, tail_side=tside, max_bubble_w=340.0,
+            speaker_screen_x=sp_sx, tail_side=tside, max_bubble_w=340.0, avoid_faces=True, reveal_smooth=mle.get_synced_word_reveal_smooth(ln, t),
         )
 
     cta = sc.get("cta")
@@ -777,7 +777,7 @@ def _render_walking_metaphor_surf(sc: dict, t: float, fi: int, show_dialogue=Tru
         col = (0.36, 0.78, 0.98) if is_left else (0.28, 0.90, 0.72)
         rig.draw_wordpop_bubble(ctx, W, bx_c, by_c, ln["text"], col, pop, rev,
             highlight_words=ln.get("hl", []), active_amp=(ma if is_left else mk),
-            mood=ln.get("mood", "calm"), t=t, speaker_screen_x=sp_sx, tail_side=tside, max_bubble_w=335.0)
+            mood=ln.get("mood", "calm"), t=t, speaker_screen_x=sp_sx, tail_side=tside, max_bubble_w=335.0, avoid_faces=True, reveal_smooth=mle.get_synced_word_reveal_smooth(ln, t))
 
     if show_watermark:
         rig.draw_centered_watermark(ctx, W, H)
@@ -871,7 +871,7 @@ def _render_standing_confrontation_surf(sc: dict, t: float, fi: int, show_dialog
         col = (0.36, 0.78, 0.98) if is_left else ((0.98, 0.44, 0.48) if ln.get("mood") == "question" else (0.28, 0.90, 0.72))
         rig.draw_wordpop_bubble(ctx, W, bx_c, by_c, ln["text"], col, pop, rev,
             highlight_words=ln.get("hl", []), active_amp=(ma if is_left else mk),
-            mood=ln.get("mood", "calm"), t=t, speaker_screen_x=sp_sx + (18 if is_left else -18), tail_side=tside, max_bubble_w=320.0)
+            mood=ln.get("mood", "calm"), t=t, speaker_screen_x=sp_sx + (18 if is_left else -18), tail_side=tside, max_bubble_w=320.0, avoid_faces=True, reveal_smooth=mle.get_synced_word_reveal_smooth(ln, t))
 
     if show_watermark:
         rig.draw_centered_watermark(ctx, W, H)
@@ -960,7 +960,7 @@ def _render_light_walk_catharsis_surf(sc: dict, t: float, fi: int, show_dialogue
         col = (1.0, 0.84, 0.44) if is_left else (0.28, 0.90, 0.72)
         rig.draw_wordpop_bubble(ctx, W, bx_c, by_c, ln["text"], col, pop, rev,
             highlight_words=ln.get("hl", []), active_amp=(ma if is_left else mk),
-            mood=("calm" if is_left else "happy"), t=t, speaker_screen_x=sp_sx, tail_side=tside, max_bubble_w=340.0)
+            mood=("calm" if is_left else "happy"), t=t, speaker_screen_x=sp_sx, tail_side=tside, max_bubble_w=340.0, avoid_faces=True, reveal_smooth=mle.get_synced_word_reveal_smooth(ln, t))
 
     cta = sc.get("cta")
     if show_cta and cta and t >= float(cta.get("t_start", 43.2)):
@@ -978,6 +978,7 @@ def _render_light_walk_catharsis_surf(sc: dict, t: float, fi: int, show_dialogue
 
 
 def _render_scene_surf(sc: dict, t: float, fi: int, show_dialogue=True, show_cta=True, show_edge_anchor=True, show_watermark=True):
+    rig.qa_ledger_reset(True)  # faces recorded during this scene let bubbles steer clear of them
     stype = sc.get("type", "indoor_conversation")
     if stype in ("indoor_conversation", "outdoor_conversation"):
         return _render_conversation_surf(sc, t, fi, show_dialogue=show_dialogue, show_watermark=show_watermark)
@@ -1058,6 +1059,50 @@ def render_frame_bgr(fi: int):
     return _FRAME0_BGR.copy()
 
 
+def audit_face_bubble_overlap(story_path: str, samples_per_line: int = 4, pad_px: float = 4.0) -> dict:
+    """Full face-vs-bubble bbox detector: renders (in memory only) several frames per dialogue line with the
+    rig QA ledger on, and reports any speech bubble overlapping any character face."""
+    import tempfile
+    sp = Path(story_path).resolve()
+    with open(sp, "r", encoding="utf-8") as f:
+        story = json.load(f)
+    fps = int(story.get("fps", 60))
+    dur = float(story.get("duration", 46.0))
+    total_frames = int(round(dur * fps))
+    ch = story.get("characters", {})
+    left_id = ch.get("left", {}).get("id", "aria")
+    right_id = ch.get("right", {}).get("id", "kai")
+    hits, checked = [], 0
+    with tempfile.TemporaryDirectory(prefix="pyxis_fb_") as td:
+        tdp = Path(td)
+        synced = build_audio_and_sync(story, sp, str(tdp / "qa_audio.wav"), tdp)
+        env_l = synced["envelopes"].get(left_id, np.zeros(total_frames))
+        env_r = synced["envelopes"].get(right_id, np.zeros(total_frames))
+        vow_l = synced["vowels"].get(left_id, np.zeros(total_frames, dtype=int))
+        vow_r = synced["vowels"].get(right_id, np.zeros(total_frames, dtype=int))
+        worker_init(story, env_l, env_r, vow_l, vow_r, synced["lines"])
+        try:
+            for ln in synced["lines"]:
+                t0, t1 = float(ln["t0"]), float(ln.get("t1", ln["t0"] + 2.0))
+                for k in range(samples_per_line):
+                    t = t0 + 0.2 + (t1 - t0 - 0.2) * (k + 0.5) / samples_per_line
+                    fi = min(total_frames - 1, int(round(t * fps)))
+                    rig.qa_ledger_reset(True)
+                    render_frame_bgr(fi)
+                    items = [it for it in rig.QA_LEDGER["items"] if it["box"] is not None]
+                    faces = [it for it in items if it["kind"] == "face"]
+                    for b in (it for it in items if it["kind"] == "bubble"):
+                        checked += 1
+                        bx0, by0, bx1, by1 = b["box"]
+                        for fc in faces:
+                            fx0, fy0, fx1, fy1 = fc["box"]
+                            if bx0 < fx1 + pad_px and fx0 - pad_px < bx1 and by0 < fy1 + pad_px and fy0 - pad_px < by1:
+                                hits.append({"t": round(t, 2), "face": fc["id"], "text": ln.get("text", "")[:40]})
+        finally:
+            rig.qa_ledger_reset(False)
+    return {"passed": not hits, "bubbles_checked": checked, "collisions": hits}
+
+
 def run_living_world(story_path: str, out_dir: str, preflight_path: str | None = None) -> dict:
     sp = Path(story_path).resolve()
     with open(sp, "r", encoding="utf-8") as f:
@@ -1128,7 +1173,7 @@ def run_living_world(story_path: str, out_dir: str, preflight_path: str | None =
 
 
 def main():
-    ap = argparse.ArgumentParser(description="PyxisMetafora v16.7.0 Universal Data-Driven Living-World Renderer")
+    ap = argparse.ArgumentParser(description="PyxisMetafora v17.0.0 Universal Data-Driven Living-World Renderer")
     ap.add_argument("story", help="Path to story.json")
     ap.add_argument("--out-dir", default="out", help="Output directory")
     ap.add_argument("--preflight", default=None, help="Optional 4-panel preflight PNG path")

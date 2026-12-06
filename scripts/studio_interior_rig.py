@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# PyxisMetafora v16.7.0
+# PyxisMetafora v17.0.0
 """
 PyxisMetafora v3 — Studio Interior Acting Rig, Diegetic Emotion FX & Dynamic Camera Module
 - Zero outdoor backpack; purpose-built for home, classroom, office & clinic storytelling
@@ -13,6 +13,10 @@ import math
 import cairo
 import kurzgesagt_lighting as kl
 import cinema_stage_engine as cse
+
+from speech_bubbles import (  # noqa: F401  re-exported public API (moved in v17 modularisation)
+    QA_LEDGER, qa_ledger_reset, qa_ledger_record, _device_bbox, draw_wordpop_bubble,
+)
 
 # Diverse Cast & Wardrobe Presets (never recycle identical outfits/skin/hair across episodes)
 CAST_PRESETS = {
@@ -322,7 +326,7 @@ def draw_studio_character(
     ctx, cx, ground_y, role, action, expr, t, beat,
     facing=1, scale=1.0, mouth_open=0.0, seated=False,
     lean_deg=0.0, hop_y=0.0, rim_col=(1.0, 0.85, 0.55),
-    eye_dx=0.0, eye_dy=0.0, prop_fn=None, custom_preset=None, walk_phase=None, squash_x=1.0, squash_y=1.0, vel_x=0.0, torso_stain=0.0, light_dir_x=0.0, front_view=False, eyelid=0.0, head_nod=0.0, wind_gust=0.0, dark_bg=0.0, smile_val=None, brow_val=None, turn_scale=1.0, force_blink=False, walk_blend=1.0, exhale_drop=0.0, ambient_tint=None, ambient_mix=0.0, smear_vx=0.0, arm_angles=None, sip_prog=0.0, active_listen=0.0, mouth_vowel=0, build="average", back_view=False, rear_reach_side=0, rear_reach_u=0.0, rear_reach_dx=0.0, rear_reach_dy=0.0, footwear="shoes", mask_col=None
+    eye_dx=0.0, eye_dy=0.0, prop_fn=None, custom_preset=None, walk_phase=None, squash_x=1.0, squash_y=1.0, vel_x=0.0, torso_stain=0.0, light_dir_x=0.0, front_view=False, eyelid=0.0, head_nod=0.0, wind_gust=0.0, dark_bg=0.0, smile_val=None, brow_val=None, turn_scale=1.0, force_blink=False, walk_blend=1.0, exhale_drop=0.0, ambient_tint=None, ambient_mix=0.0, smear_vx=0.0, arm_angles=None, sip_prog=0.0, active_listen=0.0, mouth_vowel=0, build="average", back_view=False, rear_reach_side=0, rear_reach_u=0.0, rear_reach_dx=0.0, rear_reach_dy=0.0, footwear="shoes", mask_col=None, pose=None, medium="ground"
 ):
     """
     Studio Interior Acting Character Rig (v3):
@@ -495,8 +499,14 @@ def draw_studio_character(
     if seated:
         hop_y = 0.0
 
+    # v16.7.0 Action-pose rig: `pose` (action_pose_solver.Pose) drives legs/arms/lean/head from explicit joints (swim, climb,
+    # dig...). Seated lock stays absolute; medium != "ground" drops the floor shadow (nothing to stand on).
+    pose_on = pose is not None and not seated
+    medium_eff = medium if medium != "ground" else (getattr(pose, "medium", "ground") if pose_on else "ground")
+    pose_hip_x = pose.hip[0] if pose_on else 0.0
+
     # Directional light-aware ground shadow + tight contact shadow (stays planted on ground_y even during leaps!)
-    if not seated:
+    if not seated and medium_eff == "ground":
         h_atten = kl.clamp(1.0 - hop_y / 140.0, 0.25, 1.0)
         base_rx = (48.0 if action == "kneel_comfort" else (30.0 if action in ("walk", "walk_hold", "leap") else 34.0)) * scale
         if abs(light_dir_x) > 0.05:
@@ -536,7 +546,13 @@ def draw_studio_character(
     ctx.scale(facing * scale * squash_x * eff_turn * bx_m, scale * squash_y * by_m)
 
     # EXACT FLOOR-PLANTED LEGS (ay = -7.0 -> sole bottom rests flat at y = 0.0!)
-    if not seated:
+    if pose_on:
+        # Joint-explicit legs (swim/climb/dig): back leg darker & first, flippers follow the shin direction.
+        hip_y = pose.hip[1]
+        fl_off = 0.14 if footwear == "flippers" else 0.0
+        draw_clean_leg(ctx, *pose.hip_b, *pose.knee_b, *pose.ankle_b, kl.lerp_rgb(pants, (0, 0, 0), 0.24), kl.lerp_rgb(shoe, (0, 0, 0), 0.16), shoe_angle=math.radians(pose.foot_b_deg) - fl_off, footwear=footwear)
+        draw_clean_leg(ctx, *pose.hip_f, *pose.knee_f, *pose.ankle_f, pants, shoe, shoe_angle=math.radians(pose.foot_f_deg) - fl_off, footwear=footwear)
+    elif not seated:
         if action in ("walk", "walk_hold", "run") or (walk_phase is not None and walk_blend > 0.02 and action not in ("leap", "kneel")):
             wp_rad = walk_phase if walk_phase is not None else (t * 8.5)
             # Natural vertical walk bounce (contact low -> passing high)
@@ -601,9 +617,15 @@ def draw_studio_character(
 
     # TORSO + ARMS + HEAD
     ctx.save()
-    ctx.translate(0, hip_y if seated else (hip_y + hunch_drop * 0.35))
+    ctx.translate(pose_hip_x, hip_y if seated else (hip_y + hunch_drop * 0.35))
     listen_lean = active_listen * 4.5
     body_lean = lean_deg + listen_lean + (8 if action == "kneel_comfort" else 0) + (12 if action == "hunch_hide" else 0) - (8 if action == "recoil" else 0)
+    if pose_on:
+        body_lean += pose.torso_lean_deg
+        pose_cos, pose_sin = math.cos(math.radians(body_lean)), math.sin(math.radians(body_lean))
+        pose_ty = hip_y + hunch_drop * 0.35
+        # rig-local joint -> torso frame (arms are drawn inside the rotated torso transform)
+        to_torso = lambda p: ((p[0] - pose_hip_x) * pose_cos + (p[1] - pose_ty) * pose_sin, -(p[0] - pose_hip_x) * pose_sin + (p[1] - pose_ty) * pose_cos)
     ctx.rotate(math.radians(body_lean))
 
     sh_y = -50 + breathe * 0.45 + (hunch_drop * 0.28 if seated else 0.0)
@@ -612,7 +634,9 @@ def draw_studio_character(
         prop_fn(ctx, -36, -24, 0.32, 0.84 / scale, facing)
 
     back_sleeve = kl.lerp_rgb(dark, (0, 0, 0), 0.12)
-    if arm_angles is not None:
+    if pose_on:
+        draw_clean_arm(ctx, *to_torso(pose.shoulder_b), *to_torso(pose.elbow_b), *to_torso(pose.hand_b), back_sleeve, cuff, skin, skin_shade, gesture=pose.gesture_b)
+    elif arm_angles is not None:
         draw_rigid_arm(ctx, 10, sh_y + 2, 19.5, 20.0, arm_angles[0], arm_angles[1], back_sleeve, cuff, skin, skin_shade, gesture="open")
     elif action == "seated_idle":
         draw_rigid_arm(ctx, 10, sh_y + 2, 18.5, 19.0, 1.15, -0.65, back_sleeve, cuff, skin, skin_shade, gesture="open")
@@ -831,7 +855,10 @@ def draw_studio_character(
     head_y = -86 + breathe * 0.5 - talk_bob * 0.45
     ctx.save()
     ctx.translate(2, head_y)
+    qa_ledger_record("face", f"face:{role}", _device_bbox(ctx, -22.0, -24.0, 24.0, 24.0))
     head_tilt = head_nod + ((mouth_open * 0.045) if talking else (0.10 if expr == "sad" else (-0.07 if expr == "angry" else 0.0)))
+    if pose_on:
+        head_tilt += math.radians(pose.head_tilt_deg)
     ctx.rotate(head_tilt)
 
     if hair_style == "bun":
@@ -1189,7 +1216,12 @@ def draw_studio_character(
 
     # FRONT ARM + HELD PROP
     front_sleeve = kl.lerp_rgb(shirt, (1, 1, 1), 0.08)
-    if arm_angles is not None:
+    if pose_on:
+        hx_p, hy_p = to_torso(pose.hand_f)
+        draw_clean_arm(ctx, *to_torso(pose.shoulder_f), *to_torso(pose.elbow_f), hx_p, hy_p, front_sleeve, cuff, skin, skin_shade, gesture=("grip" if prop_fn else pose.gesture_f))
+        if prop_fn:
+            prop_fn(ctx, hx_p + 10, hy_p - 4, -0.06, 0.90 / scale, facing)
+    elif arm_angles is not None:
         hx_a, hy_a = draw_rigid_arm(ctx, -6, sh_y + 2, 20.5, 20.0, arm_angles[2], arm_angles[3], front_sleeve, cuff, skin, skin_shade, gesture=("grip" if prop_fn else "open"))
         if prop_fn:
             prop_fn(ctx, hx_a + 10, hy_a - 4, -0.06, 0.90 / scale, facing)
@@ -1422,100 +1454,6 @@ def apply_camera_rig_v2(ctx, W, panel_y, panel_h, st, sdur, shake_events=None, p
     ctx.translate(W * 0.5 + cam_pan_x + shake_x, panel_y + panel_h * 0.53 + shake_y)
     ctx.scale(cam_zoom, cam_zoom)
     ctx.translate(-cx_focus, -cy_focus)
-
-
-def draw_wordpop_bubble(ctx, W, cx, y, text, accent_rgb, pop_prog, reveal_prog=1.0, highlight_words=None, tail_dx=0, active_amp=0.0, mood='neutral', t=0.0, panel_top=None, min_head_y=None, speaker_screen_x=None, tail_side='bottom', max_bubble_w=370.0):
-    """Speech bubble with auto 2-line wrap, typewriter word-pop reveal, and 54px Mobile 20:9 safe-zone clamping."""
-    if pop_prog <= 0.01:
-        return
-    words = text.split()
-    n_show = max(1, int(math.ceil(len(words) * kl.clamp(reveal_prog, 0.0, 1.0))))
-    sc = kl.ease_out_back(kl.clamp(pop_prog, 0.0, 1.0)) * (1.0 + 0.025 * active_amp)
-
-    ctx.select_font_face(cse.resolve_brand_font("display"), cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)
-    ctx.set_font_size(20.5)
-    # v15.3 Compact Balanced Mobile Speech Bubble (never stretches awkwardly wide across the whole screen!)
-    safe_margin = 48.0
-    eff_max_bw = min(float(max_bubble_w), W - safe_margin * 2.0)
-    max_text_w = max(180.0, eff_max_bw - 44.0)
-
-    # Auto-wrap cleanly to 2 lines if full sentence exceeds mobile safe width
-    full_w = ctx.text_extents(text).width
-    if full_w > max_text_w and len(words) >= 4:
-        mid = len(words) // 2
-        best_i = mid
-        best_diff = 1e9
-        for i in range(1, len(words)):
-            w1 = ctx.text_extents(" ".join(words[:i])).width
-            w2 = ctx.text_extents(" ".join(words[i:])).width
-            diff = abs(w1 - w2)
-            if diff < best_diff:
-                best_diff = diff
-                best_i = i
-        full_lines = [" ".join(words[:best_i]), " ".join(words[best_i:])]
-        shown_lines = [" ".join(words[:min(n_show, best_i)]), " ".join(words[best_i:n_show]) if n_show > best_i else ""]
-        bw = min(W - safe_margin * 2.0, max(ctx.text_extents(l).width for l in full_lines) + 42.0)
-        bh = 72.0
-    else:
-        shown_lines = [" ".join(words[:n_show])]
-        bw = min(W - safe_margin * 2.0, full_w + 40.0)
-        bh = 46.0
-
-    cx_clamped = kl.clamp(cx, safe_margin + bw * 0.5, W - safe_margin - bw * 0.5)
-
-    jx = (math.sin(t * 58.0) * 1.8 * active_amp) if mood in ("angry", "shock", "stern") else 0.0
-    jy = (math.cos(t * 52.0) * 1.2 * active_amp) if mood in ("angry", "shock", "stern") else (math.sin(t * 3.0) * 2.0 if mood in ("sad", "warm") else 0.0)
-    if min_head_y is not None:
-        y = min(y, min_head_y - bh * 0.5 - 24.0)
-    if panel_top is not None:
-        y = max(y, panel_top + bh * 0.5 + 16.0)
-    ctx.save(); ctx.translate(cx_clamped + jx, y + jy); ctx.scale(sc, sc)
-    if active_amp > 0.05:
-        kl.round_rect(ctx, -bw * 0.5 - 4, -bh * 0.5 - 4, bw + 8, bh + 8, 18)
-        ctx.set_source_rgba(*accent_rgb, 0.28 * active_amp); ctx.fill()
-    kl.round_rect(ctx, -bw * 0.5, -bh * 0.5 + 4, bw, bh, 16)
-    ctx.set_source_rgba(0, 0, 0, 0.36); ctx.fill()
-    # v15.3 Adaptive Tail Placement: 'bottom' (above head), 'left' (beside speaker on right), or 'right' (beside speaker on left)
-    if tail_side == "left":
-        ctx.move_to(-bw * 0.5 + 2, -8); ctx.line_to(-bw * 0.5 + 2, 10); ctx.line_to(-bw * 0.5 - 13, 3); ctx.close_path()
-        ctx.set_source_rgb(0.99, 0.99, 1.0); ctx.fill()
-    elif tail_side == "right":
-        ctx.move_to(bw * 0.5 - 2, -8); ctx.line_to(bw * 0.5 - 2, 10); ctx.line_to(bw * 0.5 + 13, 3); ctx.close_path()
-        ctx.set_source_rgb(0.99, 0.99, 1.0); ctx.fill()
-    else:
-        eff_tail = (speaker_screen_x - cx_clamped) if (speaker_screen_x is not None) else tail_dx
-        tx = kl.clamp(eff_tail, -bw * 0.34, bw * 0.34)
-        ctx.move_to(tx - 10, bh * 0.5 - 2); ctx.line_to(tx + 10, bh * 0.5 - 2); ctx.line_to(tx, bh * 0.5 + 13); ctx.close_path()
-        ctx.set_source_rgb(0.99, 0.99, 1.0); ctx.fill()
-    kl.round_rect(ctx, -bw * 0.5, -bh * 0.5, bw, bh, 16)
-    ctx.set_source_rgb(0.99, 0.99, 1.0); ctx.fill()
-    kl.round_rect(ctx, -bw * 0.5, -bh * 0.5, bw, bh, 16)
-    ctx.set_source_rgb(*accent_rgb); ctx.set_line_width(3.0 + 1.2 * active_amp); ctx.stroke()
-    if len(shown_lines) == 1:
-        hl_set = set(w.lower().strip(".,!?") for w in (highlight_words or []))
-        if hl_set:
-            ctx.select_font_face(cse.resolve_brand_font("display"), cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)
-            ctx.set_font_size(20.5)
-            # Ensure high contrast on white bubble (darken bright gold/mint accents automatically!)
-            luma_acc = 0.299 * accent_rgb[0] + 0.587 * accent_rgb[1] + 0.114 * accent_rgb[2]
-            hl_col = kl.lerp_rgb(accent_rgb, (0.45, 0.12, 0.02), 0.55) if luma_acc > 0.62 else accent_rgb
-            toks = shown_lines[0].split()
-            sp_adv = ctx.text_extents(" ").x_advance
-            advs = [ctx.text_extents(w_t).x_advance for w_t in toks]
-            tw_tot = sum(advs) + sp_adv * max(0, len(toks) - 1)
-            cur_x = -tw_tot * 0.5
-            for w_tok, adv in zip(toks, advs):
-                col_w = hl_col if w_tok.lower().strip(".,!?") in hl_set else kl.hex_rgb("#111827")
-                ctx.set_source_rgb(*col_w)
-                ctx.move_to(cur_x, 7); ctx.show_text(w_tok)
-                cur_x += adv + sp_adv
-        else:
-            kl.draw_stroked_text(ctx, 0, 7, shown_lines[0], 20.5, kl.hex_rgb("#111827"), stroke_w=0, family="Quicksand")
-    else:
-        kl.draw_stroked_text(ctx, 0, -6, shown_lines[0], 19.5, kl.hex_rgb("#111827"), stroke_w=0, family="Quicksand")
-        if shown_lines[1]:
-            kl.draw_stroked_text(ctx, 0, 20, shown_lines[1], 19.5, kl.hex_rgb("#111827"), stroke_w=0, family="Quicksand")
-    ctx.restore()
 
 
 def draw_reactive_divider(ctx, W, mid_y=640, top_pulse=0.0, bot_pulse=0.0, top_col=(1.0, 0.30, 0.43), bot_col=(0.17, 0.90, 0.72)):

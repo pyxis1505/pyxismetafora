@@ -1,30 +1,30 @@
 {
   "name": "pyxismetafora",
-  "version": "16.7.0",
-  "file_count": 66,
+  "version": "17.0.0",
+  "file_count": 76,
   "files": {
     "AGENTS.md": {
-      "sha256": "afedbe77c855b02fc129a58ea66d8bff09e4e0494d62c4eb31d3f4b6da198fca",
+      "sha256": "5b67436326ba86a507495189dce38e7a1c67e97cc6a0a4fb024cc5518097781f",
       "bytes": 283
     },
     "CHANGELOG.md": {
-      "sha256": "cb283f4de0b060bb63894567886332cfbd497f86f035a4cbfe861fad35a6db91",
-      "bytes": 5780
+      "sha256": "534676eebdf2fa5618b60c1ecb8ba37f6dbbb4c6ef265d47ced8d7b14f5df713",
+      "bytes": 6141
     },
     "HANDOFF.md": {
-      "sha256": "7165e4db3e2115bb1e9f1c34c68895b8d225ebe998448397fa6d520787e5d200",
-      "bytes": 3459
+      "sha256": "f3f977944bcdcbe5c3beb4b2ad423c09c3028b0e59c663d2acc11c28582e5dbc",
+      "bytes": 4494
     },
     "README.md": {
-      "sha256": "40441687956e3168be1bf84b3c00e72615344826ec30d8665089bd3b3348839f",
-      "bytes": 1989
+      "sha256": "1b162eefc31ea6b773f6ce10bc2e540d60acd00b445ae2f345ae3dbe0f8cc04c",
+      "bytes": 2588
     },
     "SKILL.md": {
-      "sha256": "b962202f5701c3852d235d67d36ca2cafa83505aa8560ce21805f9a2cd397674",
-      "bytes": 42894
+      "sha256": "eee9d238ff12dbc4af7e892a118d01827dfc8ecf13bcf7d3823ce1fe19d12c5f",
+      "bytes": 45228
     },
     "VERSION": {
-      "sha256": "ee8c9d09620b8acdb4bfb787f11980bf3270c12d5b1bab69fabf14cbaa5bcb8b",
+      "sha256": "8c30575264b2772c7a69c5bb6069a28f0e0a7a0df735871bde2d99ee674316ac",
       "bytes": 7
     },
     "assets/demo_stills/gold_benchmark_v1423.png": {
@@ -64,8 +64,8 @@
       "bytes": 8885
     },
     "assets/eval/lessons.json": {
-      "sha256": "e8ccbdd0c6d6da8cfd5663ebafd8fd6c83591c4c0adafe945f1b5ea35aa44770",
-      "bytes": 6010
+      "sha256": "2b40e6e5804d4c349a404a18b57e008ec9a11ad94f08ec16a111a5ce35d56b60",
+      "bytes": 9874
     },
     "assets/example_format_a_skytower.json": {
       "sha256": "856e7481d458007ff2ac1a4e0cf2bed934b038cf6b843dbf0f18e3e604630025",
@@ -74,6 +74,10 @@
     "assets/example_format_b_split.json": {
       "sha256": "972b4baf7a1df71a85016973e175e1c859dade62f4b37e0165179223b7158e6a",
       "bytes": 2091
+    },
+    "assets/stems/README.md": {
+      "sha256": "911b77f5888b578bedbf02e4576b40a43d7f6de22c8046da006dd2817c5b057a",
+      "bytes": 1760
     },
     "assets/stories/ep18_the_unsent_draft.json": {
       "sha256": "2bdbffa5e807636b24905fea7f161edc35f3af4f52e0e6ae994a3c95ddbc3ca7",
@@ -84,8 +88,8 @@
       "bytes": 7440
     },
     "assets/stories/ep20_the_abyssal_pearl.json": {
-      "sha256": "a8cb0cebbab34978b2ac5169c475e50f696ec5c9db45718ea8925de0ea45d865",
-      "bytes": 4011
+      "sha256": "7db3d3658fc199854a26eec937fd7d5acc56fdf5db42e1a65179e706ba625489",
+      "bytes": 4158
     },
     "assets/voices/ep18_natural_voice_v2.wav": {
       "sha256": "a9221a53b3e8203d63265e71751709c0db30670c6c0eda3cd93a8de515adc035",
@@ -99,6 +103,10 @@
       "sha256": "4f00a792ec345ea14711d7abc8c1590270d0505d8e953044d74408744ea77604",
       "bytes": 4371
     },
+    "references/component_authoring_guide.md": {
+      "sha256": "9d12df9ffa05c87425068740207da24c40947dfe3307e7d43ea0d4f6593edcfe",
+      "bytes": 2747
+    },
     "references/content_strategist_guide.md": {
       "sha256": "9554a5f9dd27f46868ecf1895264617b518164c1682c73ab22a0ce830949d8c9",
       "bytes": 3852
@@ -110,6 +118,10 @@
     "references/episode_registry.json": {
       "sha256": "52d89ec89ac5ab25b6add81a82de4dfd9a5f1357b7aeb1284de5e6e8cb234397",
       "bytes": 242
+    },
+    "references/episode_type_plugin_guide.md": {
+      "sha256": "4cafe6b2489924758cefb57d187b8216481527846f06611ab8ae66c30125aa0d",
+      "bytes": 2888
     },
     "references/qa_checklist.md": {
       "sha256": "751f2b3d5da6e2e50071a1f4247c5be57c7a61101143b7cc6b11539d9217ee15",
@@ -128,144 +140,172 @@
       "bytes": 117
     },
     "scripts/acting.py": {
-      "sha256": "a2a6256adde195096dfaec2280dc8b6b9aa573a34f397d2f9f555165761d34c1",
+      "sha256": "fd47f0fed601f63e87df404afd36573ecb7d5a347bc2e4f2ae9cd0b33af0dbe8",
       "bytes": 7615
     },
+    "scripts/action_pose_solver.py": {
+      "sha256": "d86a920e2c5ed06af37ba65abb4c2694e4aa75435958442dca81c6d43dc30711",
+      "bytes": 32295
+    },
+    "scripts/arena_craft_layers.py": {
+      "sha256": "2d07bb6fae1a336553c94a64a8f60c01459cd1904eea3a190b7a4fededb85968",
+      "bytes": 21148
+    },
     "scripts/arena_ocean_actors.py": {
-      "sha256": "9a40c8161e519ff3511832c93b319f20adefaf31c111a2ae3475f1b7497c520a",
-      "bytes": 13596
+      "sha256": "2059b2d760647d8fb7d2a7dc2b77b1ac64b0be4ce0f18cb2e7a39acfc6b8ebc3",
+      "bytes": 17860
     },
     "scripts/arena_ocean_dive.py": {
-      "sha256": "9477c0575aaaed7463576d177142b94636435177d7ff77781bd47e2ee3b4ff27",
-      "bytes": 22693
+      "sha256": "ad671f25344685d084a05c7f66655e99a4457e79b8b91a986c7bdd0897c501ae",
+      "bytes": 36115
     },
     "scripts/arena_ocean_world.py": {
-      "sha256": "850c2dc2e3dd26d8dfd61ccf7f00e1ae1fe8dcc17d5401fedabfbc54a96ef202",
-      "bytes": 25944
+      "sha256": "7d71f30738bbeea9eaf77c8d8eefac61fd3ccd27139b9805bcd4eee23c7e8813",
+      "bytes": 31391
+    },
+    "scripts/arena_registry.py": {
+      "sha256": "2eb53dca72ba73984216b51a81b44d8c0769fc91acc5e30af8a58f0735872620",
+      "bytes": 6221
+    },
+    "scripts/audio_layers.py": {
+      "sha256": "ea63d1337ef42cc7010ad93d6430a4a995f0b393b4482820e99ad17058c3a611",
+      "bytes": 26238
     },
     "scripts/auto_director.py": {
-      "sha256": "6a3e17840ae8e9414e42c89375d778287f905a81f29ea7bd3751cdfeb39f6c14",
+      "sha256": "8df5b101cf95426e19bde8ea4511b7835f8e9c44de30d60e682cb746f64240ce",
       "bytes": 13885
     },
     "scripts/blocking_and_formats.py": {
-      "sha256": "d1d4e192d4fde1613b6d32847cb9e2b22969ccbf14ad47517811071467b163bb",
+      "sha256": "54e127d08a51ec0313374e6761005a6d74b1f1708eda0e0bfd3933cc144c2105",
       "bytes": 8322
     },
     "scripts/build_episode.py": {
-      "sha256": "6b21e950a6f086c5d9bd55a187852ba3f8bddd0017acc24828a3ffce7772c88b",
+      "sha256": "daf88bd63a7828518b7d92994397154a016a98676a6efbea106a26ffee8dec44",
       "bytes": 948
     },
+    "scripts/camera_staging.py": {
+      "sha256": "a9da25f8ca4bd81f805123e8913dde09f30903e69ac67b93ca419ec903f6b61e",
+      "bytes": 9265
+    },
     "scripts/cinema_look.py": {
-      "sha256": "3447e4815d405886a140ae82f7e3810bd58251aa21747a364e6406621bd8b19f",
+      "sha256": "69446dc5a84ece5b6492d7a46fe8c4c493cc934861d73208975dcbd3a90dfa9d",
       "bytes": 5719
     },
     "scripts/cinema_stage_engine.py": {
-      "sha256": "ec65d871a788731c11e8c0724ac03b7c96f51c84df2741c9ff327f8ce08a2be8",
+      "sha256": "340ed5d09b03e1d5078b6feb27f2d819fb095a7db8f993c6da7e58f9a494b05a",
       "bytes": 106889
     },
     "scripts/cinema_staging_and_wind.py": {
-      "sha256": "562fd1ea5dbdab464dbc4c817d9032f63814457929ee773a24efcfa21adcb277",
+      "sha256": "608176b3bc8d9917b9fbaf7afdad0105a2afffad5aab0586fb23ae4dec841d6e",
       "bytes": 21760
     },
     "scripts/cinema_transitions.py": {
-      "sha256": "247556c467e15427a3dfd52cc85224f605fdb373a529fd144b122b941d03c835",
+      "sha256": "214cd7af98aee8f3fe52453f555e637fd34e159cc8f65a77caf60e003d040f2b",
       "bytes": 28192
     },
     "scripts/cinema_vfx_engine.py": {
-      "sha256": "f05bdc36bd85cd851d6f5c6b380c874253ecd1fb186d8e4840bf80c2c56143fd",
+      "sha256": "20dfcd45617dc7d1bbd8ce03d1d89048a0c2df41aa26d979a853ede04db50bbd",
       "bytes": 23434
     },
     "scripts/details.py": {
-      "sha256": "8a047a4f141d606a53924b71c8d4e417cbc8f23abfe684223acaa4db10a05f5e",
+      "sha256": "bf4c1bec5e4da6e733446132c6245f99b334092c3482ceb054c5cf633210423e",
       "bytes": 5480
     },
     "scripts/doctor.py": {
-      "sha256": "96ed1422a88969b0a915a715973a52aec9f2b69bb5169dd529ddca1ddba5e18a",
+      "sha256": "9ee4825f4345196dfe11b57676bb473768859a49850fd2c966bd2b459cfe07d0",
       "bytes": 1133
     },
     "scripts/kurzgesagt_lighting.py": {
-      "sha256": "276f205262ed5fc2df0eeedb7e81f48324fd74129d162795081524fcf9b5c4b4",
+      "sha256": "bcc85f459a1da54cf24f883b8531788b19190a49d85533febc08b37b1e187037",
       "bytes": 42751
     },
     "scripts/motion_dynamics.py": {
-      "sha256": "88c452317c635caf2e8956f612a74f4b00ca874c5ec5320308558c63938efc09",
+      "sha256": "76afefc27894837007c72a32b0aef81c7416a68ad1461e0b8ea357f8987b4eed",
       "bytes": 8967
     },
     "scripts/music_composer.py": {
-      "sha256": "77eac9c39b180f68765c4103bc324734975f499483e1863dae49f7c9e3ad251d",
+      "sha256": "e65e893fe225abd29febe602f653493969ff72ca86017451953f3fb440841919",
       "bytes": 13172
     },
     "scripts/musical_lipsync_engine.py": {
-      "sha256": "7344a85b927759e4b30bb9aaa8d7f9de35a82b1191e4694017fd4c05522b3cca",
-      "bytes": 53935
+      "sha256": "47486bbb28f555636ff5f3550f230f731b3cc2c467977468eb741b86cf9faeb8",
+      "bytes": 54572
     },
     "scripts/props_and_widgets.py": {
-      "sha256": "d32ffdbb472be06b95dfd34d4d5e51cb7f599c65a43fba54dcdac97c3e471af3",
+      "sha256": "ed059d2b71ca75829b48ebe8fe8c1ce4077a66486666e4d7fb7398e24a18cbf2",
       "bytes": 12287
     },
     "scripts/qa_auditor.py": {
-      "sha256": "7b88330d74302e2ca7075eb7d2fec3f3de9fdcc070fd60c940fdb87bffef52b1",
+      "sha256": "a1e9726b91c11e8344a861d97301b5a0ba98c68559475992e933440a73e5e398",
       "bytes": 16017
     },
     "scripts/render_audio_engine.py": {
-      "sha256": "f2d161b063b2e7aabb19bfe5e0adbf1a90de30a3922a5932e1a8698b578d491a",
-      "bytes": 16245
+      "sha256": "e743cf5679648b831113f9ceeaf9ba3c3291637eff37a9b9ecec2cf86a1396d2",
+      "bytes": 21139
     },
     "scripts/render_episode.py": {
-      "sha256": "f2d5db23967b61fff82bae5d333fb5b3ab5323b1d0e7105c9cf7877444c662d0",
-      "bytes": 9999
+      "sha256": "893680de2affeb4e3d6966e9eb6c498ff947f0423e75efd2bad71bef1b141d61",
+      "bytes": 8449
     },
     "scripts/render_format_a.py": {
-      "sha256": "1b2c7ab27f4b1548796b25d60d59a2ff79f23a6f2e51c4b2318f47c0dabfc7c1",
-      "bytes": 87944
+      "sha256": "980a8d17d5d94b50b560e812f9748f7734e6a94d0ec766a8f2dfd8dd301395c6",
+      "bytes": 87950
     },
     "scripts/render_format_b.py": {
-      "sha256": "290d6ecc80c60194607f57181e8cc1c60b0cf780c780e939c09bb20d4d983cd6",
+      "sha256": "a6e907c57b2a289e1e8070e0c3c70c91f6688bda916802f4784f96261f36b9c1",
       "bytes": 13528
     },
     "scripts/render_living_world.py": {
-      "sha256": "2bd7216b7b313ed8da455c7ef173a2f143d1dbccefa39bc9f5bd82afd92d6f53",
-      "bytes": 58754
+      "sha256": "e6d1037a2cd57b807d956ac9586f2bc531e7a68841d0385373bfbd93dac70808",
+      "bytes": 61714
     },
     "scripts/run_eval_suite.py": {
-      "sha256": "b5eeb23625c44ccc6e90925e769949c558d61fac85394f8051a517ef9430fda1",
-      "bytes": 4809
+      "sha256": "9ddbc4d965150639344591be63ed99ff6d882de30bcf4b24301fcc4a1945dc88",
+      "bytes": 5483
     },
     "scripts/selftest_studio.py": {
-      "sha256": "f9ba4c0743de059eb7b0d11ccd54e3c399fa3f70dc46715c57972a916fd05849",
-      "bytes": 9457
+      "sha256": "4ca24a12eddd3a4af911300055503d3c9f97fb57bbc97b0e0efae97f787c7c45",
+      "bytes": 16271
     },
     "scripts/seo_upload_pack.py": {
-      "sha256": "d749517dbe3eec80284f6784a00f3b9d8c5869aa1bb0861a968845d28af66c73",
+      "sha256": "5ef2e3fd32e15c469d1f34d3269d66065c08ff5c2a741141a6ab955f099f1e45",
       "bytes": 1876
     },
+    "scripts/speech_bubbles.py": {
+      "sha256": "6f2985501f5627bf07e779f082a3fec5268151faeef4b9f0b2724e574e6ca463",
+      "bytes": 8558
+    },
     "scripts/studio_interior_rig.py": {
-      "sha256": "d7ff5e2078c7a7ba908c974f0210a132659f60131fcf217be5f41573d9d0472c",
-      "bytes": 108303
+      "sha256": "15b42f8ae02061278c15e8eaa551f34dcde8fa43ef5744df675bf64da544cc09",
+      "bytes": 105179
+    },
+    "scripts/style_dna.py": {
+      "sha256": "31becf0df5c74b6fe062ca708e57520826fa58b296f54948b044c7f59bf99d8f",
+      "bytes": 12628
     },
     "scripts/sync_skill.py": {
-      "sha256": "dbb43304e6c5738d31c3090f9207d0a4a1c2f8e79139443ee5be6ceb5f2355b3",
-      "bytes": 11644
+      "sha256": "88cc24ed54b1b93fb0a4e4c6501c3f3c1c6378aa1fe043252931a9ac1b4fcde1",
+      "bytes": 12401
     },
     "scripts/validate_story.py": {
-      "sha256": "a50421428c4210759f3e0a806a010b516578b2219c95e71e158f997e626634b3",
+      "sha256": "9e69df12b2462141184fdef521e6bf4f28280db685788117ef8ed8db01faa76e",
       "bytes": 3865
     },
     "scripts/visual_qa_linter.py": {
-      "sha256": "7ed94aff2fe28734401b4ac73bafe1228504c339fc56002118699ce10492c707",
-      "bytes": 8196
+      "sha256": "93e3241510ea365368063cad2a13035c3855e470cc9dd15871bd2788bff50776",
+      "bytes": 8612
     },
     "scripts/world_builder.py": {
-      "sha256": "6fb4bc78e4f35ce1a4ea69917ad3b7ba4654fbbce053652414b6da35b2a2a869",
+      "sha256": "f1b86adc7badf4194673d1993b13349d272ac2c2b568f68eae6b1d67e04457db",
       "bytes": 129894
     },
     "scripts/world_extras.py": {
-      "sha256": "b70ef1b412bcd1c95da64473cd5dcafdde0cb7c4cee5c946215df46684f8fcb0",
+      "sha256": "ae06de83f49fc1da3239b85ad5572d5d06f17ecdb1de0a92abb10e04c99620bc",
       "bytes": 16687
     },
     "scripts/world_optics_physics.py": {
-      "sha256": "1d59edd5932df33161fbc584cf3e3a251afc7503183da06c646efdb818c6901d",
-      "bytes": 7196
+      "sha256": "15cac1acf6b462c802f06fb4eee18a96375ec4819033e055573f7ad43bc87ae4",
+      "bytes": 8155
     }
   }
 }

@@ -1,4 +1,4 @@
-# PyxisMetafora v16.7.0
+# PyxisMetafora v17.0.0
 
 Studio animasi vertikal 9:16 (`720x1280`, `60 fps`, `-14 LUFS`) gaya *lineless vector* sinematik ala `@pyxislearn`, 100% prosedural Python + Cairo (**tanpa SVG**, **tanpa path absolut**), portabel lintas lingkungan (Antigravity, Gemini, Claude, GPT, Linux, macOS, Windows).
 

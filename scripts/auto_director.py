@@ -1,4 +1,4 @@
-# PyxisMetafora v16.7.0
+# PyxisMetafora v17.0.0
 """
 PYXISMETAFORA v14.19 — AUTONOMOUS SELF-CONSISTENT STUDIO DIRECTOR
 Zero-Template Episode Memory, Story-to-Stage Auto-Director, Hard Style-DNA Lock,

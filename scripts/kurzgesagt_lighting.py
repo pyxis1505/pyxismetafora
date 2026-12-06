@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# PyxisMetafora v16.7.0
+# PyxisMetafora v17.0.0
 """PyxisMetafora Shared Kurzgesagt Pro Lighting & Natural Articulated Character Engine.
 Provides:
 - OpenCV selective bright-pass optical bloom, stipple grain & vignette

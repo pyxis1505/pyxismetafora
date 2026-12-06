@@ -1,5 +1,7 @@
-# CHANGELOG — PyxisMetafora v16.7.0
+# CHANGELOG — PyxisMetafora v17.0.0
 
+## v17.0.0 (2026-12-06)
+- v17.0.0: action pose solver + heading-oriented swimmers, arena plugin registry, data-driven timeline, C1 multi-lane camera staging (hero >=12/15/22%), 4-layer arena craft, layered stereo arena audio + stems, style_dna component gate, living_world bubble growth + face avoidance + face-vs-bubble detector, speech_bubbles split, L14-L20
 ## v16.7.0 (2026-12-06)
 - v16.7.0: Completed all 8 forensic close-up & transition fixes (rig-attached dive_mask & flippers in studio_interior_rig, HYPE phone in floatie, hand-held Pearl, ASCII glyph safety, zero GRIND/CONSISTENCY collision, dreamy mist loop, L11-L13 lessons)
 ## v16.7.0 (2026-12-06)

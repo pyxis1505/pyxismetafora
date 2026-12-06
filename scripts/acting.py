@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# PyxisMetafora v16.7.0
+# PyxisMetafora v17.0.0
 """v16.4 performance layer for the 3/4 rig. Pure math (no drawing): returns kwargs for draw_studio_character.
 
 Arm angles are radians: 0 = forward, +pi/2 = down. (back_shoulder, back_elbow, front_shoulder, front_elbow)

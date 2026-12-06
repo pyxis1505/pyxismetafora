@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# PyxisMetafora v16.7.0
+# PyxisMetafora v17.0.0
 """
 PyxisMetafora v7.0 — Modular Props, Curated Cinema Palettes, Physics & Visual Metaphor Widgets
 Includes:

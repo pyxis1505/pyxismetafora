@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# PyxisMetafora v16.7.0
+# PyxisMetafora v17.0.0
 """
 PyxisMetafora v14.0 — Unified Portable Cinema Stage Engine (`cinema_stage_engine.py`)
 100% Portable across Antigravity, Cloud VMs, Linux, macOS & Windows (ZERO hardcoded paths!).

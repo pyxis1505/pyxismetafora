@@ -2,7 +2,7 @@
 name: pyxismetafora
 description: Portable cross-platform 100% pure procedural Cairo vertical 9:16 cinema studio (20-60s+, 60fps MP4, Antigravity/Cloud/Local ready) in classic @pyxislearn Kurzgesagt lineless vector style. Built on v16.7.0 - preserves 100% signature PyxisMetafora DNA (3/4 studio_interior_rig cast, word-pop bubbles, Multi-Scene Living Worlds, Unified Cinema Stage Engine with StageLayout, exact seat-hip coupling, OverlapAuditor, ContrastAuditor, WorldCamera, PropLifecycle, 4-Layer Craft ZERO SVG) enhanced with v16 craft polish (ZERO muddy grain, resolve_brand_font, acting.py keyframe poses, details.py living world touches, cinema_look.py cel-shade rim-light & parallax cuts, 12-principles easing, volumetric beams, doctor.py & validate_story.py), 4-Checkpoint Auto-QA, natural formant speech (-14 LUFS) & Drive covers.
 ---
-# PyxisMetafora v16.7.0
+# PyxisMetafora v17.0.0
 
 ## PROTOKOL PENYIMPANAN (WAJIB, OTOMATIS)
 1. **Awal Sesi**: Selalu baca `HANDOFF.md` terlebih dahulu, jalankan `python3 scripts/doctor.py`, dan lanjutkan langsung dari bagian `## Langkah berikutnya`.
@@ -16,6 +16,17 @@ description: Portable cross-platform 100% pure procedural Cairo vertical 9:16 ci
 
 100% portable cross-platform pure procedural Python/Cairo vertical animation studio (`9:16`, `720x1280`, `60 fps`, `96 BPM`, `-14 LUFS`) for **@pyxislearn** — ready for **Antigravity, Cloud VMs, Linux, macOS, or Windows** with zero hardcoded workspace paths (`cse.resolve_studio_paths`). Preserves signature **Kurzgesagt-inspired lineless vector cinema DNA** while eliminating recurring visual, proportion, overlap, contrast, and motion bugs globally via **`scripts/cinema_stage_engine.py`**.
 
+
+## ARSITEKTUR ADAPTIF v17.0.0 (WAJIB — SETIAP TIPE EPISODE, ARENA, ELEMEN & AKSI BARU)
+Hal baru tidak boleh ditulis sebagai kode sekali pakai per episode. Daftarkan lewat registri, lalu biarkan detektor yang menjaga gaya:
+- **Tipe episode** → `MODE_REGISTRY` (`render_episode.py`). **Arena** `vertical_arena` → `arena_registry.register_arena(name, plugin)` dengan kontrak `preflight / render / audit_kinematics / audit_frames` (`validate_arena_plugin`). Panduan: `references/episode_type_plugin_guide.md`.
+- **Komponen visual** (prop, makhluk, efek, HUD) → `@style_dna.register_component(...)`. Audit palet (dipelajari dari `assets/demo_stills/`), lineless, neon, saturasi, dan determinisme dijalankan di `selftest_studio.py`. Angka global (safe area, tinggi hero, batas diam 5 detik, -14 LUFS) dibaca dari `style_dna.BRAND_RULES`. Panduan: `references/component_authoring_guide.md`.
+- **Aksi tubuh** (renang, panjat, gali, tarik, pukul, tendang, bawa) → `action_pose_solver` (keyframe sudut sendi + IK 2-ruas, `register_action_cycle`). Rig menerima `pose=` dan `medium="water|air|wall"`; jangan memutar rig berjalan. Fase digerakkan jarak (`phase_from_travel`), dan perenang mengikuti arah gerak (`heading_rad` dari vektor kecepatan).
+- **Kamera multi-lajur** → `camera_staging` (beat fokus dari timeline atau `camera_beats`, pegas teredam kritis C1, napas saat hold). Tinggi hero minimal per shot: wide 12%, medium 15%, close 22% (`audit_frame_bboxes`).
+- **Dunia arena 4 lapisan** → `arena_craft_layers` (backdrop paralaks, midground bertekstur + `light_cone`, interaction/partikel kontak, foreground DoF). Setiap beat aksi wajib memunculkan event kontak (`audit_interaction_events`).
+- **Timeline** sepenuhnya dari `story.json`. Detektor `audit_timeline_shift` memastikan seluruh event ikut bergeser ketika timeline digeser.
+- **Audio arena** → `audio_layers` (drum round-robin + humanisasi, bass dengan sidechain, pad detune, reverb, stereo) dengan preset `audio.style` serta stem opsional di `assets/stems/` yang otomatis jatuh ke prosedural. Seed acak harus stabil (`zlib.crc32`), jangan pernah `hash()`.
+- **Balon `living_world`** tumbuh mulus dari 1 ke 2 baris (`reveal_smooth`) dan menghindari wajah (`avoid_faces`). Detektor `render_living_world.audit_face_bubble_overlap` dijalankan di selftest dan eval.
 
 ## Pillar 0 (v14.5 Polish — Enhance Without Ever Replacing Signature DNA!)
 - **100% Classic `@pyxislearn` DNA Protected**: ALWAYS keep our iconic v14.0 3/4 side-profile `studio_interior_rig` cast, `draw_wordpop_bubble` lip-synced mini-drama, and lived-in Multi-Scene Living Worlds (bedrooms, cafés, offices, parks, laundromats, balconies). NEVER swap our signature storytelling style for abstract poster templates or mandatory chest-core overlays unless a specific story calls for it.
