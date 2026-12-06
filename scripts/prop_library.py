@@ -176,13 +176,35 @@ def sh_ground(ctx, rx, a=0.3, dx=0.0):
 
 
 def steam(ctx, x, y, t, h=42.0, n=9, spread=6.0, a=0.5, c=(0.97, 0.97, 1.0)):
-    """Soft rising puffs; seamless loop with period 1/0.3 s."""
-    for k in range(n):
-        ph = (t * 0.3 + k / n) % 1.0
-        px = x + ((k % 3) - 1) * spread * 0.8 + math.sin(ph * TAU * 1.2 + k) * spread
-        py = y - ph * h
-        al = math.sin(math.pi * ph) ** 1.2 * a
-        ball(ctx, px, py, 3.0 + ph * 5.0, 3.5 + ph * 5.5, c, hi=0.0, lo=0.08, a=al)
+    """Soft rising wisps; seamless loop with period 1/0.3 s. Each wisp is one continuous stroke inside a group,
+    faded by a vertical mask (rows of separate translucent balls read as beads, not steam)."""
+    wisps = 2 if n < 7 else 3
+    ph0 = t * 0.3 * TAU
+    ctx.save()
+    ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    ctx.set_line_join(cairo.LINE_JOIN_ROUND)
+    ctx.push_group()
+    for k in range(wisps):
+        x0 = x + (k - (wisps - 1) / 2) * spread * 0.75
+        # `spread` is horizontal room, not stroke width: keep strokes thin and wisps near-parallel (no X crossings).
+        wo = min(6.0, max(2.6, spread * 0.32))
+        for w, al in ((wo, 0.35), (wo * 0.45, 0.75)):
+            ctx.new_path()
+            for i in range(25):
+                q = i / 24
+                ctx.line_to(x0 + math.sin(q * 5.0 - ph0 + k * 0.8) * spread * 0.4 * (0.3 + 0.7 * q), y - q * h)
+            ctx.set_source_rgba(*c, al)
+            ctx.set_line_width(w)
+            ctx.stroke()
+    src = ctx.pop_group()
+    fade = cairo.LinearGradient(0, y, 0, y - h)
+    fade.add_color_stop_rgba(0.0, 0, 0, 0, 0.0)
+    fade.add_color_stop_rgba(0.18, 0, 0, 0, a)
+    fade.add_color_stop_rgba(0.6, 0, 0, 0, a * 0.55)
+    fade.add_color_stop_rgba(1.0, 0, 0, 0, 0.0)
+    ctx.set_source(src)
+    ctx.mask(fade)
+    ctx.restore()
 
 
 @contextlib.contextmanager

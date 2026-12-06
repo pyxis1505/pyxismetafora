@@ -453,18 +453,54 @@ def ember_rise(c, g, t, p, rgb, count=16):
         c.fill()
 
 
+def _puff_cluster(c, puffs, rgb, a):
+    """Flat 2-tone cloud: all puffs are filled as ONE silhouette (no per-ball gradients or alpha stacking), then a
+    lighter cap offset up-left and a darker belly are clipped inside it. Use for smoke, steam clouds and dust."""
+    if a <= 0.003 or not puffs:
+        return
+
+    def path(dx=0.0, dy=0.0, k=1.0):
+        c.new_path()
+        for x, y, r in puffs:
+            c.new_sub_path()
+            c.arc(x + dx * r, y + dy * r, max(0.1, r * k), 0, TAU)
+    c.push_group()
+    path(); c.set_source_rgb(*rgb); c.fill()
+    path(); c.clip()
+    path(0.10, 0.30, 0.95); c.set_source_rgb(*_shade(rgb, 0.16)); c.fill()   # belly
+    path(-0.16, -0.24, 0.74); c.set_source_rgb(*_tint(rgb, 0.22)); c.fill()  # lit cap
+    c.reset_clip()
+    c.pop_group_to_source()
+    c.paint_with_alpha(a)
+
+
 @fx("smoke_plume", (260, 400), SLATE, "impact", ("smoke", "fire", "aftermath"),
     "Asap tebal yang naik, melebar, dan terseret angin.", {"wind": 0.4})
 def smoke_plume(c, g, t, p, rgb, wind=0.4):
     a = _env(p, 0.1, 0.4)
-    for i in range(10, -1, -1):
-        q = i / 10.0
-        k = _clamp(p * 1.25 - q * 0.35)
-        if k <= 0:
+    rise = _ease_out(_clamp(p * 1.3))
+    top = 160 - 300 * rise
+    puffs = []
+    # Billow: 2-3 overlapping lobes per level that widen and drift with height, fused into one silhouette.
+    for i in range(9):
+        q = i / 8.0
+        if _clamp(p * 1.25 - q * 0.35) <= 0:
             continue
-        x = math.sin(q * 5 + t * 1.2) * 12 * q + wind * 90 * q * q * (0.4 + p)
-        y = 160 - 300 * q * _ease_out(_clamp(p * 1.3))
-        _blob(c, x, y, 18 + 36 * q, _tint(rgb, 0.12 * q), a * (1 - q * 0.55) * 0.95)
+        cx = math.sin(q * 3.6 + t * 0.9) * 10 * q + wind * 90 * q * q * (0.4 + p)
+        cy = 160 - 300 * q * rise
+        base = 22 + 30 * q
+        for j in range(3 if q > 0.2 else 2):
+            off = (j - 1) * base * (0.55 + 0.25 * g.random())
+            puffs.append((cx + off, cy + (g.random() - 0.5) * base * 0.5, base * (0.72 + 0.28 * g.random())))
+    c.push_group()
+    _puff_cluster(c, puffs, rgb, 1.0)
+    src = c.pop_group()
+    fade = cairo.LinearGradient(0, 190, 0, top - 60)  # dense at the source, thinning as it disperses
+    fade.add_color_stop_rgba(0.0, 0, 0, 0, a * 0.95)
+    fade.add_color_stop_rgba(0.6, 0, 0, 0, a * 0.75)
+    fade.add_color_stop_rgba(1.0, 0, 0, 0, a * 0.25)
+    c.set_source(src)
+    c.mask(fade)
 
 
 @fx("steam_wisps", (240, 340), SNOW, "atmosphere", ("steam", "hot", "loop"),
@@ -472,19 +508,29 @@ def smoke_plume(c, g, t, p, rgb, wind=0.4):
 def steam_wisps(c, g, t, p, rgb, wisps=3):
     a = _env(p, 0.15, 0.3)
     c.set_line_cap(cairo.LINE_CAP_ROUND)
+    c.set_line_join(cairo.LINE_JOIN_ROUND)
+    c.push_group()
     for i in range(int(wisps)):
         x0, ph = (i - (wisps - 1) / 2) * 52, g.random() * TAU
-        for w, al in ((16, 0.28), (9, 0.5), (4, 0.75)):
-            for k in range(14):
-                q0, q1 = k / 14, (k + 1) / 14
-                def pt(q):
-                    return x0 + math.sin(q * 6 + t * 1.8 + ph) * (10 + 20 * q), 150 - q * 290
-                (xa, ya), (xb, yb) = pt(q0), pt(q1)
-                c.set_source_rgba(*rgb, a * al * _clamp(1.2 - q0) * _clamp(q0 * 6 + 0.3))
-                c.set_line_width(w * (0.5 + q0))
-                c.move_to(xa, ya)
-                c.line_to(xb, yb)
-                c.stroke()
+
+        def pt(q):
+            return x0 + math.sin(q * 6 + t * 1.8 + ph) * (10 + 20 * q), 150 - q * 290
+        # Each wisp is ONE continuous path stroked once per layer, so there are no overlapping caps (beads).
+        for w, al in ((15, 0.30), (8, 0.55), (3.5, 0.85)):
+            c.new_path()
+            for k in range(41):
+                c.line_to(*pt(k / 40))
+            c.set_source_rgba(*rgb, al)
+            c.set_line_width(w)
+            c.stroke()
+    src = c.pop_group()
+    fade = cairo.LinearGradient(0, 160, 0, -150)  # strong near the cup, gone at the top
+    fade.add_color_stop_rgba(0.0, 0, 0, 0, 0.0)
+    fade.add_color_stop_rgba(0.12, 0, 0, 0, a)
+    fade.add_color_stop_rgba(0.55, 0, 0, 0, a * 0.6)
+    fade.add_color_stop_rgba(1.0, 0, 0, 0, 0.0)
+    c.set_source(src)
+    c.mask(fade)
 
 
 # ───────────────────────── ATMOSPHERE ─────────────────────────
@@ -811,15 +857,22 @@ def anger_vein_pop(c, g, t, p, rgb, **_):
     a, s = _env(p, 0.06, 0.25), _pop(p, 0.2) * (1 + 0.07 * math.sin(t * 16))
     c.scale(s, s)
     c.set_line_cap(cairo.LINE_CAP_ROUND)
+    # Manga cross-vein: four rounded corner pieces hugging the axes with a gap, so the empty "+" between them
+    # is what reads as the vein. (Arcs that meet on the axes read as a red star.)
+    gap, reach = 11.0, 46.0
+    c.push_group()
     for k in range(4):
         c.save()
         c.rotate(k * math.pi / 2)
-        for w, col in ((15, _shade(rgb, 0.12)), (10, rgb), (4, _tint(rgb, 0.45))):
-            c.set_source_rgba(*col, a)
+        for w, col in ((20, (1, 1, 1)), (14, _shade(rgb, 0.10)), (9, rgb), (3.2, _tint(rgb, 0.45))):
+            c.set_source_rgb(*col)
             c.set_line_width(w)
-            c.arc(26, 26, 26, math.pi, 1.5 * math.pi)
+            c.move_to(gap, reach)
+            c.curve_to(gap, gap + 6, gap + 6, gap, reach, gap)
             c.stroke()
         c.restore()
+    c.pop_group_to_source()
+    c.paint_with_alpha(a)
 
 
 @fx("heart_pop", (220, 260), CORAL, "emote", ("love", "happy", "romance"),
