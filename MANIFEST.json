@@ -1,27 +1,27 @@
 {
   "name": "pyxismetafora",
   "version": "17.0.0",
-  "file_count": 87,
+  "file_count": 96,
   "files": {
     "AGENTS.md": {
       "sha256": "5b67436326ba86a507495189dce38e7a1c67e97cc6a0a4fb024cc5518097781f",
       "bytes": 283
     },
     "CHANGELOG.md": {
-      "sha256": "154a4896e8a7a4acf7c8b295cb38d05053c668a68b011afeedec3519fc03e0f7",
-      "bytes": 6498
+      "sha256": "6e16ed47b1324b25f2d09ef1b98a24385451985a9f13536958e053cd71e3cb2c",
+      "bytes": 6807
     },
     "HANDOFF.md": {
-      "sha256": "5c1d34a8ce468807edce3625f831c1faf41e13086f906bb57027f46239e25317",
-      "bytes": 5323
+      "sha256": "17265b37e0c38878c5107dd209f1d10c3dc6f79f9944b66040b9bc6b88232b2a",
+      "bytes": 6838
     },
     "README.md": {
-      "sha256": "33443d1e5544b6dea171bb6d22d5a991dbe9312b54aafc5cbe5ed791498a2b90",
-      "bytes": 3139
+      "sha256": "38ad22b1ec2b2b5a31f1b06f7bf7c6c392ffe6fb86ec6a2dc0875c5638c36557",
+      "bytes": 3224
     },
     "SKILL.md": {
-      "sha256": "9838d9c22561b35eb18a18c1fa5a1bf5a23c9608106d9094e7b3c13758d394e3",
-      "bytes": 46699
+      "sha256": "ff1ab17db64a06e5ff2b49b81f6e1a29d2cb9d80bf49b0f7756492d1f8424503",
+      "bytes": 47349
     },
     "VERSION": {
       "sha256": "8c30575264b2772c7a69c5bb6069a28f0e0a7a0df735871bde2d99ee674316ac",
@@ -64,8 +64,8 @@
       "bytes": 8885
     },
     "assets/eval/eval_08_library_showcase.json": {
-      "sha256": "091c9c8e515ee56ea27e1d1105a916efceb4febf88818aed93976b780e4046bb",
-      "bytes": 10546
+      "sha256": "29067f554479cc8fd8ab5eee97955db41c43e1ab8bbc5e36e0b7e93d6f6a4748",
+      "bytes": 11750
     },
     "assets/eval/lessons.json": {
       "sha256": "caca1ff0d23b49b36d88eddd9d6c390bcfe4cdd14ea0a93cb3674343dc83f973",
@@ -108,12 +108,12 @@
       "bytes": 4371
     },
     "references/catalog.json": {
-      "sha256": "f4daa369f9457d3c02e7a196fcbdb488ecf5ab7d4ff6ae40d03913db3510ca00",
-      "bytes": 113514
+      "sha256": "8b6d6f7ab186a70b29f54c2d1206bcbd26b72f26827e905b3f41e2052f11e546",
+      "bytes": 436948
     },
     "references/catalog.md": {
-      "sha256": "463096289603c64e58503c2092bffc5c63392cb10c3f2a7c37786b4e7e49b518",
-      "bytes": 36999
+      "sha256": "8eeb9a268f8f0744ef15ae117c4046ea0522c60097ebb9eb2967a4c81c0f4408",
+      "bytes": 84929
     },
     "references/component_authoring_guide.md": {
       "sha256": "9d12df9ffa05c87425068740207da24c40947dfe3307e7d43ea0d4f6593edcfe",
@@ -140,8 +140,8 @@
       "bytes": 3321
     },
     "references/story_schema.md": {
-      "sha256": "d45fadc2b595e182a5812f14c3576b01ff9c776affeee91e1bf4719938cdddf4",
-      "bytes": 4717
+      "sha256": "34653ee81eb54e322fd44e0dee26af58a65adf9759b024ee73e6815077b856f8",
+      "bytes": 5660
     },
     "references/visual_craft_and_detail_guide.md": {
       "sha256": "3cd1e52b4b9db45145393716c7aa1947190b81fa4b303ed089f957067f2f146c",
@@ -208,8 +208,8 @@
       "bytes": 24948
     },
     "scripts/catalog.py": {
-      "sha256": "1c653fc9c0be85f371ff4e9fb588e4d3861a4fbe2b7b3d5db7d90cd5e7f83784",
-      "bytes": 11360
+      "sha256": "b825462b6cfbb203cc2cb574baeb307d4a5fabb83b68c399b264c05deb506e25",
+      "bytes": 14921
     },
     "scripts/cinema_look.py": {
       "sha256": "69446dc5a84ece5b6492d7a46fe8c4c493cc934861d73208975dcbd3a90dfa9d",
@@ -235,6 +235,10 @@
       "sha256": "3166e5af44a376f3d700c27317a49f0eacb40a618f999e25ca5ba578457e8d73",
       "bytes": 33975
     },
+    "scripts/daily_action_library.py": {
+      "sha256": "dfcc3e756266b6249fbb779e00c779acdb144402ac5e48021bca8c9b0318393e",
+      "bytes": 26797
+    },
     "scripts/details.py": {
       "sha256": "bf4c1bec5e4da6e733446132c6245f99b334092c3482ceb054c5cf633210423e",
       "bytes": 5480
@@ -242,6 +246,18 @@
     "scripts/doctor.py": {
       "sha256": "9ee4825f4345196dfe11b57676bb473768859a49850fd2c966bd2b459cfe07d0",
       "bytes": 1133
+    },
+    "scripts/foley_library.py": {
+      "sha256": "29ca4c64fa17cac043a6e7a10fc07a82a8c7fbbad1f5eb2830463ece397ec53e",
+      "bytes": 44203
+    },
+    "scripts/food_library.py": {
+      "sha256": "1f5e72af9e62a4fec9ccfacee1d9b88614b5c1e1f9e4757d79a7a9fdd016d2a6",
+      "bytes": 62503
+    },
+    "scripts/furniture_library.py": {
+      "sha256": "70e64d1f21a18f9e88777a77de31d17e95325ba6af632e9481fe73eb4d5bc8fe",
+      "bytes": 66096
     },
     "scripts/fx_library.py": {
       "sha256": "181d384b5d639c160606e7cbce345ed82e3d4f47f4bb99f325cde7d839334267",
@@ -266,6 +282,10 @@
     "scripts/musical_lipsync_engine.py": {
       "sha256": "47486bbb28f555636ff5f3550f230f731b3cc2c467977468eb741b86cf9faeb8",
       "bytes": 54572
+    },
+    "scripts/nature_library.py": {
+      "sha256": "fc0d35005feca251ea3c9381da7861ec7da45c33157045ef061df5d9329cea77",
+      "bytes": 44338
     },
     "scripts/prop_library.py": {
       "sha256": "9f6d2c473764c12612ecde0f176a8e915e6679894744a525de41d5dea3413603",
@@ -296,44 +316,60 @@
       "bytes": 13528
     },
     "scripts/render_living_world.py": {
-      "sha256": "c786e3e8d748301c391b7eee35f2677310032a81e0b5d1604a50f1c549e6c51b",
-      "bytes": 64452
+      "sha256": "5a39a260c8444359eec6d823938e75f1d32316d23f5d20821660067967cdaf11",
+      "bytes": 65275
     },
     "scripts/run_eval_suite.py": {
       "sha256": "9ddbc4d965150639344591be63ed99ff6d882de30bcf4b24301fcc4a1945dc88",
       "bytes": 5483
     },
+    "scripts/scenario_library.py": {
+      "sha256": "af4d063246715c9a2fbdba666d117980ec681d86c61b3b561e294373a221c080",
+      "bytes": 142933
+    },
     "scripts/selftest_studio.py": {
-      "sha256": "4d660e92bf2d23f0c4d4bc8d20e3108a2866a059075215603bd8b938d70a3b51",
-      "bytes": 17266
+      "sha256": "b9cad6802f4df82d49826939c06fe5c8658e44ffe25c99ffdd315ec4e172081d",
+      "bytes": 18105
     },
     "scripts/seo_upload_pack.py": {
       "sha256": "5ef2e3fd32e15c469d1f34d3269d66065c08ff5c2a741141a6ab955f099f1e45",
       "bytes": 1876
     },
     "scripts/speech_bubbles.py": {
-      "sha256": "6f2985501f5627bf07e779f082a3fec5268151faeef4b9f0b2724e574e6ca463",
-      "bytes": 8558
+      "sha256": "47b916368a0075f4c7b65b7a723611eb6f5468280d276bc9026f2028ede328e8",
+      "bytes": 8712
+    },
+    "scripts/street_library.py": {
+      "sha256": "463926a02350a45876ca78fd0076f8e5503b3517174123ab120bd1cbae6f544f",
+      "bytes": 39665
     },
     "scripts/studio_interior_rig.py": {
       "sha256": "69e4e61f418f0a94d6ab12bb543162632b16f14fb05c453236b29e47201c03b4",
       "bytes": 133003
     },
     "scripts/style_dna.py": {
-      "sha256": "913d3f738aeff4075a73cee7cddd6046b4d9c01c309e9c8d6eb78a88e2f8f16b",
-      "bytes": 12864
+      "sha256": "9f85801cf0bf325df8214b6b401c63da54a0fce145964dca48f5fc8aa97c026f",
+      "bytes": 13019
     },
     "scripts/sync_skill.py": {
-      "sha256": "88cc24ed54b1b93fb0a4e4c6501c3f3c1c6378aa1fe043252931a9ac1b4fcde1",
-      "bytes": 12401
+      "sha256": "d404220c6351d27a97b68516d87018f9dbeb9c1d828483f35225cea1502020a5",
+      "bytes": 12673
     },
     "scripts/transition_library.py": {
-      "sha256": "21ec9cb53685c62ca951e0f2978ed73282f4ec4429472120a2221bfdfa6bf7b9",
-      "bytes": 23015
+      "sha256": "2817696cc8e9284d4ae65545dae513a3f13e682595375c953e03791e7893cc85",
+      "bytes": 23211
+    },
+    "scripts/ui_widget_library.py": {
+      "sha256": "123fb68cf57e26f1772dfd60cb1ab5daa81b6868ba11763ba81048085a815e50",
+      "bytes": 63318
     },
     "scripts/validate_story.py": {
       "sha256": "ef11bbe0ec1a5fe7ccb7a2571c57ed8b3388d3ad1916ac8e6d0f72587feb15b0",
       "bytes": 4215
+    },
+    "scripts/vehicle_library.py": {
+      "sha256": "3c79080356a753b9ad38fe2d8f85c2e1441315ea6d7f8213855344fe5cffb878",
+      "bytes": 42017
     },
     "scripts/visual_qa_linter.py": {
       "sha256": "93e3241510ea365368063cad2a13035c3855e470cc9dd15871bd2788bff50776",

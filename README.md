@@ -39,7 +39,7 @@ python3 scripts/sync_skill.py --note "deskripsi perubahan"
 Alat ini mengompilasi semua skrip, mengecek modul/fungsi yatim, memblokir path absolut, mengecek konsistensi `VERSION`, menulis `MANIFEST.json` (SHA-256), memperbarui `CHANGELOG.md` & `HANDOFF.md`, dan mengemas `dist/pyxismetafora-v<VERSION>.zip`.
 
 ## Pustaka Bahan & Katalog (v17)
-`references/catalog.md` berisi indeks ±390 bahan siap pakai: 54 efek, 50 prop, 16 hewan, 22 lokasi baru (+15 bawaan), 39 preset cast (+20 bawaan), 26 gerakan kamera, 23 transisi baru (+8 bawaan), aksi tubuh, ending, sudut, mood, cuaca, palet, dan gaya audio. Rujuk nama-namanya di `story.json` (lihat `references/story_schema.md` dan `assets/eval/eval_08_library_showcase.json`), lalu cek dengan `python3 scripts/validate_story.py <story.json>`. Setelah menambah bahan: `python3 scripts/catalog.py --write`.
+`references/catalog.md` berisi indeks ±770 bahan siap pakai dari 16 pustaka: efek, prop, hewan, lokasi, cast, gerakan kamera, transisi, kendaraan, perabot jalan, alam, makanan, perabot rumah, layar HP/UI, aktivitas harian figuran, suara foley, dan 53 skenario kehidupan nyata (`scenario_library.build_story_skeleton` membuat story siap pakai). Rujuk nama-namanya di `story.json` (lihat `references/story_schema.md` dan `assets/eval/eval_08_library_showcase.json`), lalu cek dengan `python3 scripts/validate_story.py <story.json>`. Setelah menambah bahan: `python3 scripts/catalog.py --write`.
 
 ## Repositori GitHub
 Root repo ini **adalah** folder skill `pyxismetafora/`. Folder bertitik (`.git`, `.github`), `dist/`, `out/`, dan zip diabaikan oleh `MANIFEST.json` maupun zip kemasan, jadi isi zip tetap identik dengan skill aslinya. Hasil render (`out/`, `*.mp4`) tidak di-commit (lihat `.gitignore`).

@@ -1,6 +1,8 @@
 # CHANGELOG — PyxisMetafora v17.0.0
 
 ## v17.0.0 (2026-12-06)
+- v17.0.0 real-life libraries: 24 vehicles, 25 street, 25 nature, 34 food, 36 furniture, 42 phone UI/kinetic text, 42 daily-action extras, 56 foley sounds, 53 real-life scenarios with story skeletons; ui_cues/foley_cues/extras hooks; bubble face-lift fix; importlib-aware orphan check
+## v17.0.0 (2026-12-06)
 - Refresh manifest after README packaging-path fix
 ## v17.0.0 (2026-12-06)
 - v17.0.0 libraries: 54 fx, 50 props, 16 creatures, 22 locations, 39 cast + rig hair/headwear/facial hair/outfits, 26 camera moves, 23 transitions, catalog.md for Gemini, story.json set_props/camera_moves/fx_cues hooks, name validator, eval_08 showcase, L21

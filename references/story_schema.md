@@ -65,9 +65,13 @@ Semua nama ada di `references/catalog.md`. Field yang tidak diisi = hasil render
 |---|---|---|
 | `characters.*.preset` | nama CAST_BIBLE atau `cast.<nama>` | `auto_director.py`, `cast_library.py` |
 | `scene.room` / `scene.world` | interior / eksterior bawaan atau lokasi baru | `world_builder.py`, `location_library.py` |
-| `scene.set_props` | `prop.*` / `creature.*` di koordinat dunia (titik kontak lantai), di belakang karakter | `prop_library.py`, `creature_library.py` |
+| `scene.set_props` | benda dunia di belakang karakter, titik kontak lantai di (x, y): `prop.*`, `creature.*`, `vehicle.*`, `street.*`, `nature.*`, `food.*`, `furniture.*`. Figuran beraktivitas: `{"name": "cast.mom_busy", "action": "sweep_floor", "x": 620, "y": 965, "scale": 0.45}` | pustaka masing-masing, `daily_action_library.py` |
 | `scene.camera_moves` | gerakan kamera yang bisa ditumpuk; berlaku ke seluruh frame, zoom dijaga ≥ 1 | `camera_moves.py` |
 | `scene.fx_cues` | efek terjadwal di koordinat layar 720×1280 | `fx_library.py` |
+| `scene.ui_cues` | layar HP, notifikasi, chat, saldo, teks kinetik di koordinat layar; `text` / `items` berisi datanya, contoh `{"name": "ui.chat_thread", "t0": 4, "dur": 4, "x": 360, "y": 640, "items": [{"from": "them", "text": "Udah makan?"}]}` | `ui_widget_library.py` |
+| `foley_cues` (level atas) | suara harian: `{"name": "foley.rain_on_roof_tin", "t": 0, "dur": 20, "gain": 0.8, "pan": -0.2}`; dicampur sebelum normalisasi -14 LUFS, `gain` sampai ±2 untuk suara yang perlu menonjol | `foley_library.py` |
 | `scene.transition_in.kind` | transisi bawaan atau baru | `cinema_transitions.py`, `transition_library.py` |
 
 Selalu jalankan `python3 scripts/validate_story.py <story.json>`, yang menolak nama yang tidak ada di katalog.
+
+Cara tercepat memulai: `scenario_library.build_story_skeleton("scenario.<nama>", lang="id")` menghasilkan story lengkap (cast, lokasi, props, figuran, efek, UI, kamera, transisi, foley, dialog 6–7 baris, CTA, upload) yang sudah lolos validasi.

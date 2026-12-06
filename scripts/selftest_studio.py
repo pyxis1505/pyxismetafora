@@ -286,5 +286,18 @@ for _sp in sorted((_root / "assets" / "stories").glob("*.json")) + sorted((_root
     _bad = _cat.validate_story_names(_json.loads(_sp.read_text(encoding="utf-8")))
     assert not _bad, (_sp.name, _bad)
 assert _cat.validate_story_names({"scenes": [{"fx_cues": [{"name": "fx.no_such_effect"}]}]}), "validator must flag unknown names"
+import daily_action_library as _dal
+import scenario_library as _scn
+_known = {it["name"] for s_ in _cat.build_catalog()["sections"] for it in s_["items"]}
+_bad_hints = [(n, h) for n, e in _dal.LIBRARY.items() for h in e["params"].get("props_hint", []) if h not in _known]
+assert not _bad_hints, _bad_hints[:5]
+for _sn in list(_scn.LIBRARY)[:6]:
+    _sk = _scn.build_story_skeleton(_sn, lang="id")
+    assert not _cat.validate_story_names(_sk), (_sn, _cat.validate_story_names(_sk)[:3])
+with _tf.TemporaryDirectory(prefix="pyxis_scn_") as _td:
+    _skp = pathlib.Path(_td) / "skeleton.json"
+    _skp.write_text(_json.dumps(_scn.build_story_skeleton("scenario.pasar_pagi_tawar_menawar", lang="id")), encoding="utf-8")
+    _fbs = _rlw.audit_face_bubble_overlap(str(_skp), samples_per_line=1)
+    assert _fbs["passed"], _fbs["collisions"][:3]
 print("v17.0.0 LIBRARIES: " + ", ".join(f"{k}={v['count']}" for k, v in _libs["modules"].items())
       + f" | catalog {_cat_sync['total_items']} items in sync -> PASSED!")

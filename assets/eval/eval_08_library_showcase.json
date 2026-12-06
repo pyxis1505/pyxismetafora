@@ -172,8 +172,14 @@
           "scale": 0.9
         },
         {
-          "name": "prop.stacked_books",
-          "x": 640,
+          "name": "furniture.bookshelf_filled",
+          "x": 650,
+          "y": 965,
+          "scale": 0.7
+        },
+        {
+          "name": "food.kopi_tubruk_glass",
+          "x": 300,
           "y": 965,
           "scale": 0.8
         },
@@ -218,6 +224,16 @@
           "dur": 1.6,
           "x": 230,
           "y": 560
+        }
+      ],
+      "ui_cues": [
+        {
+          "name": "ui.push_notification_banner",
+          "t0": 12.0,
+          "dur": 3.0,
+          "x": 360,
+          "y": 260,
+          "text": "Maya: are you still awake?"
         }
       ]
     },
@@ -309,6 +325,26 @@
         "reveal_px": 46.0
       },
       "set_props": [
+        {
+          "name": "nature.coconut_palm",
+          "x": 660,
+          "y": 965,
+          "scale": 0.8
+        },
+        {
+          "name": "vehicle.perahu_fishing_boat",
+          "x": 120,
+          "y": 930,
+          "scale": 0.6
+        },
+        {
+          "name": "cast.street_musician",
+          "action": "wave_hello",
+          "x": 600,
+          "y": 965,
+          "scale": 0.45,
+          "facing": -1
+        },
         {
           "name": "creature.songbird_perched",
           "x": 640,
@@ -498,6 +534,29 @@
       "left_expr": "shocked",
       "right_posture": "comforting_lean",
       "right_expr": "serious"
+    }
+  ],
+  "foley_cues": [
+    {
+      "name": "foley.rain_on_roof_tin",
+      "t": 0.0,
+      "dur": 24.5,
+      "gain": 0.8
+    },
+    {
+      "name": "foley.keyboard_typing",
+      "t": 0.4,
+      "dur": 1.8
+    },
+    {
+      "name": "foley.notification_soft_chime",
+      "t": 12.1
+    },
+    {
+      "name": "foley.ocean_waves_shore",
+      "t": 31.1,
+      "dur": 14.5,
+      "gain": 0.7
     }
   ]
 }

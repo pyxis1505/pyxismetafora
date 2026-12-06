@@ -156,6 +156,9 @@ def check_orphans() -> tuple[list[str], list[str]]:
                 base = node.module.split(".")[0]
                 if base in mod_names:
                     graph[name].add(f"{base}.py")
+            elif isinstance(node, ast.Constant) and isinstance(node.value, str) and node.value in mod_names:
+                # Registry-style lazy imports: importlib.import_module("fx_library") / LIBRARY_MODULES tables.
+                graph[name].add(f"{node.value}.py")
         # Also detect subprocess invocations like "render_format_a.py"
         for other in py_files:
             if other != name and other in src:

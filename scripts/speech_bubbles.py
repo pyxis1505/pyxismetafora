@@ -44,13 +44,16 @@ def _bubble_clear_of_faces(ctx, cx, y, bw, bh, pad=8.0, safe_top_frac=0.12):
         screen_h = 1280.0
     y_min = safe_top_frac * screen_h + bh * 0.5 + 4.0
     x0, x1 = cx - bw * 0.5, cx + bw * 0.5
-    # Lift is weighted by horizontal penetration depth so it stays continuous while the camera pans (L02).
+    # The lift ramps in while the bubble approaches within `ramp` px of a face horizontally and is complete once
+    # they touch, so it is continuous during camera pans (L02) and never leaves a partial overlap.
+    ramp = 24.0
     lift = 0.0
     for f in faces:
         need = (y + bh * 0.5 + 13.0) - (f[1] - pad)
         if need <= 0.0 or y - bh * 0.5 > f[3] + pad:
             continue
-        pen = kl.clamp((min(x1, f[2] + pad) - max(x0, f[0] - pad)) / 24.0, 0.0, 1.0)
+        overlap = min(x1, f[2] + pad) - max(x0, f[0] - pad)
+        pen = kl.clamp((overlap + ramp) / ramp, 0.0, 1.0)
         lift = max(lift, need * pen * pen * (3.0 - 2.0 * pen))
     return max(y - lift, y_min)
 

@@ -12,19 +12,20 @@
   - `style_dna.py`: token gaya + registri komponen + audit palet (dipelajari dari still emas), lineless, neon, saturasi, determinisme.
   - `living_world`: balon tumbuh mulus 1→2 baris dan menghindari wajah; detektor wajah-vs-balon penuh. Seed `hash()` di `musical_lipsync_engine.py` diganti `zlib.crc32`.
   - Modularisasi tahap 1: `speech_bubbles.py` dipisah dari `studio_interior_rig.py` (re-export, impor lama tetap jalan).
-- **Pustaka bahan v17** (indeks: `references/catalog.md`, 394 item, dibuat `scripts/catalog.py --write`):
+- **Pustaka bahan v17** (indeks: `references/catalog.md`, 773 item dari 16 pustaka, dibuat `scripts/catalog.py --write`):
   - `fx_library.py` 54 efek (benturan, atmosfer, emote, magis/UI) + `spawn_fx` + `FX_PRESETS_BY_MOOD`.
   - `prop_library.py` 50 prop beranimasi; `creature_library.py` 16 hewan/makhluk.
   - `location_library.py` 22 lokasi baru, otomatis dikenali `scene.room`/`scene.world` lewat hook di `world_builder.py`.
   - `cast_library.py` 39 preset cast + `CAST_PAIRINGS`; rig mendapat 12 gaya rambut, `headwear`, `facial_hair`, aksesori, dan 10 outfit baru (preset lama identik byte-per-byte).
   - `camera_moves.py` 26 gerakan kamera yang bisa ditumpuk; `transition_library.py` 23 transisi baru (fallback otomatis di `apply_cinema_transition`).
-  - Field `story.json` baru di `living_world`: `set_props`, `camera_moves`, `fx_cues`, preset `cast.*`, lokasi baru. Bila tidak diisi, ep18 identik byte-per-byte dengan sebelumnya. Contoh: `assets/eval/eval_08_library_showcase.json`.
-  - `validate_story.py` dan selftest menolak nama item yang tidak ada di katalog.
+  - **Kehidupan nyata (putaran 2):** `vehicle_library.py` 24 (motor matic, ojek, becak, bajaj, angkot, bus, KRL, gerobak, perahu, ...), `street_library.py` 25 (warung, pos ronda, gapura kampung, tiang listrik, halte, jemuran, ...), `nature_library.py` 25 (kelapa, pisang, bambu, sawah dengan progres panen, ...), `food_library.py` 34 (nasi goreng, bakso, soto, gorengan, es teh, es kelapa, rantang, ...), `furniture_library.py` 36 (kasur kos, lemari, kursi plastik, rice cooker, dispenser galon, ember + gayung, obat nyamuk bakar, ...), `ui_widget_library.py` 42 (chat, notifikasi, saldo bank, e-wallet, ojol, belanja online, to-do, teks kinetik, polling, ...), `daily_action_library.py` 42 aktivitas harian untuk figuran (menyapu, mencuci piring, menjemur, memasak di wajan, memikul galon, mendorong gerobak, scroll HP, ...), `foley_library.py` 56 suara harian (hujan di seng, cicak, kipas, motor lewat, tukang bakso "ting-ting", ...), dan `scenario_library.py` 53 skenario kehidupan nyata di 14 domain dengan `build_story_skeleton()` yang menghasilkan story siap validasi.
+  - Field `story.json` di `living_world`: `set_props` (semua pustaka benda + figuran `{"name": "cast.*", "action": ...}`), `camera_moves`, `fx_cues`, `ui_cues`, `foley_cues`, preset `cast.*`, lokasi baru. Bila tidak diisi, ep18 identik byte-per-byte dengan sebelumnya. Contoh: `assets/eval/eval_08_library_showcase.json`.
+  - `validate_story.py` dan selftest menolak nama item yang tidak ada di katalog; `sync_skill.py` kini mengenali modul yang dimuat lewat `importlib` (pola registri).
 - **Dicek lewat kode**: `doctor.py`, `selftest_studio.py` (termasuk pose, arena, audio, style DNA, balon, wajah-vs-balon ep18), `sync_skill.py --check` (0 masalah), audit ep20 (kinematika, pergeseran timeline, bbox per shot, event interaksi), wajah-vs-balon ep18 & ep19 (0 benturan).
 - **Belum dicek (menunggu izin kreator)**: `run_eval_suite.py` (merender preflight + MP4 sementara), preview gambar, render MP4 penuh. Tampilan visual pose renang, kamera, dan lapisan craft belum dilihat manusia sama sekali.
 
 ## Yang belum beres (urut dari terbesar)
-1. **Verifikasi visual semua pustaka baru** (efek, prop, hewan, 22 lokasi, cast, transisi) dan `eval_08`. Semuanya baru dicek lewat angka (palet, lineless, determinisme, kontinuitas), belum dilihat kreator. Kemungkinan perlu tuning estetika per item.
+1. **Verifikasi visual & dengar semua pustaka baru** (±770 item, termasuk 56 foley) dan `eval_08`. Semuanya baru dicek lewat angka (palet, lineless, determinisme, kontinuitas, spektrum), belum dilihat atau didengar kreator. Kemungkinan perlu tuning estetika per item.
 2. **Verifikasi visual ep20** (preflight + MP4) setelah rombakan pose/kamera/craft.
 3. **Transisi berenang → memegang mutiara** masih "pop" di lengan karena `draw_pyxis_diver` tidak punya riwayat frame; perlu bobot transisi dari kinematika.
 4. **Arena lama** (`cliff_climb`, `underground_dig`, `sky_tower` di `render_format_a.py`) belum dipindah ke `action_pose_solver` + `camera_staging` + `arena_craft_layers`; masih lewat adaptor `ScriptArena`.
@@ -40,7 +41,7 @@
 ## Blok Otomatis
 <!-- AUTO-SYNC:START -->
 - **Synced Version**: `v17.0.0`
-- **Last Sync**: `2026-12-06 05:50 UTC`
-- **Scripts Compiled & Wired**: `50` modules (0 orphan modules, 0 absolute paths)
-- **Last Sync Note**: Refresh manifest after README packaging-path fix
+- **Last Sync**: `2026-12-06 07:52 UTC`
+- **Scripts Compiled & Wired**: `59` modules (0 orphan modules, 0 absolute paths)
+- **Last Sync Note**: v17.0.0 real-life libraries: 24 vehicles, 25 street, 25 nature, 34 food, 36 furniture, 42 phone UI/kinetic text, 42 daily-action extras, 56 foley sounds, 53 real-life scenarios with story skeletons; ui_cues/foley_cues/extras hooks; bubble face-lift fix; importlib-aware orphan check
 <!-- AUTO-SYNC:END -->
