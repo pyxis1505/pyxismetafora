@@ -177,5 +177,12 @@
     "cons_catch_t": 24.4,
     "zoom_out_t": 26.8,
     "cta_start_t": 28.0
-  }
+  },
+  "layout": {
+    "pearl_x": 510.0,
+    "noah_x0": 974.0,
+    "noah_x1": 1230.0,
+    "hand_dx": 22.0
+  },
+  "lanes": [112.0, 272.0, 444.0, 604.0]
 }

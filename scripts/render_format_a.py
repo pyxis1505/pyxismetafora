@@ -28,11 +28,9 @@ OUT_MP4 = sys.argv[3]
 with open(STORY_JSON, "r", encoding="utf-8") as _sf:
     STORY = json.load(_sf)
 
-ARENA_PRESET = STORY.get("arena", "cliff_climb")  # cliff_climb | underground_dig | sky_tower | ocean_dive
-if ARENA_PRESET == "ocean_dive":
-    import arena_ocean_dive as aod
-    aod.render_ocean_dive(STORY_JSON, AUDIO_WAV, OUT_MP4)
-    sys.exit(0)
+ARENA_PRESET = str(STORY.get("arena", "cliff_climb")).lower().strip()  # cliff_climb | underground_dig | sky_tower
+import arena_registry
+arena_registry.assert_script_arena(ARENA_PRESET, "render_format_a.py")  # other arenas are plugins: render_episode.py
 FPS = int(STORY.get("fps", 60))
 TOTAL_FRAMES = int(round((TOTAL_BEATS * 60.0 / BPM) * FPS))
 LANG = STORY.get("lang", "en")

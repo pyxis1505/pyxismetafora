@@ -19,11 +19,10 @@ SKILL_ROOT = SCRIPT_DIR.parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
-import arena_ocean_dive as aod
+import arena_registry
 import render_audio_engine as rae
 import render_episode as rep
 import visual_qa_linter as vql
-import world_optics_physics as wop
 
 
 def run_all_evals(verbose: bool = True) -> dict:
@@ -55,42 +54,48 @@ def run_all_evals(verbose: bool = True) -> dict:
                 rec["metrics"] = m
                 rec["passed"] = bool(m["passed"])
 
-            elif mode == "vertical_arena" and arena == "ocean_dive":
+            elif mode in ("vertical_arena", "parallel_contrast"):
+                arena_name = "parallel_contrast" if mode == "parallel_contrast" else (arena or "cliff_climb")
+                rec["arena"] = arena_name
+                missing = arena_registry.validate_arena_plugin(arena_name)
+                if missing:
+                    rec["metrics"] = {"plugin_contract_missing": missing}
+                    all_passed = False
+                    results.append(rec)
+                    continue
+                plugin = arena_registry.get_arena(arena_name)
                 pf_png = os.path.join(tmp, f"{sp.stem}_pf.png")
                 subprocess.run(
                     [sys.executable, str(SCRIPT_DIR / "render_episode.py"), str(sp), "--out-dir", tmp, "--preflight", pf_png],
                     check=True, capture_output=True, text=True,
                 )
                 m_vis = vql.audit_preflight_image(pf_png)
-                m_kin = aod.audit_kinematics(str(sp))
-                m_bb = aod.audit_frame_bboxes(str(sp))
-                sa = wop.validate_safe_area_box(aod.CTA_Y_TOP, aod.CTA_HEIGHT, screen_h=1280)
-                wav_p = os.path.join(tmp, f"{sp.stem}.wav")
-                rae.build_audio(str(sp), wav_p)
-                sr_t, data_t = wavfile.read(wav_p)
+                m_kin = plugin.audit_kinematics(str(sp))
+                m_fr = plugin.audit_frames(str(sp))
+                m_shift = plugin.audit_timeline_shift(str(sp)) if plugin.has("audit_timeline_shift") else {"ok": True}
                 tl = story.get("timeline", {})
-                tg = float(tl.get("twist_gasp_t", 22.5))
-                peak_gasp = float(np.max(np.abs(data_t[int((tg + 0.05) * sr_t):int((tg + 0.30) * sr_t)]))) / 32767.0
+                silent_sec = story.get("audio", {}).get("silent_sec", tl.get("twist_gasp_t"))
+                peak_silent = None
+                if silent_sec is not None:
+                    wav_p = os.path.join(tmp, f"{sp.stem}.wav")
+                    rae.build_audio(str(sp), wav_p)
+                    sr_t, data_t = wavfile.read(wav_p)
+                    seg = data_t[int((float(silent_sec) + 0.05) * sr_t):int((float(silent_sec) + 0.30) * sr_t)]
+                    peak_silent = float(np.max(np.abs(seg))) / 32767.0 if len(seg) else 0.0
                 rec["metrics"] = {
                     **m_vis,
+                    "mode_registered": True,
                     "continuity_ok": m_kin["ok"],
-                    "max_static_s": m_kin["monotony"]["max_static_s"],
-                    "safe_area_ok": sa["ok"],
-                    "bbox_collisions": m_bb["cta_label_collisions"],
-                    "min_hero_ratio": m_bb["min_hero_height_ratio"],
-                    "silent_gasp_peak": round(peak_gasp, 3),
+                    "max_static_s": m_kin.get("monotony", {}).get("max_static_s"),
+                    "frames_ok": m_fr["passed"],
+                    "timeline_shift_ok": m_shift["ok"],
+                    "safe_area_ok": m_fr.get("safe_area_ok", True),
+                    "bbox_collisions": m_fr.get("bbox_collisions", 0),
+                    "min_hero_ratio": m_fr.get("min_hero_ratio"),
+                    "silent_beat_peak": None if peak_silent is None else round(peak_silent, 3),
                 }
-                rec["passed"] = bool(m_vis["passed"] and m_kin["ok"] and m_bb["passed"] and sa["ok"] and peak_gasp > 0.05)
-
-            elif mode in ("vertical_arena", "parallel_contrast"):
-                pf_png = os.path.join(tmp, f"{sp.stem}_pf.png")
-                subprocess.run(
-                    [sys.executable, str(SCRIPT_DIR / "render_episode.py"), str(sp), "--out-dir", tmp, "--preflight", pf_png],
-                    check=True, capture_output=True, text=True,
-                )
-                m_vis = vql.audit_preflight_image(pf_png)
-                rec["metrics"] = {**m_vis, "mode_registered": True}
-                rec["passed"] = bool(m_vis["passed"])
+                rec["passed"] = bool(m_vis["passed"] and m_kin["ok"] and m_fr["passed"] and m_shift["ok"]
+                                     and (peak_silent is None or peak_silent > 0.05))
 
             all_passed = all_passed and rec["passed"]
             results.append(rec)
