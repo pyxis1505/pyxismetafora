@@ -171,3 +171,19 @@ assert _p2["screen_x"] > _p1["screen_x"] and _p2["blur_sigma"] > _p1["blur_sigma
 assert _wop.eval_hud_pre_transition_fade(44.25, 40.6, 44.30) == 0.0
 
 assert abs(_wop.compute_exact_walk_phase(190.0 * 1.65, 1.65) - 10.0) < 1e-6
+
+# v16.7.0 audio richness: deterministic SFX, stereo layered arena groove, no machine-gun drums
+import render_audio_engine as _rae2
+_sd = _rae2.audit_sfx_determinism()
+assert _sd["ok"], f"SFX not deterministic across processes: {_sd}"
+with _tf.TemporaryDirectory() as _td2:
+    _sp2, _wp2 = os.path.join(_td2, "rich.json"), os.path.join(_td2, "rich.wav")
+    with open(_sp2, "w") as _f2:
+        _json.dump({"mode": "vertical_arena", "duration": 12.0, "bpm": 100.0,
+                    "timeline": {"cutaway_start_t": 5.0, "cutaway_end_t": 7.0, "twist_gasp_t": 8.5, "cta_start_t": 10.0},
+                    "audio": {"style": "deep_ocean", "climax_sec": 9.0, "silent_sec": 8.5, "stems": False}}, _f2)
+    _rae2.build_audio(_sp2, _wp2)
+    _rich = _rae2.audit_audio_richness(_wp2)
+    assert _rich["channels"] == 2 and _rich["stereo_corr"] > 0.3 and _rich["hit_jitter_ms"] > 2.0, _rich
+    assert abs(_rich["lufs"] + 14.0) < 1.5 and _rich["true_peak_dbtp"] <= -0.5, _rich
+print(f"v16.7.0 AUDIO RICHNESS: deterministic SFX, stereo corr={_rich['stereo_corr']}, hit jitter={_rich['hit_jitter_ms']}ms, LUFS={_rich['lufs']} -> PASSED!")
