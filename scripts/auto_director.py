@@ -93,7 +93,12 @@ CAST_BIBLE = {
 
 
 def get_cast_preset(name: str, rig_module) -> dict:
-    """Returns consistent @pyxislearn character preset from CAST_BIBLE."""
+    """Returns consistent @pyxislearn character preset from CAST_BIBLE, then cast_library (e.g. "cast.night_nurse")."""
+    if name not in CAST_BIBLE:
+        import cast_library as _cl
+        key = name if name in _cl.LIBRARY else f"cast.{name}"
+        if key in _cl.LIBRARY:
+            return _cl.get_cast_preset(key)
     entry = CAST_BIBLE.get(name, CAST_BIBLE["leo"])
     base = dict(rig_module.CAST_PRESETS.get(entry["base_role"], rig_module.CAST_PRESETS["creative_protag"]))
     base.update(entry["overrides"])

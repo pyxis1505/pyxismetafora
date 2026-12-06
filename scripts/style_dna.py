@@ -265,7 +265,12 @@ def audit_all_components() -> dict:
 def register_seed_components():
     """Registers existing signature components as the reference set. Resolved lazily so a renamed
     draw function surfaces as a selftest failure instead of an import-time crash."""
+    import importlib
     import arena_ocean_world as aow
+
+    # Library modules register their components at import time.
+    for mod_name in ("fx_library", "prop_library", "creature_library", "location_library", "cast_library"):
+        importlib.import_module(mod_name)
 
     if "abyssal_pearl" not in COMPONENT_REGISTRY:
         register_component("abyssal_pearl", "prop", box=(220, 220), tags=("glow",), biome="ocean",
