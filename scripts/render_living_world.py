@@ -978,6 +978,37 @@ def _render_light_walk_catharsis_surf(sc: dict, t: float, fi: int, show_dialogue
 
 
 def _render_scene_surf(sc: dict, t: float, fi: int, show_dialogue=True, show_cta=True, show_edge_anchor=True, show_watermark=True):
+    """Scene render + optional declarative library layers from story.json (absent fields = identical output):
+    scene.camera_moves: [{"name": "slow_push_in", "t0": 3.0, "dur": 2.0, "params": {...}}] (camera_moves.py, whole frame)
+    scene.fx_cues:      [{"name": "dust_puff", "t0": 5.2, "dur": 0.8, "x": 360, "y": 900, ...}] (fx_library.py, screen space)"""
+    moves, fx_cues = sc.get("camera_moves"), sc.get("fx_cues")
+    if not moves and not fx_cues:
+        return _render_scene_surf_base(sc, t, fi, show_dialogue, show_cta, show_edge_anchor, show_watermark)
+    surf, cam = _render_scene_surf_base(sc, t, fi, show_dialogue, show_cta, show_edge_anchor, show_watermark=False)
+    W, H = surf.get_width(), surf.get_height()
+    if moves:
+        import camera_moves as cmv
+        cm = cmv.compose_moves([(m["name"], float(m["t0"]), float(m.get("dur", 1.5)), m.get("params", {})) for m in moves], t)
+        cm["zoom"] = max(1.0, float(cm.get("zoom", 1.0)))  # never reveal the canvas edge
+        moved = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
+        mctx = cairo.Context(moved)
+        cmv.apply_camera_move(mctx, W, H, cm)
+        mctx.set_source_surface(surf, 0, 0)
+        mctx.paint()
+        surf = moved
+    ctx = cairo.Context(surf)
+    if fx_cues:
+        import fx_library as fxl
+        for cue in fx_cues:
+            extra = {k: v for k, v in cue.items() if k not in ("name", "t0", "dur", "x", "y")}
+            fxl.spawn_fx(ctx, cue["name"], float(cue.get("x", W * 0.5)), float(cue.get("y", H * 0.5)), t,
+                         float(cue["t0"]), float(cue.get("dur", 1.0)), **extra)
+    if show_watermark:
+        rig.draw_centered_watermark(ctx, W, H)
+    return surf, cam
+
+
+def _render_scene_surf_base(sc: dict, t: float, fi: int, show_dialogue=True, show_cta=True, show_edge_anchor=True, show_watermark=True):
     rig.qa_ledger_reset(True)  # faces recorded during this scene let bubbles steer clear of them
     stype = sc.get("type", "indoor_conversation")
     if stype in ("indoor_conversation", "outdoor_conversation"):
