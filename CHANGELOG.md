@@ -1,6 +1,8 @@
 # CHANGELOG — PyxisMetafora v17.0.0
 
 ## v17.0.0 (2026-12-06)
+- Refresh manifest after README packaging-path fix
+## v17.0.0 (2026-12-06)
 - v17.0.0 libraries: 54 fx, 50 props, 16 creatures, 22 locations, 39 cast + rig hair/headwear/facial hair/outfits, 26 camera moves, 23 transitions, catalog.md for Gemini, story.json set_props/camera_moves/fx_cues hooks, name validator, eval_08 showcase, L21
 ## v17.0.0 (2026-12-06)
 - v17.0.0: action pose solver + heading-oriented swimmers, arena plugin registry, data-driven timeline, C1 multi-lane camera staging (hero >=12/15/22%), 4-layer arena craft, layered stereo arena audio + stems, style_dna component gate, living_world bubble growth + face avoidance + face-vs-bubble detector, speech_bubbles split, L14-L20

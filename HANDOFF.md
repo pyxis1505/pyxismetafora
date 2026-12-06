@@ -42,5 +42,5 @@
 - **Synced Version**: `v17.0.0`
 - **Last Sync**: `2026-12-06 05:50 UTC`
 - **Scripts Compiled & Wired**: `50` modules (0 orphan modules, 0 absolute paths)
-- **Last Sync Note**: v17.0.0 libraries: 54 fx, 50 props, 16 creatures, 22 locations, 39 cast + rig hair/headwear/facial hair/outfits, 26 camera moves, 23 transitions, catalog.md for Gemini, story.json set_props/camera_moves/fx_cues hooks, name validator, eval_08 showcase, L21
+- **Last Sync Note**: Refresh manifest after README packaging-path fix
 <!-- AUTO-SYNC:END -->
