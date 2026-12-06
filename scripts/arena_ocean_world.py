@@ -8,6 +8,8 @@ import math
 import sys
 from pathlib import Path
 import cairo
+import cv2
+import numpy as np
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
@@ -15,6 +17,7 @@ if str(SCRIPT_DIR) not in sys.path:
 
 import cinema_stage_engine as cse
 import world_optics_physics as wop
+import arena_craft_layers as acl
 
 W, H = 720, 1280
 SURFACE_Y = 390.0
@@ -226,7 +229,7 @@ def _draw_grounded_coral(ctx, x, y, col, t, scale=1.0):
     ctx.restore()
 
 
-def draw_ocean_world(ctx, t, cam_x, cam_y, cam_zoom, diver_depths=None, noah_dip=False):
+def draw_ocean_world(ctx, t, cam_x, cam_y, cam_zoom, diver_depths=None, noah_dip=False, lights=None, events=None):
     # --- Layer 1: Warm Golden-Hour Twilight Sky ---
     g_sky = cairo.LinearGradient(0, -240, 0, SURFACE_Y)
     g_sky.add_color_stop_rgb(0.00, 0.08, 0.10, 0.24)
@@ -321,6 +324,8 @@ def draw_ocean_world(ctx, t, cam_x, cam_y, cam_zoom, diver_depths=None, noah_dip
     ctx.rectangle(-520, SURFACE_Y, 2400, WORLD_H - SURFACE_Y + 340)
     ctx.fill()
 
+    draw_canyon_backdrop(ctx, cam_x)
+
     # Shimmering underwater wooden piling reflections + Noah toe-dip concentric ripples!
     for px in (990, 1090, 1190, 1290):
         g_ref = cairo.LinearGradient(px, SURFACE_Y, px, SURFACE_Y + 150)
@@ -404,24 +409,9 @@ def draw_ocean_world(ctx, t, cam_x, cam_y, cam_zoom, diver_depths=None, noah_dip
         ctx.close_path()
         ctx.fill()
 
-    # --- Organic Layered Underwater Reef Slopes (with Grounded Coral Ledges!) ---
-    # Left stepped coral-reef slope
-    ctx.set_source_rgba(0.04, 0.16, 0.30, 0.44)
-    ctx.move_to(-520, depth_to_y(22))
-    ctx.curve_to(-140, depth_to_y(24), -10, depth_to_y(32), 24, depth_to_y(56))
-    ctx.curve_to(48, depth_to_y(74), 95, depth_to_y(92), 210, depth_to_y(106))
-    ctx.line_to(-520, depth_to_y(108))
-    ctx.close_path()
-    ctx.fill()
-
-    # Right stepped reef slope
-    ctx.set_source_rgba(0.04, 0.14, 0.28, 0.44)
-    ctx.move_to(1520, depth_to_y(26))
-    ctx.curve_to(900, depth_to_y(34), 735, depth_to_y(46), 695, depth_to_y(72))
-    ctx.curve_to(665, depth_to_y(88), 610, depth_to_y(96), 540, depth_to_y(106))
-    ctx.line_to(1520, depth_to_y(108))
-    ctx.close_path()
-    ctx.fill()
+    # --- Layer 2: textured canyon walls (value-noise strata + cracks, lit by diver torches) ---
+    draw_canyon_walls(ctx, t, lights or [])
+    acl.draw_caustics(ctx, t, -520.0, 1520.0, SURFACE_Y, depth_to_y(34.0), strength=0.34)
 
     # Sculpted Abyssal Seabed at 98.5m
     floor_y = depth_to_y(98.5)
@@ -555,6 +545,8 @@ def draw_ocean_world(ctx, t, cam_x, cam_y, cam_zoom, diver_depths=None, noah_dip
         jy = depth_to_y(jm) + math.cos(t * 1.6 + jph) * 6.5
         draw_jellyfish(ctx, jx, jy, jsc, t + jph)
 
+    acl.draw_marine_snow(ctx, t, cam_x, cam_y, cam_zoom, W, H, depth_to_y(14.0), depth_to_y(108.0))
+
     # Ancient broken temple pillars flanking the Pearl pedestal
     ped_x = 510.0
     ctx.set_source_rgba(0.12, 0.16, 0.30, 0.78)
@@ -571,6 +563,10 @@ def draw_ocean_world(ctx, t, cam_x, cam_y, cam_zoom, diver_depths=None, noah_dip
     round_rect(ctx, ped_x - 32, floor_y - 44, 64, 19, 5)
     ctx.fill()
 
+    # --- Layer 3: interaction (contact particles, wall/pedestal cracks) ---
+    if events:
+        acl.draw_contact_events(ctx, events, t)
+
     # Rippling sunlit ocean surface crest
     ctx.save()
     ctx.move_to(-520, SURFACE_Y)
@@ -581,6 +577,119 @@ def draw_ocean_world(ctx, t, cam_x, cam_y, cam_zoom, diver_depths=None, noah_dip
     ctx.set_line_width(3.8)
     ctx.stroke()
     ctx.restore()
+
+
+# ============================================================
+# 1b. 4-LAYER CRAFT: backdrop / textured midground walls / interaction / foreground (see arena_craft_layers.py)
+# ============================================================
+LEFT_WALL_PTS = ((-560.0, 16.0), (-140.0, 18.0), (26.0, 31.0), (16.0, 45.0), (70.0, 56.0), (98.0, 58.5),
+                 (58.0, 63.0), (26.0, 84.0), (64.0, 104.0), (-560.0, 112.0))
+RIGHT_WALL_PTS = ((1560.0, 33.0), (990.0, 35.0), (800.0, 46.0), (716.0, 62.0), (764.0, 69.5), (672.0, 71.0),
+                  (704.0, 84.0), (668.0, 100.0), (1560.0, 112.0))
+WALL_INNER_X = {"L": 40.0, "R": 690.0}
+BACKDROP_PARALLAX = 0.35
+FOREGROUND_PARALLAX = 1.32
+FOREGROUND_BLADES = ((-420.0, 360.0, 44.0, 0.0), (-205.0, 280.0, 36.0, 1.3), (160.0, 330.0, 40.0, 2.1),
+                     (610.0, 400.0, 48.0, 0.6), (880.0, 300.0, 38.0, 2.9), (1210.0, 350.0, 44.0, 1.7))
+
+
+def _smooth_closed_path(ctx, pts):
+    """Closed quadratic-B-spline outline (stays inside the control polygon: no overshoot)."""
+    n = len(pts)
+    mid = [((pts[i][0] + pts[(i + 1) % n][0]) * 0.5, (pts[i][1] + pts[(i + 1) % n][1]) * 0.5) for i in range(n)]
+    ctx.move_to(*mid[-1])
+    for i in range(n):
+        s, c, e = mid[i - 1], pts[i], mid[i]
+        ctx.curve_to(s[0] + 2.0 / 3.0 * (c[0] - s[0]), s[1] + 2.0 / 3.0 * (c[1] - s[1]),
+                     e[0] + 2.0 / 3.0 * (c[0] - e[0]), e[1] + 2.0 / 3.0 * (c[1] - e[1]), e[0], e[1])
+    ctx.close_path()
+
+
+def wall_path_fn(side):
+    pts = [(x, depth_to_y(d)) for x, d in (LEFT_WALL_PTS if side == "L" else RIGHT_WALL_PTS)]
+    return lambda c: _smooth_closed_path(c, pts)
+
+
+def draw_canyon_backdrop(ctx, cam_x):
+    """Layer `backdrop`: hazy far canyon silhouettes at parallax 0.35 (flat fills + soft vertical gradient)."""
+    ctx.save()
+    ctx.translate((1.0 - BACKDROP_PARALLAX) * (cam_x - W * 0.5), 0.0)
+    g = cairo.LinearGradient(0, depth_to_y(12.0), 0, depth_to_y(114.0))
+    g.add_color_stop_rgba(0.0, 0.08, 0.34, 0.46, 0.50)
+    g.add_color_stop_rgba(0.6, 0.05, 0.16, 0.32, 0.62)
+    g.add_color_stop_rgba(1.0, 0.03, 0.07, 0.20, 0.70)
+    ctx.set_source(g)
+    for pts in (((-700.0, 12.0), (120.0, 16.0), (214.0, 40.0), (158.0, 60.0), (236.0, 86.0), (196.0, 112.0), (-700.0, 114.0)),
+                ((1500.0, 12.0), (600.0, 18.0), (512.0, 42.0), (566.0, 64.0), (482.0, 90.0), (524.0, 112.0), (1500.0, 114.0))):
+        _smooth_closed_path(ctx, [(x, depth_to_y(d)) for x, d in pts])
+        ctx.fill()
+    ctx.restore()
+
+
+def draw_canyon_walls(ctx, lights):
+    """Layer `midground_textured`: both canyon walls with procedural rock strata + cracks; diver torches (`lights`,
+    each tagged side 'L'/'R') brighten the texture they hit via acl.light_cone."""
+    tex = acl.rock_texture(seed=41)
+    y0, y1 = depth_to_y(16.0), depth_to_y(112.0)
+
+    def shade(c):
+        g = cairo.LinearGradient(0, y0, 0, y1)
+        g.add_color_stop_rgba(0.0, 0.20, 0.62, 0.70, 0.24)
+        g.add_color_stop_rgba(0.38, 0.12, 0.40, 0.52, 0.04)
+        g.add_color_stop_rgba(0.55, 0.02, 0.05, 0.14, 0.12)
+        g.add_color_stop_rgba(1.0, 0.01, 0.03, 0.10, 0.62)
+        c.set_source(g)
+        c.rectangle(-700.0, y0 - 40.0, 2400.0, y1 - y0 + 400.0)
+        c.fill()
+
+    for side in ("L", "R"):
+        acl.draw_textured_surface(ctx, wall_path_fn(side), tex, [lt for lt in lights if lt.get("side") == side], shade)
+
+
+def draw_ocean_foreground(ctx, t, cam_x, cam_zoom):
+    """Layer `foreground` (screen space, call after the world transform is restored): out-of-focus kelp silhouettes
+    hugging the screen edges, projected with wop.project_foreground_object (parallax 1.32, zoom-driven DoF blur)."""
+    half_w, half_h = W // 2, H // 2
+    layer = cairo.ImageSurface(cairo.FORMAT_ARGB32, half_w, half_h)
+    lc = cairo.Context(layer)
+    lc.scale(0.5, 0.5)
+    blur, any_drawn = 0.0, False
+    for wx, hgt, wid, ph in FOREGROUND_BLADES:
+        pr = wop.project_foreground_object(wx, W, cam_x, cam_zoom, depth_parallax=FOREGROUND_PARALLAX)
+        sx = ((pr["screen_x"] + 360.0) % (W + 720.0)) - 360.0
+        a = smoothstep((abs(sx - W * 0.5) - 250.0) / 80.0) * 0.62
+        if a < 0.02:
+            continue
+        sc = pr["scale"]
+        blur = pr["blur_sigma"]
+        sway = math.sin(t * 1.3 + ph) * 16.0 * sc
+        h_px, w_px = hgt * sc, wid * sc
+        lc.move_to(sx - w_px * 0.5, H + 20.0)
+        lc.curve_to(sx - w_px * 0.4 + sway * 0.2, H - h_px * 0.4, sx + sway * 0.7 - w_px * 0.2, H - h_px * 0.75, sx + sway, H - h_px)
+        lc.curve_to(sx + sway * 0.7 + w_px * 0.25, H - h_px * 0.72, sx + w_px * 0.45 + sway * 0.2, H - h_px * 0.38, sx + w_px * 0.5, H + 20.0)
+        lc.close_path()
+        lc.set_source_rgba(0.01, 0.07, 0.11, a)
+        lc.fill()
+        any_drawn = True
+    if not any_drawn:
+        return
+    layer.flush()
+    arr = np.frombuffer(layer.get_data(), dtype=np.uint8).reshape(half_h, half_w, 4)
+    arr[:] = cv2.GaussianBlur(arr, (0, 0), max(0.8, blur * 0.5))
+    layer.mark_dirty()
+    ctx.save()
+    ctx.scale(2.0, 2.0)
+    ctx.set_source_surface(layer, 0, 0)
+    ctx.paint()
+    ctx.restore()
+
+
+acl.register_layers("ocean_dive", {
+    "backdrop": {"parallax": BACKDROP_PARALLAX, "draw": draw_canyon_backdrop},
+    "midground_textured": {"parallax": 1.0, "draw": draw_canyon_walls},
+    "interaction": {"parallax": 1.0, "draw": acl.draw_contact_events},
+    "foreground": {"parallax": FOREGROUND_PARALLAX, "draw": draw_ocean_foreground},
+})
 
 
 def draw_jellyfish(ctx, x, y, sc, t):
@@ -614,9 +723,10 @@ def draw_jellyfish(ctx, x, y, sc, t):
     ctx.restore()
 
 
-def draw_abyssal_pearl(ctx, x, y, t, intensity=1.0, rays=0.0):
+def draw_abyssal_pearl(ctx, x, y, t, intensity=1.0, rays=0.0, scale=1.0):
     ctx.save()
     ctx.translate(x, y)
+    ctx.scale(scale, scale)
     if rays > 0.01:
         for ri in range(12):
             ang = ri * (math.tau / 12.0) + t * 0.38
@@ -666,9 +776,9 @@ def draw_abyssal_pearl(ctx, x, y, t, intensity=1.0, rays=0.0):
 # 2. AUTHENTIC PYXISMETAFORA 3/4 STUDIO-RIG DIVERS (TRUE SWIMMING!)
 # ============================================================
 
-def draw_depth_ruler_hud(ctx, cam_y, cam_z, t, cta_active=False):
+def draw_depth_ruler_hud(ctx, cam_y, cam_z, t, cta_active=False, hide_window=(14.4, 17.8)):
     """Crisp Quicksand Depth Ruler (0m..100m) rendered in screen-space."""
-    if 14.4 <= t <= 17.8:
+    if hide_window[0] <= t <= hide_window[1]:
         return
     ctx.save()
     ctx.select_font_face(BRAND_FONT, cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)
