@@ -338,7 +338,7 @@ NEW_HEADWEAR = (
     "newsboy_cap", "bucket_hat", "bandana",
 )
 HEADWEAR_ALIASES = {"beanie": "beanie", "beret": "beret", "cap": "cap", "hijab_wrap": "headscarf", "headscarf": "headscarf"}
-NEW_FACIAL_HAIR = ("stubble", "short_beard", "full_beard", "mustache")
+NEW_FACIAL_HAIR = ("stubble", "short_beard", "full_beard", "mustache", "neat_beard")
 NEW_ACCESSORIES = ("lanyard_badge", "backpack_straps", "stethoscope", "crossbody_bag", "earrings_small")
 NEW_OUTFITS = (
     "lab_coat", "kurta", "raincoat", "overalls", "jersey", "varsity_jacket", "polo", "puffer_vest",
@@ -472,29 +472,50 @@ def _rig_facial_hair(ctx, kind, col, mx, my, skin_shade):
         ctx.rectangle(-40, -40, 80, 80)
         ctx.set_fill_rule(cairo.FILL_RULE_EVEN_ODD); ctx.clip()
         ctx.set_fill_rule(cairo.FILL_RULE_WINDING)
-    # Beards follow the jawline: a crescent between the head contour and an inner arc, so they never read as a disc on the cheek.
-    def jaw_band(inner_cx, inner_cy, inner_r, a0=0.02 * math.pi, a1=0.95 * math.pi):
+    # Beards are a jawline band: thickest at the chin, tapering to a thin sideburn at the ear and to nothing at the
+    # mouth line, so cheeks, blush and eyes always stay visible (a disc/crescent reads as a mask).
+    profile = mx > 10.5
+    a0, a1 = (0.10 * math.pi, 0.88 * math.pi) if profile else (0.14 * math.pi, 0.86 * math.pi)
+    chin = 0.36 * math.pi if profile else 0.5 * math.pi
+
+    def jaw_band(t_chin, t_front, t_ear):
+        n = 40
+        angs = [a0 + (a1 - a0) * i / n for i in range(n + 1)]
+
+        def thick(a):
+            if a <= chin:
+                u = (a - a0) / max(1e-6, chin - a0)
+                return t_front + (t_chin - t_front) * (u * u * (3 - 2 * u))
+            u = (a - chin) / max(1e-6, a1 - chin)
+            return t_chin + (t_ear - t_chin) * (u * u * (3 - 2 * u))
         ctx.new_path()
         ctx.arc(0, 0, 25.8, a0, a1)
-        ctx.arc_negative(inner_cx, inner_cy, inner_r, a1, a0)
+        for a in reversed(angs):
+            rr = 25.8 - max(0.4, thick(a))
+            ctx.line_to(rr * math.cos(a), rr * math.sin(a))
         ctx.close_path()
 
+    dark = kl.lerp_rgb(col, (0, 0, 0), 0.24)
     if kind == "stubble":
-        jaw_band(3.0, -3.0, 21.0)
-        ctx.set_source_rgba(*kl.lerp_rgb(col, skin_shade, 0.35), 0.30); ctx.fill()
-        ctx.set_source_rgba(*col, 0.45)
-        for k in range(18):
-            ang = math.pi * (0.10 + 0.78 * k / 17.0)
-            rr = 22.6 + (k % 3) * 0.9
-            ctx.arc(rr * math.cos(ang), rr * math.sin(ang), 0.7, 0, math.tau); ctx.fill()
-    elif kind == "short_beard":
-        jaw_band(4.0, -4.0, 18.0)
-        ctx.set_source_rgba(*col, 0.94); ctx.fill()
-    elif kind == "full_beard":
-        jaw_band(5.0, -4.5, 16.5, a1=0.96 * math.pi)
+        jaw_band(6.5, 2.2, 1.2)
+        ctx.set_source_rgba(*kl.lerp_rgb(col, skin_shade, 0.40), 0.42); ctx.fill()
+        ctx.set_source_rgba(*col, 0.30)
+        for k in range(26):
+            a = a0 + 0.04 + (a1 - a0 - 0.08) * ((k * 0.618034) % 1.0)
+            depth = 6.0 if abs(a - chin) < 0.30 * math.pi else 2.2
+            rr = 25.3 - ((k * 0.7548777) % 1.0) * depth
+            ctx.arc(rr * math.cos(a), rr * math.sin(a), 0.55, 0, math.tau); ctx.fill()
+    elif kind in ("short_beard", "neat_beard"):
+        tc = 9.5 if kind == "short_beard" else 10.5
+        jaw_band(tc, 4.0, 1.8)
         ctx.set_source_rgba(*col, 0.96); ctx.fill()
-        ctx.set_source_rgba(1, 1, 1, 0.12); ctx.set_line_width(1.6); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
-        ctx.arc(0, 0, 22.5, math.pi * 0.22, math.pi * 0.68); ctx.stroke()
+        jaw_band(tc * 0.38, 1.0, 0.6)  # under-chin shade (same hue, darker)
+        ctx.set_source_rgba(*dark, 0.60); ctx.fill()
+    elif kind == "full_beard":
+        jaw_band(14.5, 6.5, 3.2)
+        ctx.set_source_rgba(*col, 0.97); ctx.fill()
+        jaw_band(5.2, 1.8, 1.0)
+        ctx.set_source_rgba(*dark, 0.60); ctx.fill()
     ctx.restore()
     if kind != "stubble":
         _rig_mustache(ctx, col, mx, my)
@@ -1417,10 +1438,7 @@ def draw_studio_character(
                 ctx.move_to(ex - er_x - 0.5, ey - er_x - 1 + lid_h); ctx.line_to(ex + er_x + 0.5, ey - er_x - 1 + lid_h); ctx.stroke()
                 ctx.restore()
 
-    # Optional neat Kurzgesagt jawline beard & subtle freckles
-    if pr.get("facial_hair") == "neat_beard":
-        ctx.save(); ctx.arc(0, 0, 25.8, 0, math.tau); ctx.clip()
-        ctx.arc(4, 18, 22, 0, math.tau); ctx.set_source_rgba(*hair, 0.88); ctx.fill(); ctx.restore()
+    # Optional subtle freckles (neat_beard is drawn with the jawline beards after the mouth)
     if pr.get("freckles"):
         ctx.set_source_rgba(0.72, 0.36, 0.28, 0.45)
         for fx, fy in [(12, 4), (16, 5), (14, 7.5), (-4, 5), (-1, 7)]:
