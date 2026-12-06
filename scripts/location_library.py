@@ -248,11 +248,29 @@ def rays(ctx, x, y, gy, t, c, a=0.14, n=4, spread=90.0, wid=46.0):
 
 
 def steam(ctx, x, y, t, c=(1, 1, 1), a=0.35, n=3, h=70.0, s=1.0):
-    for i in range(n):
-        u = (t * 0.35 + i / n) % 1.0
-        yy = y - u * h * s
-        xx = x + math.sin(u * 5 + i * 2 + t) * 7 * s
-        ell(ctx, xx, yy, (6 + 10 * u) * s, (5 + 8 * u) * s, c, a * (1 - u) * min(1, u * 5))
+    """Rising wisps (one continuous stroke each, vertically faded) — never a column of separate translucent balls."""
+    ph0 = t * 0.35 * math.tau
+    ctx.save()
+    ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    ctx.push_group()
+    for i in range(max(1, min(3, n))):
+        x0 = x + (i - (min(3, n) - 1) / 2) * 9 * s
+        for w, al in ((11 * s, 0.35), (5 * s, 0.75)):
+            ctx.new_path()
+            for k in range(25):
+                q = k / 24
+                ctx.line_to(x0 + math.sin(q * 4.5 - ph0 + i * 2.3) * 7 * s * (0.4 + q), y - q * h * s)
+            ctx.set_source_rgba(*c, al)
+            ctx.set_line_width(w)
+            ctx.stroke()
+    src = ctx.pop_group()
+    fade = cairo.LinearGradient(0, y, 0, y - h * s)
+    fade.add_color_stop_rgba(0.0, 0, 0, 0, 0.0)
+    fade.add_color_stop_rgba(0.18, 0, 0, 0, a)
+    fade.add_color_stop_rgba(1.0, 0, 0, 0, 0.0)
+    ctx.set_source(src)
+    ctx.mask(fade)
+    ctx.restore()
 
 
 def veil(ctx, W, H, L, mood):
