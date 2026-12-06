@@ -1,0 +1,339 @@
+{
+  "version": "16.5.0",
+  "slug": "the-quiet-tax-ep19-en",
+  "title": "THE QUIET TAX",
+  "subtitle": "Kindness Includes You \u2022 @pyxislearn",
+  "cover_eyebrow": "PYXISLEARN  \u2022  EPISODE 19",
+  "mode": "living_world",
+  "duration": 45.5,
+  "fps": 60,
+  "bpm": 92.0,
+  "width": 720,
+  "height": 1280,
+  "ground_y": 965.0,
+  "voice_wav": "assets/voices/ep19_quiet_tax_voice.wav",
+  "music_segments": [
+    [
+      0.0,
+      16.5,
+      "midnight_lofi"
+    ],
+    [
+      16.5,
+      30.2,
+      "tense_pulse"
+    ],
+    [
+      30.2,
+      45.5,
+      "golden_uplift"
+    ]
+  ],
+  "music_climax_style": "solo_piano_fade",
+  "climax_window": [
+    39.5,
+    43.9
+  ],
+  "silence_drops": [
+    [
+      20.95,
+      22.15
+    ]
+  ],
+  "ambience": {
+    "a": "rainy_cafe",
+    "b": "sunrise_rooftop",
+    "cut_s": 30.2
+  },
+  "loop_wipe_start": 44.0,
+  "loop_transition": {
+    "kind": "leaf_gust",
+    "direction": 1
+  },
+  "cover_time": 39.8,
+  "characters": {
+    "left": {
+      "id": "maya",
+      "preset": "maya",
+      "role": "creative"
+    },
+    "right": {
+      "id": "leo",
+      "preset": "leo",
+      "role": "mentor"
+    }
+  },
+  "acting_cues": [
+    {
+      "t0": 20.9,
+      "t1": 22.2,
+      "left_posture": "defensive_recoil",
+      "left_expr": "shocked",
+      "right_posture": "comforting_lean",
+      "right_expr": "serious"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "city_walk_burden",
+      "type": "walking_metaphor_track",
+      "t0": 0.0,
+      "t1": 16.5,
+      "mood": "autumn_amber",
+      "world": "city_street_crosswalk",
+      "floor": "office_tile",
+      "weather": "rain",
+      "walk_speed": 68.0,
+      "stack_items": [
+        {
+          "t_appear": 0.4,
+          "label": "EXTRA SLIDES"
+        },
+        {
+          "t_appear": 3.2,
+          "label": "STAY LATE"
+        },
+        {
+          "t_appear": 9.8,
+          "label": "COVER SHIFT"
+        },
+        {
+          "t_appear": 13.4,
+          "label": "FIX REPORT"
+        }
+      ]
+    },
+    {
+      "id": "platform_pause_drop",
+      "type": "standing_confrontation",
+      "t0": 16.5,
+      "t1": 30.2,
+      "transition_in": {
+        "kind": "whip_pan",
+        "dur": 0.42
+      },
+      "mood": "rainy_dusk",
+      "world": "train_station_platform",
+      "weather": "rain",
+      "spotlight_windows": [
+        [
+          20.9,
+          22.25,
+          "left",
+          0.28
+        ]
+      ],
+      "spark_window": [
+        20.95,
+        22.8,
+        "left"
+      ],
+      "drop_stack_at": 26.8,
+      "stack_items": [
+        {
+          "t_appear": 0.0,
+          "label": "EXTRA SLIDES"
+        },
+        {
+          "t_appear": 0.0,
+          "label": "STAY LATE"
+        },
+        {
+          "t_appear": 0.0,
+          "label": "COVER SHIFT"
+        },
+        {
+          "t_appear": 0.0,
+          "label": "FIX REPORT"
+        }
+      ]
+    },
+    {
+      "id": "coastal_free_walk",
+      "type": "light_walk_catharsis",
+      "t0": 30.2,
+      "t1": 45.5,
+      "transition_in": {
+        "kind": "leaf_gust",
+        "dur": 0.65
+      },
+      "mood": "golden_hour",
+      "world": "coastal_cliff_lighthouse",
+      "ending_style": "grand_pull_back",
+      "ending_t0": 39.2,
+      "cta": {
+        "t_start": 39.5,
+        "eyebrow": "REFLECTION",
+        "brand": "@pyxislearn",
+        "headline": "DO YOU SAY \"IT'S FINE\" TOO MUCH?",
+        "options": [
+          [
+            "1",
+            "WORKING ON IT",
+            [
+              1.0,
+              0.8,
+              0.38
+            ]
+          ],
+          [
+            "2",
+            "SETTING LIMITS",
+            [
+              0.36,
+              0.88,
+              0.96
+            ]
+          ]
+        ]
+      }
+    }
+  ],
+  "lines": [
+    {
+      "t0": 0.8,
+      "src_t0": 0.0,
+      "src_t1": 5.45,
+      "sp": "maya",
+      "pan": -0.24,
+      "text": "Sure, I can stay late again. It's fine, really.",
+      "mood": "sad",
+      "hl": [
+        "fine, really."
+      ],
+      "placement": "top",
+      "posture": "slumped_tired",
+      "expr": "sad",
+      "listener_posture": "lean_in_empathy",
+      "listener_expr": "concerned"
+    },
+    {
+      "t0": 6.6,
+      "src_t0": 6.2,
+      "src_t1": 8.55,
+      "sp": "leo",
+      "pan": 0.24,
+      "text": "You said that three times this week.",
+      "mood": "question",
+      "hl": [
+        "three times"
+      ],
+      "placement": "top",
+      "posture": "lean_in_empathy",
+      "expr": "concerned",
+      "listener_posture": "slumped_tired",
+      "listener_expr": "sad"
+    },
+    {
+      "t0": 9.45,
+      "src_t0": 9.2,
+      "src_t1": 11.98,
+      "sp": "maya",
+      "pan": -0.22,
+      "text": "If I say no, they'll think I don't care.",
+      "mood": "tense",
+      "hl": [
+        "don't care."
+      ],
+      "placement": "top",
+      "posture": "defensive_recoil",
+      "expr": "concerned",
+      "listener_posture": "lean_in_empathy",
+      "listener_expr": "warm"
+    },
+    {
+      "t0": 12.6,
+      "src_t0": 12.78,
+      "src_t1": 15.55,
+      "sp": "maya",
+      "pan": -0.22,
+      "text": "It's just easier to keep everyone happy.",
+      "mood": "sad",
+      "hl": [
+        "everyone happy."
+      ],
+      "placement": "top",
+      "posture": "defensive_recoil",
+      "expr": "sad",
+      "listener_posture": "comforting_lean",
+      "listener_expr": "serious"
+    },
+    {
+      "t0": 17.05,
+      "src_t0": 16.3,
+      "src_t1": 19.95,
+      "sp": "leo",
+      "pan": 0.2,
+      "text": "Hey... look at me. Who's paying for how nice you are?",
+      "mood": "question",
+      "hl": [
+        "paying"
+      ],
+      "max_end": 20.85,
+      "placement": "side",
+      "posture": "comforting_lean",
+      "expr": "serious",
+      "listener_posture": "defensive_recoil",
+      "listener_expr": "concerned"
+    },
+    {
+      "t0": 22.3,
+      "src_t0": 21.65,
+      "src_t1": 26.05,
+      "sp": "leo",
+      "pan": 0.24,
+      "text": "Every fake yes is a quiet tax on your own peace.",
+      "mood": "calm",
+      "hl": [
+        "quiet tax"
+      ],
+      "max_end": 26.9,
+      "placement": "side",
+      "posture": "comforting_lean",
+      "expr": "warm",
+      "listener_posture": "thinking_chin",
+      "listener_expr": "thoughtful"
+    },
+    {
+      "t0": 31.2,
+      "src_t0": 30.5,
+      "src_t1": 35.15,
+      "sp": "maya",
+      "pan": -0.18,
+      "text": "Saying no didn't break anything... it felt light.",
+      "mood": "calm",
+      "hl": [
+        "felt light."
+      ],
+      "placement": "top",
+      "posture": "rail_lean",
+      "expr": "happy",
+      "listener_posture": "pocket_hands",
+      "listener_expr": "warm"
+    },
+    {
+      "t0": 36.15,
+      "src_t0": 37.3,
+      "src_t1": 40.02,
+      "sp": "leo",
+      "pan": 0.18,
+      "text": "Real kindness always includes yourself too.",
+      "mood": "happy",
+      "hl": [
+        "yourself too."
+      ],
+      "max_end": 39.1,
+      "placement": "top",
+      "posture": "pocket_hands",
+      "expr": "happy",
+      "listener_posture": "rail_lean",
+      "listener_expr": "happy"
+    }
+  ],
+  "upload": {
+    "title": "The Quiet Tax of Always Saying Yes... #shorts",
+    "category": "Education",
+    "description": "Every fake yes is a quiet tax on your own peace. Real kindness always includes yourself too. Comment 1 (Working on it) or 2 (Setting limits).",
+    "hashtags": "#shorts #pyxislearn #boundaries #peoplepleasing #psychology #animation"
+  }
+}

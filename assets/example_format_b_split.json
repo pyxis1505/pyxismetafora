@@ -1,0 +1,58 @@
+{
+  "slug": "kebut-vs-berjarak",
+  "format": "format_b",
+  "lang": "id",
+  "fps": 60,
+  "watermark": "@pyxislearn",
+  "duration_sec": 24.0,
+  "hook_title": "CARA BELAJAR: KEBUT SEMALAM VS BERJARAK",
+  "top_panel": {
+    "label": "KEBUT SEMALAM",
+    "biome": "cozy_studio",
+    "accent_color": "#FF5C6C",
+    "metric_label": "INGATAN",
+    "start_score": 15,
+    "end_score": 22,
+    "char_color": "#FF5C6C",
+    "char_dark": "#9f1239",
+    "hair_color": "#261028",
+    "costume": "hoodie",
+    "style": "spiky",
+    "scenes": [
+      {"t0": 0.0, "t1": 6.0, "clock": "HARI 1", "mood": "focused", "pose": "work", "bubble": "Masih lama, santai."},
+      {"t0": 6.0, "t1": 12.0, "clock": "H-1 UJIAN", "mood": "shock", "pose": "work", "bubble": "Begadang 10 bab!"},
+      {"t0": 12.0, "t1": 18.0, "clock": "HARI UJIAN", "mood": "exhausted", "pose": "sit_defeat", "bubble": "Kok nge-blank?!"}
+    ]
+  },
+  "bottom_panel": {
+    "label": "MENGULANG BERJARAK",
+    "biome": "ocean",
+    "accent_color": "#00F5D4",
+    "metric_label": "INGATAN",
+    "start_score": 15,
+    "end_score": 96,
+    "char_color": "#00B4D8",
+    "char_dark": "#0369a1",
+    "hair_color": "#0E1D3B",
+    "costume": "blazer",
+    "style": "glasses",
+    "scenes": [
+      {"t0": 0.0, "t1": 6.0, "clock": "HARI 1", "mood": "focused", "pose": "work", "bubble": "Cicil 15 menit."},
+      {"t0": 6.0, "t1": 12.0, "clock": "H-1 UJIAN", "mood": "happy", "pose": "work", "bubble": "Review singkat, tidur!"},
+      {"t0": 12.0, "t1": 18.0, "clock": "HARI UJIAN", "mood": "happy", "pose": "celebrate", "bubble": "Lancar semua!"}
+    ]
+  },
+  "moral_line": "Otak butuh jeda untuk mengunci ingatan.",
+  "cta_text": "KAMU TIM YANG MANA?",
+  "audio": {
+    "foley": [
+      {"t_sec": 12.0, "kind": "shatter", "pan": -0.25}
+    ]
+  },
+  "upload": {
+    "title": "Kebut Semalam vs Mengulang Berjarak: Mana Lebih Nempel? #shorts",
+    "description": "Otak butuh jeda untuk mengunci ingatan jangka panjang.\n\nFollow @pyxislearn.",
+    "hashtags": "#shorts #belajar #spacedrepetition #edukasi #pyxislearn",
+    "category": "Education"
+  }
+}

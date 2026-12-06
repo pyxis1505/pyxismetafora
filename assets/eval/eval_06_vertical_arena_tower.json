@@ -1,0 +1,100 @@
+{
+  "slug": "belajar-skill-baru",
+  "format": "format_a",
+  "arena": "sky_tower",
+  "lang": "id",
+  "fps": 60,
+  "watermark": "@pyxislearn",
+  "hook_line1": "SIAPA YANG",
+  "hook_line2": "JADI MASTER?",
+  "cta_line1": "KAMU TIPE",
+  "cta_line2": "YANG MANA?",
+  "cta_sub": "Tulis pilihanmu di komentar",
+  "climax_sfx": "MASTER!",
+  "crack_sfx": "RETAK!",
+  "crash_sfx": "BRUK!",
+  "goal_label": "PUNCAK SKILL",
+  "characters": [
+    {
+      "id": "TONTON",
+      "color": "#FFD54A",
+      "dark": "#b45309",
+      "hair": "#1e1b2e",
+      "silhouette": "compact",
+      "style": "band",
+      "role": "sprinter",
+      "bubbles": [
+        {
+          "beat": 0.6,
+          "dur": 2.8,
+          "text": "Nonton 50 tutorial!"
+        },
+        {
+          "beat": 10.8,
+          "dur": 2.2,
+          "text": "Besok baru praktek"
+        }
+      ]
+    },
+    {
+      "id": "RIBET",
+      "color": "#C084FC",
+      "dark": "#6b21a8",
+      "hair": "#261c3a",
+      "silhouette": "lean",
+      "style": "glasses",
+      "role": "perfectionist",
+      "sticky_note": "REVISI",
+      "bubbles": [
+        {
+          "beat": 15.8,
+          "dur": 4.0,
+          "text": "Alatnya belum pro..."
+        }
+      ]
+    },
+    {
+      "id": "PRAKTEK",
+      "color": "#38BDF8",
+      "dark": "#0369a1",
+      "hair": "#162033",
+      "silhouette": "balanced",
+      "style": "headlamp",
+      "role": "steady",
+      "bubbles": []
+    },
+    {
+      "id": "PAMER",
+      "color": "#FF5C6C",
+      "dark": "#9f1239",
+      "hair": "#23121b",
+      "silhouette": "broad",
+      "style": "spiky",
+      "role": "ego",
+      "bubbles": [
+        {
+          "beat": 24.0,
+          "dur": 2.2,
+          "text": "Gampang ini mah!"
+        },
+        {
+          "beat": 33.4,
+          "dur": 1.3,
+          "text": "WADUH..."
+        }
+      ]
+    }
+  ],
+  "bystander": {
+    "name": "ARI",
+    "arrive_bubble": "Nunggu mood dulu...",
+    "chill_bubble": "Santai aja dulu~"
+  },
+  "upload": {
+    "title": "4 Tipe Orang Belajar Skill Baru \u2014 Kamu yang Mana? #shorts",
+    "description": "Bukan yang paling banyak nonton tutorial, tapi yang konsisten praktek setiap hari.\n\nFollow @pyxislearn untuk animasi edukasi visual.",
+    "hashtags": "#shorts #belajarskill #produktivitas #animasi #pyxislearn",
+    "category": "Education"
+  },
+  "mode": "vertical_arena"
+}

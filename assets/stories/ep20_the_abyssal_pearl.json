@@ -1,0 +1,181 @@
+{
+  "slug": "the-abyssal-pearl-ep20-en",
+  "mode": "vertical_arena",
+  "arena": "ocean_dive",
+  "lang": "en",
+  "fps": 60,
+  "bpm": 100.0,
+  "duration": 36.0,
+  "title": "The Abyssal Pearl \u2014 Hype vs Overthinking vs Consistency vs Grind",
+  "subtitle": "@pyxislearn",
+  "watermark": "@pyxislearn",
+  "divers": {
+    "hype": {
+      "name": "HYPE",
+      "color": "#F59E0B",
+      "bubble": "10 Dive Hacks!"
+    },
+    "over": {
+      "name": "OVERTHINKING",
+      "color": "#14B8A6",
+      "bubble": "Wait... what if?"
+    },
+    "cons": {
+      "name": "CONSISTENCY",
+      "color": "#3B82F6",
+      "bubble": ""
+    },
+    "grind": {
+      "name": "GRIND",
+      "color": "#EF4444",
+      "bubble": ""
+    }
+  },
+  "bystander": {
+    "name": "NOAH",
+    "color": "#4ADE80",
+    "bubble": "Too cold. Next week."
+  },
+  "sfx_labels": {
+    "splash": "SPLASH!",
+    "beep": "BEEP!",
+    "zap": "ZAP!",
+    "plop": "PLOP!",
+    "ting": "TING!",
+    "gasp": "GASP!",
+    "whoosh": "WHOOSH!",
+    "chime": "CHIME!"
+  },
+  "cta": {
+    "eyebrow": "THE ABYSSAL PEARL  \u2022  COMMENT BELOW",
+    "headline": "Which diver are you?"
+  },
+  "audio": {
+    "style": "arena_pulse",
+    "ambience": "coastal_breeze",
+    "climax_sec": 23.0,
+    "silent_sec": 22.5,
+    "silent_dur": 0.45,
+    "sfx_cues": [
+      {
+        "t": 0.15,
+        "kind": "splash",
+        "pan": 0.0,
+        "gain": 0.55
+      },
+      {
+        "anchor": "hype_burn_t",
+        "offset": -0.05,
+        "kind": "beep",
+        "pan": -0.65,
+        "gain": 0.52
+      },
+      {
+        "anchor": "hype_burn_t",
+        "offset": 0.15,
+        "kind": "bubble_pop",
+        "pan": -0.65,
+        "gain": 0.45
+      },
+      {
+        "anchor": "over_stop_t",
+        "offset": 0.2,
+        "kind": "bubble_pop",
+        "pan": -0.25,
+        "gain": 0.42
+      },
+      {
+        "anchor": "over_stop_t",
+        "offset": 1.6,
+        "kind": "zap",
+        "pan": -0.25,
+        "gain": 0.55
+      },
+      {
+        "anchor": "cutaway_start_t",
+        "offset": 0.15,
+        "kind": "whoosh",
+        "pan": 0.35,
+        "gain": 0.36
+      },
+      {
+        "anchor": "cutaway_start_t",
+        "offset": 0.75,
+        "kind": "plop",
+        "pan": 0.45,
+        "gain": 0.58
+      },
+      {
+        "anchor": "cutaway_start_t",
+        "offset": 0.95,
+        "kind": "bubble_pop",
+        "pan": 0.45,
+        "gain": 0.4
+      },
+      {
+        "anchor": "cutaway_end_t",
+        "offset": -0.45,
+        "kind": "whoosh",
+        "pan": -0.2,
+        "gain": 0.36
+      },
+      {
+        "anchor": "grind_grab_t",
+        "offset": 0.0,
+        "kind": "ting",
+        "pan": 0.35,
+        "gain": 0.65
+      },
+      {
+        "anchor": "twist_gasp_t",
+        "offset": 0.08,
+        "kind": "gasp",
+        "pan": 0.35,
+        "gain": 0.65
+      },
+      {
+        "anchor": "twist_gasp_t",
+        "offset": 0.65,
+        "kind": "whoosh",
+        "pan": 0.45,
+        "gain": 0.62
+      },
+      {
+        "anchor": "cons_catch_t",
+        "offset": 0.05,
+        "kind": "chime",
+        "pan": 0.15,
+        "gain": 0.7
+      },
+      {
+        "anchor": "cta_start_t",
+        "offset": 0.05,
+        "kind": "bubble_pop",
+        "pan": 0.0,
+        "gain": 0.42
+      },
+      {
+        "t": 34.3,
+        "kind": "whoosh",
+        "pan": 0.0,
+        "gain": 0.38
+      }
+    ]
+  },
+  "upload": {
+    "title": "Hype vs Overthinking vs Consistency vs Grind \u2014 Which Diver Are You?",
+    "description": "Four divers chase the same Abyssal Pearl 100 meters down. Hype burns out in 5 seconds, Overthinking gets stuck calculating, Grind reaches it first\u2014and runs out of air.",
+    "hashtags": "#shorts #psychology #consistency #animation #pyxislearn"
+  },
+  "timeline": {
+    "hype_burn_t": 4.2,
+    "over_stop_t": 9.6,
+    "cutaway_start_t": 14.2,
+    "cutaway_end_t": 18.1,
+    "grind_grab_t": 21.0,
+    "twist_gasp_t": 22.5,
+    "cons_catch_t": 24.4,
+    "zoom_out_t": 26.8,
+    "cta_start_t": 28.0
+  }
+}

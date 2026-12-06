@@ -1,0 +1,271 @@
+{
+  "name": "pyxismetafora",
+  "version": "16.7.0",
+  "file_count": 66,
+  "files": {
+    "AGENTS.md": {
+      "sha256": "afedbe77c855b02fc129a58ea66d8bff09e4e0494d62c4eb31d3f4b6da198fca",
+      "bytes": 283
+    },
+    "CHANGELOG.md": {
+      "sha256": "cb283f4de0b060bb63894567886332cfbd497f86f035a4cbfe861fad35a6db91",
+      "bytes": 5780
+    },
+    "HANDOFF.md": {
+      "sha256": "7165e4db3e2115bb1e9f1c34c68895b8d225ebe998448397fa6d520787e5d200",
+      "bytes": 3459
+    },
+    "README.md": {
+      "sha256": "40441687956e3168be1bf84b3c00e72615344826ec30d8665089bd3b3348839f",
+      "bytes": 1989
+    },
+    "SKILL.md": {
+      "sha256": "b962202f5701c3852d235d67d36ca2cafa83505aa8560ce21805f9a2cd397674",
+      "bytes": 42894
+    },
+    "VERSION": {
+      "sha256": "ee8c9d09620b8acdb4bfb787f11980bf3270c12d5b1bab69fabf14cbaa5bcb8b",
+      "bytes": 7
+    },
+    "assets/demo_stills/gold_benchmark_v1423.png": {
+      "sha256": "c21b83e2664207c562c4fd999b403011371b3fabeeb0c473005edaba2980ff47",
+      "bytes": 725902
+    },
+    "assets/demo_stills/gold_benchmark_v1428_worlds.png": {
+      "sha256": "4f127d264a1590077a168ca398b4fd9159f4132a266ef6d1707aad64a8d6f25a",
+      "bytes": 654158
+    },
+    "assets/eval/eval_01_indoor_cozy.json": {
+      "sha256": "2bdbffa5e807636b24905fea7f161edc35f3af4f52e0e6ae994a3c95ddbc3ca7",
+      "bytes": 8937
+    },
+    "assets/eval/eval_02_outdoor_crowd.json": {
+      "sha256": "1dfa37cd7fd60e7e1ed714c600ed2bc611ce6132daac624ae1ecfdfe8476b764",
+      "bytes": 7440
+    },
+    "assets/eval/eval_03_vertical_arena_en.json": {
+      "sha256": "a8cb0cebbab34978b2ac5169c475e50f696ec5c9db45718ea8925de0ea45d865",
+      "bytes": 4011
+    },
+    "assets/eval/eval_04_vertical_arena_id.json": {
+      "sha256": "77e9761c1e8dce04856a3f6daa58951823ad050344d170a147788458d7bdbcdb",
+      "bytes": 4013
+    },
+    "assets/eval/eval_05_parallel_contrast.json": {
+      "sha256": "5b3c8663a6ba1811cd6fb5d3d16e3ec30042558cc53f05ae5127b6142b40e1b5",
+      "bytes": 2489
+    },
+    "assets/eval/eval_06_vertical_arena_tower.json": {
+      "sha256": "9e2a6988c2db14d77e3a803c20d6681c11413b1360aecd79e18466161b7948a5",
+      "bytes": 2360
+    },
+    "assets/eval/eval_07_unseen_rooftop_dusk.json": {
+      "sha256": "f68a3080ab39b3e9214b5c3a3885d9afef41787fbd3d812f145e1bdb26d27be7",
+      "bytes": 8885
+    },
+    "assets/eval/lessons.json": {
+      "sha256": "e8ccbdd0c6d6da8cfd5663ebafd8fd6c83591c4c0adafe945f1b5ea35aa44770",
+      "bytes": 6010
+    },
+    "assets/example_format_a_skytower.json": {
+      "sha256": "856e7481d458007ff2ac1a4e0cf2bed934b038cf6b843dbf0f18e3e604630025",
+      "bytes": 2130
+    },
+    "assets/example_format_b_split.json": {
+      "sha256": "972b4baf7a1df71a85016973e175e1c859dade62f4b37e0165179223b7158e6a",
+      "bytes": 2091
+    },
+    "assets/stories/ep18_the_unsent_draft.json": {
+      "sha256": "2bdbffa5e807636b24905fea7f161edc35f3af4f52e0e6ae994a3c95ddbc3ca7",
+      "bytes": 8937
+    },
+    "assets/stories/ep19_the_quiet_tax.json": {
+      "sha256": "1dfa37cd7fd60e7e1ed714c600ed2bc611ce6132daac624ae1ecfdfe8476b764",
+      "bytes": 7440
+    },
+    "assets/stories/ep20_the_abyssal_pearl.json": {
+      "sha256": "a8cb0cebbab34978b2ac5169c475e50f696ec5c9db45718ea8925de0ea45d865",
+      "bytes": 4011
+    },
+    "assets/voices/ep18_natural_voice_v2.wav": {
+      "sha256": "a9221a53b3e8203d63265e71751709c0db30670c6c0eda3cd93a8de515adc035",
+      "bytes": 1514444
+    },
+    "assets/voices/ep19_quiet_tax_voice.wav": {
+      "sha256": "877e16d24702b1b3cbc8404f7a7bcb18b7500b2ad378deaea981fc18d6d07550",
+      "bytes": 1923404
+    },
+    "references/adaptive_world_and_cast_guide.md": {
+      "sha256": "4f00a792ec345ea14711d7abc8c1590270d0505d8e953044d74408744ea77604",
+      "bytes": 4371
+    },
+    "references/content_strategist_guide.md": {
+      "sha256": "9554a5f9dd27f46868ecf1895264617b518164c1682c73ab22a0ce830949d8c9",
+      "bytes": 3852
+    },
+    "references/creative_direction_toolbox.md": {
+      "sha256": "4b785a595dfa41fe2e5e1d8ef06ea0c42fc11c135109f5f62bddeec29b228026",
+      "bytes": 3598
+    },
+    "references/episode_registry.json": {
+      "sha256": "52d89ec89ac5ab25b6add81a82de4dfd9a5f1357b7aeb1284de5e6e8cb234397",
+      "bytes": 242
+    },
+    "references/qa_checklist.md": {
+      "sha256": "751f2b3d5da6e2e50071a1f4247c5be57c7a61101143b7cc6b11539d9217ee15",
+      "bytes": 3321
+    },
+    "references/story_schema.md": {
+      "sha256": "188f01197b5f9e6f60afbe5cd0237c15fcd5bf1604ae10985862c70005c85c16",
+      "bytes": 2613
+    },
+    "references/visual_craft_and_detail_guide.md": {
+      "sha256": "3cd1e52b4b9db45145393716c7aa1947190b81fa4b303ed089f957067f2f146c",
+      "bytes": 8266
+    },
+    "requirements.txt": {
+      "sha256": "2a6d1bd7c78c907e8a192f5fc9090d97e4cc795554d483b8e105b1918129486f",
+      "bytes": 117
+    },
+    "scripts/acting.py": {
+      "sha256": "a2a6256adde195096dfaec2280dc8b6b9aa573a34f397d2f9f555165761d34c1",
+      "bytes": 7615
+    },
+    "scripts/arena_ocean_actors.py": {
+      "sha256": "9a40c8161e519ff3511832c93b319f20adefaf31c111a2ae3475f1b7497c520a",
+      "bytes": 13596
+    },
+    "scripts/arena_ocean_dive.py": {
+      "sha256": "9477c0575aaaed7463576d177142b94636435177d7ff77781bd47e2ee3b4ff27",
+      "bytes": 22693
+    },
+    "scripts/arena_ocean_world.py": {
+      "sha256": "850c2dc2e3dd26d8dfd61ccf7f00e1ae1fe8dcc17d5401fedabfbc54a96ef202",
+      "bytes": 25944
+    },
+    "scripts/auto_director.py": {
+      "sha256": "6a3e17840ae8e9414e42c89375d778287f905a81f29ea7bd3751cdfeb39f6c14",
+      "bytes": 13885
+    },
+    "scripts/blocking_and_formats.py": {
+      "sha256": "d1d4e192d4fde1613b6d32847cb9e2b22969ccbf14ad47517811071467b163bb",
+      "bytes": 8322
+    },
+    "scripts/build_episode.py": {
+      "sha256": "6b21e950a6f086c5d9bd55a187852ba3f8bddd0017acc24828a3ffce7772c88b",
+      "bytes": 948
+    },
+    "scripts/cinema_look.py": {
+      "sha256": "3447e4815d405886a140ae82f7e3810bd58251aa21747a364e6406621bd8b19f",
+      "bytes": 5719
+    },
+    "scripts/cinema_stage_engine.py": {
+      "sha256": "ec65d871a788731c11e8c0724ac03b7c96f51c84df2741c9ff327f8ce08a2be8",
+      "bytes": 106889
+    },
+    "scripts/cinema_staging_and_wind.py": {
+      "sha256": "562fd1ea5dbdab464dbc4c817d9032f63814457929ee773a24efcfa21adcb277",
+      "bytes": 21760
+    },
+    "scripts/cinema_transitions.py": {
+      "sha256": "247556c467e15427a3dfd52cc85224f605fdb373a529fd144b122b941d03c835",
+      "bytes": 28192
+    },
+    "scripts/cinema_vfx_engine.py": {
+      "sha256": "f05bdc36bd85cd851d6f5c6b380c874253ecd1fb186d8e4840bf80c2c56143fd",
+      "bytes": 23434
+    },
+    "scripts/details.py": {
+      "sha256": "8a047a4f141d606a53924b71c8d4e417cbc8f23abfe684223acaa4db10a05f5e",
+      "bytes": 5480
+    },
+    "scripts/doctor.py": {
+      "sha256": "96ed1422a88969b0a915a715973a52aec9f2b69bb5169dd529ddca1ddba5e18a",
+      "bytes": 1133
+    },
+    "scripts/kurzgesagt_lighting.py": {
+      "sha256": "276f205262ed5fc2df0eeedb7e81f48324fd74129d162795081524fcf9b5c4b4",
+      "bytes": 42751
+    },
+    "scripts/motion_dynamics.py": {
+      "sha256": "88c452317c635caf2e8956f612a74f4b00ca874c5ec5320308558c63938efc09",
+      "bytes": 8967
+    },
+    "scripts/music_composer.py": {
+      "sha256": "77eac9c39b180f68765c4103bc324734975f499483e1863dae49f7c9e3ad251d",
+      "bytes": 13172
+    },
+    "scripts/musical_lipsync_engine.py": {
+      "sha256": "7344a85b927759e4b30bb9aaa8d7f9de35a82b1191e4694017fd4c05522b3cca",
+      "bytes": 53935
+    },
+    "scripts/props_and_widgets.py": {
+      "sha256": "d32ffdbb472be06b95dfd34d4d5e51cb7f599c65a43fba54dcdac97c3e471af3",
+      "bytes": 12287
+    },
+    "scripts/qa_auditor.py": {
+      "sha256": "7b88330d74302e2ca7075eb7d2fec3f3de9fdcc070fd60c940fdb87bffef52b1",
+      "bytes": 16017
+    },
+    "scripts/render_audio_engine.py": {
+      "sha256": "f2d161b063b2e7aabb19bfe5e0adbf1a90de30a3922a5932e1a8698b578d491a",
+      "bytes": 16245
+    },
+    "scripts/render_episode.py": {
+      "sha256": "f2d5db23967b61fff82bae5d333fb5b3ab5323b1d0e7105c9cf7877444c662d0",
+      "bytes": 9999
+    },
+    "scripts/render_format_a.py": {
+      "sha256": "1b2c7ab27f4b1548796b25d60d59a2ff79f23a6f2e51c4b2318f47c0dabfc7c1",
+      "bytes": 87944
+    },
+    "scripts/render_format_b.py": {
+      "sha256": "290d6ecc80c60194607f57181e8cc1c60b0cf780c780e939c09bb20d4d983cd6",
+      "bytes": 13528
+    },
+    "scripts/render_living_world.py": {
+      "sha256": "2bd7216b7b313ed8da455c7ef173a2f143d1dbccefa39bc9f5bd82afd92d6f53",
+      "bytes": 58754
+    },
+    "scripts/run_eval_suite.py": {
+      "sha256": "b5eeb23625c44ccc6e90925e769949c558d61fac85394f8051a517ef9430fda1",
+      "bytes": 4809
+    },
+    "scripts/selftest_studio.py": {
+      "sha256": "f9ba4c0743de059eb7b0d11ccd54e3c399fa3f70dc46715c57972a916fd05849",
+      "bytes": 9457
+    },
+    "scripts/seo_upload_pack.py": {
+      "sha256": "d749517dbe3eec80284f6784a00f3b9d8c5869aa1bb0861a968845d28af66c73",
+      "bytes": 1876
+    },
+    "scripts/studio_interior_rig.py": {
+      "sha256": "d7ff5e2078c7a7ba908c974f0210a132659f60131fcf217be5f41573d9d0472c",
+      "bytes": 108303
+    },
+    "scripts/sync_skill.py": {
+      "sha256": "dbb43304e6c5738d31c3090f9207d0a4a1c2f8e79139443ee5be6ceb5f2355b3",
+      "bytes": 11644
+    },
+    "scripts/validate_story.py": {
+      "sha256": "a50421428c4210759f3e0a806a010b516578b2219c95e71e158f997e626634b3",
+      "bytes": 3865
+    },
+    "scripts/visual_qa_linter.py": {
+      "sha256": "7ed94aff2fe28734401b4ac73bafe1228504c339fc56002118699ce10492c707",
+      "bytes": 8196
+    },
+    "scripts/world_builder.py": {
+      "sha256": "6fb4bc78e4f35ce1a4ea69917ad3b7ba4654fbbce053652414b6da35b2a2a869",
+      "bytes": 129894
+    },
+    "scripts/world_extras.py": {
+      "sha256": "b70ef1b412bcd1c95da64473cd5dcafdde0cb7c4cee5c946215df46684f8fcb0",
+      "bytes": 16687
+    },
+    "scripts/world_optics_physics.py": {
+      "sha256": "1d59edd5932df33161fbc584cf3e3a251afc7503183da06c646efdb818c6901d",
+      "bytes": 7196
+    }
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "version": "16.7.0",
+  "lessons": [
+    {
+      "id": "L01_no_seated_chair_float",
+      "symptom": "Seated characters floated up and down above their chairs during breathing animation.",
+      "root_cause": "Vertical breathing/idle shift was applied to hip_y even when seated=True.",
+      "general_rule": "Lock hip_y and legs strictly to chair seat when seated=True in studio_interior_rig.py.",
+      "detector": "selftest_studio.py::seated_hip_coupling"
+    },
+    {
+      "id": "L02_no_camera_frame_jump",
+      "symptom": "Camera jumped in 1 frame during dialogue switches and at the end of zoom-out transitions.",
+      "root_cause": "Backward-sorted camera knots or mismatched target endpoints caused 1-frame discontinuities.",
+      "general_rule": "Enforce monotonic camera curves and identical target endpoints across adjacent segments.",
+      "detector": "world_optics_physics.py::audit_motion_continuity"
+    },
+    {
+      "id": "L03_world_space_foreground_optics",
+      "symptom": "Foreground lampposts stuck statically to the viewport instead of obeying optical parallax and DoF blur on zoom.",
+      "root_cause": "Foreground objects were rendered in screen-space instead of projected from world-space coordinates.",
+      "general_rule": "Project foreground elements via wop.project_foreground_object with zoom-proportional DoF blur.",
+      "detector": "world_optics_physics.py::project_foreground_object"
+    },
+    {
+      "id": "L04_zero_slip_walk_kinematics",
+      "symptom": "Walking heroes and background crowd looked like they were skating/floating over the floor.",
+      "root_cause": "Walk cycle phase used an arbitrary time multiplier instead of ground travel distance.",
+      "general_rule": "Lock walk_phase to ground_travel_px / (19.0 * char_scale) via wop.compute_exact_walk_phase.",
+      "detector": "world_optics_physics.py::compute_exact_walk_phase"
+    },
+    {
+      "id": "L05_grounded_props_only",
+      "symptom": "Decorative corals floated in mid-water without touching any rock ledge or seabed.",
+      "root_cause": "Props were placed using manual guess coordinates instead of querying a solid surface function.",
+      "general_rule": "Snap every grounded prop via wop.snap_prop_to_surface(x, surface_fn).",
+      "detector": "world_optics_physics.py::snap_prop_to_surface"
+    },
+    {
+      "id": "L06_silent_beat_preserves_sfx",
+      "symptom": "Climactic gasp SFX inside the silent beat was erased to 0.0.",
+      "root_cause": "apply_silent_beat ran after SFX mixing instead of muting only the music/ambience bed.",
+      "general_rule": "Always apply silent-beat muting to music+ambience BEFORE mixing dramatic foley SFX.",
+      "detector": "selftest_studio.py::silent_beat_sfx_peak > 0.05"
+    },
+    {
+      "id": "L07_safe_area_12_18_cta",
+      "symptom": "CTA cards drifted into the top 12% (<154px) Reels/TikTok/Shorts UI overlay zone.",
+      "root_cause": "Hardcoded y_top values lacked a dynamic screen-height safe-area clamp and automated check.",
+      "general_rule": "Clamp CTA y_top >= 0.12*H + 4 and validate exported CTA constants via wop.validate_safe_area_box.",
+      "detector": "world_optics_physics.py::validate_safe_area_box"
+    },
+    {
+      "id": "L08_zero_panorama_monotony",
+      "symptom": "Zoom-out panorama stayed completely frozen for >5.0s.",
+      "root_cause": "Final hold branch returned constant cam_x/cam_y/cam_z with zero breathing motion.",
+      "general_rule": "Add gentle sinusoidal breathing drift on holds and enforce <=5.0s static limit.",
+      "detector": "visual_qa_linter.py::audit_camera_monotony"
+    },
+    {
+      "id": "L09_single_source_timeline_sfx",
+      "symptom": "Audio SFX cues could desync when visual timeline timestamps changed in story.json.",
+      "root_cause": "Audio sfx_cues used independent hardcoded timestamps instead of timeline anchors.",
+      "general_rule": "Support anchor+offset in audio.sfx_cues resolved directly from story.timeline.",
+      "detector": "render_audio_engine.py::timeline_anchor_resolution"
+    },
+    {
+      "id": "L10_episode_mode_isolation",
+      "symptom": "Developing a new episode format risked breaking existing reflective mini-drama episodes.",
+      "root_cause": "Modes lacked a clean registry and cross-mode regression eval suite.",
+      "general_rule": "Dispatch via MODE_REGISTRY (living_world, vertical_arena, parallel_contrast) and run assets/eval/ suite.",
+      "detector": "run_eval_suite.py::run_all_evals"
+    },
+    {
+      "id": "L11_rig_attached_accessories",
+      "symptom": "Dive goggles floated off eyes, flippers detached from sneakers, and Noah had an extra fake leg.",
+      "root_cause": "Accessories were drawn externally in world-space instead of inside studio_interior_rig head/ankle transforms.",
+      "general_rule": "Attach all wearable accessories (dive_mask, flippers, props) directly inside studio_interior_rig transforms.",
+      "detector": "studio_interior_rig.py::g_style=='dive_mask' & footwear=='flippers'"
+    },
+    {
+      "id": "L12_ascii_glyph_safety",
+      "symptom": "Greek Delta symbol rendered as a broken missing-glyph box in Quicksand font.",
+      "root_cause": "Non-Latin Unicode symbols were passed to Cairo without checking brand font coverage.",
+      "general_rule": "Restrict UI/math labels to Latin/ASCII-safe glyphs verified by audit_ascii_glyph_safety.",
+      "detector": "visual_qa_linter.py::audit_ascii_glyph_safety"
+    },
+    {
+      "id": "L13_forensic_2x_closeup_and_transition_gate",
+      "symptom": "Close-up accessory misalignments and unseen transition collisions slipped past small 360px preflight thumbnails.",
+      "root_cause": "Visual inspection only checked 6 shrunk thumbnails without 2x character crops or transition/climax frames.",
+      "general_rule": "Always inspect 2x zoomed character/accessory close-ups AND unseen transition/climax/loop frames before shipping.",
+      "detector": "SKILL.md::Forensic 2x Close-Up & Transition Gate"
+    }
+  ]
+}
