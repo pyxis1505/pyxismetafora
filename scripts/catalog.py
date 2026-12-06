@@ -37,7 +37,50 @@ LIBRARY_MODULES = (
     ("cast", "cast_library", "Preset karakter siap pakai (story: characters.*.preset)"),
     ("camera_move", "camera_moves", "Gerakan kamera (story: scene.camera_moves)"),
     ("transition", "transition_library", "Transisi baru (story: scene.transition_in.kind)"),
+    ("vehicle", "vehicle_library", "Kendaraan sehari-hari (story: scene.set_props)"),
+    ("street", "street_library", "Perabot jalan & kehidupan kampung/kota (story: scene.set_props)"),
+    ("nature", "nature_library", "Tanaman & alam (story: scene.set_props)"),
+    ("food", "food_library", "Makanan & minuman (story: scene.set_props)"),
+    ("furniture", "furniture_library", "Perabot & peralatan rumah (story: scene.set_props)"),
+    ("ui", "ui_widget_library", "Layar HP / UI / teks kinetik (story: scene.ui_cues)"),
+    ("daily_action", "daily_action_library", "Aktivitas harian karakter (story: scene.set_props[].action)"),
+    ("foley", "foley_library", "Suara foley sehari-hari (story: foley_cues)"),
+    ("scenario", "scenario_library", "Bank skenario kehidupan nyata (ide episode lengkap)"),
 )
+
+# Namespaces drawable as world-space set dressing via scene.set_props (module must expose draw(name, ctx, x, y, **kw)).
+SET_PROP_MODULES = {
+    "prop": "prop_library", "creature": "creature_library", "vehicle": "vehicle_library", "street": "street_library",
+    "nature": "nature_library", "food": "food_library", "furniture": "furniture_library",
+}
+
+
+def draw_set_item(ctx, item: dict, t: float, rig_module=None):
+    """Draws one scene.set_props entry. `{"name": "cast.mom_busy", "action": "sweep_floor"}` draws a background
+    extra performing a daily action (rig + action_pose_solver); every other name dispatches by namespace."""
+    name = str(item["name"])
+    x, y = float(item.get("x", 360.0)), float(item.get("y", 980.0))
+    if item.get("action"):
+        import action_pose_solver as asp
+        import cast_library as cl
+        import daily_action_library  # noqa: F401  registers the daily cycles with the solver
+        if rig_module is None:
+            import studio_interior_rig as rig_module
+        act = str(item["action"]).split(".", 1)[-1]
+        hz = float(item.get("cycle_hz", 0.5))
+        pose = asp.eval_action_pose(act, (t * hz + float(item.get("phase", 0.0))) % 1.0, float(item.get("intensity", 1.0)))
+        preset = cl.get_cast_preset(name) if name.startswith("cast.") else None
+        rig_module.draw_studio_character(
+            ctx, x, y, item.get("role", "passerby"), "idle", item.get("expr", "neutral"), t, 0.0,
+            facing=int(item.get("facing", 1)), scale=float(item.get("scale", 0.6)), custom_preset=preset,
+            pose=pose, medium=pose.medium)
+        return
+    ns = name.split(".", 1)[0]
+    if ns not in SET_PROP_MODULES:
+        raise KeyError(f"set_props '{name}': namespace must be one of {sorted(SET_PROP_MODULES)} or carry an 'action'")
+    kw = {k: v for k, v in item.items() if k not in ("name", "x", "y")}
+    kw.setdefault("t", t)
+    importlib.import_module(SET_PROP_MODULES[ns]).draw(name, ctx, x, y, **kw)
 
 
 def _json_safe(v):
@@ -74,6 +117,7 @@ def _builtin_sections() -> list:
     import audio_layers as al
     import kurzgesagt_lighting as kl
     import props_and_widgets as pw
+    import daily_action_library  # noqa: F401  so list_action_cycles() includes the daily cycles
 
     wb_src = (SCRIPT_DIR / "world_builder.py").read_text(encoding="utf-8")
     archs = set(re.findall(r'arch == "([a-z0-9_]+)"', wb_src))
@@ -207,9 +251,19 @@ def validate_story_names(story: dict) -> list:
             need(m.get("name") in known.get("camera_move", set()), f"scenes[{i}].camera_moves '{m.get('name')}' unknown")
         for f in sc.get("fx_cues") or []:
             need(f.get("name") in known.get("fx", set()), f"scenes[{i}].fx_cues '{f.get('name')}' unknown")
+        for u in sc.get("ui_cues") or []:
+            need(u.get("name") in known.get("ui", set()), f"scenes[{i}].ui_cues '{u.get('name')}' unknown")
+        drawable = set().union(*(known.get(ns, set()) for ns in SET_PROP_MODULES))
         for p in sc.get("set_props") or []:
             n = str(p.get("name"))
-            need(n in known.get("prop", set()) | known.get("creature", set()), f"scenes[{i}].set_props '{n}' unknown")
+            if p.get("action"):
+                need(str(p["action"]) in known.get("daily_action", set()) | known.get("action_cycle", set()),
+                     f"scenes[{i}].set_props action '{p['action']}' unknown")
+                need(not n.startswith("cast.") or n in casts, f"scenes[{i}].set_props extra '{n}' unknown")
+            else:
+                need(n in drawable, f"scenes[{i}].set_props '{n}' unknown")
+    for f in story.get("foley_cues") or []:
+        need(f.get("name") in known.get("foley", set()), f"foley_cues '{f.get('name')}' unknown")
     return errs
 
 
