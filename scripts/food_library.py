@@ -436,32 +436,41 @@ def draw_martabak(ctx, x, y, t=0.0, scale=1.0, color=None, state=None, progress=
     kr = rgb(color, PALETTE["kraft"]) if color else col("kraft")
     with placed(ctx, x, y, scale):
         sh_ground(ctx, 58, 0.3)
-        poly(ctx, [(-54, -30), (54, -30), (50, 0), (-50, 0)])
-        hfill(ctx, kr, -54, 54, 0.2, 0.3)
-        poly(ctx, [(-54, -30), (-44, -50), (44, -50), (54, -30)])
-        fillp(ctx, dk(kr, 0.18))
-        for r_ in range(2):
+        # Open takeaway box: lid standing up behind, low front wall, so the slabs are the hero (not a closed crate).
+        poly(ctx, [(-50, -34), (50, -34), (44, -76), (-44, -76)])
+        hfill(ctx, lit(kr, 0.08), -50, 50, 0.15, 0.25)
+        ctx.arc(0, -56, 11, 0, math.tau)
+        fillp(ctx, pal("berry"), 0.85)
+        ctx.arc(0, -56, 6, 0, math.tau)
+        fillp(ctx, lit(kr, 0.35))
+        poly(ctx, [(-54, -14), (-46, -36), (46, -36), (54, -14)])
+        fillp(ctx, dk(kr, 0.22))
+        poly(ctx, [(-50, -16), (-43, -33), (43, -33), (50, -16)])
+        fillp(ctx, lit(pal("mist") if "mist" in PALETTE else kr, 0.55), 0.9)  # waxed paper
+        for r_, (py, w, x0) in enumerate(((-34, 20, -42), (-25, 23, -47))):
             for c_ in range(4):
                 n = r_ * 4 + c_
                 k = remain(progress, n * 0.1, 0.25 + n * 0.1)
                 if k < 0.02:
                     continue
-                px = -42 + c_ * 22
-                py = -40 + r_ * 8
-                rrect(ctx, px, py + 3 - 4 * k, 20, 8 * k + 6, 3)
-                ctx.set_source(lingrad(0, py - 4, 0, py + 10, [(0, lit(pal("gold"), 0.1)), (0.45, col("fry")), (1, dk(col("fry"), 0.2))]))
+                px = x0 + c_ * (w + 1.5)
+                hgt = 4 + 7 * k
+                rrect(ctx, px, py + 11 - hgt, w, hgt, 2)  # cake side with holes
+                ctx.set_source(lingrad(0, py, 0, py + 11, [(0, lit(col("fry"), 0.15)), (1, dk(col("fry"), 0.18))]))
                 ctx.fill()
-                rrect(ctx, px + 1, py + 2 - 4 * k, 18, 4, 2)
-                ctx.set_source(lingrad(px, py, px + 18, py, [(0, lit(pal("coffee"), 0.1)), (1, dk(pal("coffee"), 0.15))]))
-                ctx.fill()
-                rrect(ctx, px + 3, py + 2.4 - 4 * k, 10, 1.4, 0.7)
-                fillp(ctx, lit(pal("tan"), 0.4), 0.7)
                 for j in range(3):
-                    ell(ctx, px + 4 + j * 6, py + 7, 1.3, 2.4)
-                    fillp(ctx, lit(col("fry"), 0.35), 0.8)
-        poly(ctx, [(-54, -30), (54, -30), (52, -22), (-52, -22)])
-        fillp(ctx, lit(kr, 0.12))
-        steam(ctx, 0, -44, t, h=30, a=0.26, spread=18)
+                    ell(ctx, px + 4 + j * (w - 8) / 2, py + 11 - hgt * 0.45, 1.2, 1.8)
+                    fillp(ctx, dk(col("fry"), 0.3), 0.7)
+                rrect(ctx, px, py + 8 - hgt, w, 5, 2)  # chocolate + cheese top
+                ctx.set_source(lingrad(px, 0, px + w, 0, [(0, lit(pal("coffee"), 0.1)), (1, dk(pal("coffee"), 0.15))]))
+                ctx.fill()
+                rrect(ctx, px + 3, py + 8.6 - hgt, w - 8, 1.6, 0.8)
+                fillp(ctx, lit(pal("gold"), 0.25), 0.9)
+        poly(ctx, [(-54, -14), (54, -14), (50, 0), (-50, 0)])
+        hfill(ctx, kr, -54, 54, 0.2, 0.3)
+        poly(ctx, [(-54, -14), (54, -14), (53, -11), (-53, -11)])
+        fillp(ctx, lit(kr, 0.18))
+        steam(ctx, 0, -40, t, h=30, a=0.26, spread=18)
 
 
 @food("nasi_bungkus_banana_leaf", "meal", (100, 66), {}, ("indonesia", "warung", "takeaway", "rice"),
@@ -1007,7 +1016,12 @@ def draw_pizza(ctx, x, y, t=0.0, scale=1.0, color=None, state=None, progress=Non
     with placed(ctx, x, y, scale):
         sh_ground(ctx, 52, 0.3)
         ctx.save()
-        ctx.translate(0, -8)
+        # Slice lies flat on the table in 3/4 view: crust on the left, tip to the right (never standing on its tip).
+        ctx.translate(-2, -10)
+        ctx.scale(1.0, 0.62)
+        ctx.rotate(-math.pi / 2)
+        poly(ctx, [(-46, -30), (46, -30), (4, 10)])  # dough thickness, drawn slightly lower = side edge
+        ctx.save(); ctx.translate(-8, 0); fillp(ctx, dk(pal("tan"), 0.15)); ctx.restore()
         bites(ctx, progress, [(-8, -20, 20, 0.0), (22, -4, 18, 0.25), (-26, -8, 15, 0.5)])
         poly(ctx, [(-46, -30), (46, -30), (4, 10)])
         ctx.set_source(lingrad(0, -30, 0, 10, [(0, lit(ch, 0.1)), (1, dk(ch, 0.12))]))
@@ -1024,14 +1038,16 @@ def draw_pizza(ctx, x, y, t=0.0, scale=1.0, color=None, state=None, progress=Non
         ctx.rotate(0.5)
         leaf(ctx, 12, 5, pal("green"), 2, vein=False)
         ctx.restore()
-        ctx.move_to(4, 10)
-        ctx.curve_to(3, 18, 9, 22, 8, 30 + 4 * math.sin(t * 1.3))
-        ctx.set_line_width(3.2)
-        ctx.set_line_cap(cairo.LINE_CAP_ROUND)
-        setc(ctx, lit(ch, 0.15), 0.95)
-        ctx.stroke()
         ctx.restore()
-        steam(ctx, 0, -34, t, h=34, a=0.28, spread=16)
+        # melted cheese drips over the front edge onto the table (short, stays above the shadow)
+        for dx, ln in ((8, 7), (22, 5)):
+            ctx.move_to(dx, -8)
+            ctx.curve_to(dx - 1, -4, dx + 2, -2, dx + 1, -8 + ln + 1.5 * math.sin(t * 1.3 + dx))
+            ctx.set_line_width(3.0)
+            ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+            setc(ctx, lit(ch, 0.15), 0.95)
+            ctx.stroke()
+        steam(ctx, -6, -24, t, h=34, a=0.28, spread=16)
 
 
 @food("burger", "meal", (80, 82), {}, ("global", "fastfood", "beef", "bun"),
