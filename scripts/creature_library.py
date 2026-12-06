@@ -111,9 +111,16 @@ def draw_cat_sitting(ctx, x, y, t=0.0, scale=1.0, facing=1, color=None, **kw):
     with placed(ctx, x, y, scale, facing):
         sh_ground(ctx, 44, 0.32)
         sw = wob(t, 2.8)
-        ctx.set_line_cap(1)
-        stroke_line(ctx, [(-22, -8), (-44, -6), (-50 + sw * 5, -26), (-42 + sw * 9, -50 + wob(t, 2.8, 0.2) * 2)], dk(c, 0.14), 11)
-        ball(ctx, -42 + sw * 9, -50 + wob(t, 2.8, 0.2) * 2, 5.4, 5.8, lit(c, 0.35))
+        # Tail: one smooth S-curve curling up behind the body (a 3-point polyline read as a bent pipe).
+        tx, ty = -42 + sw * 9, -50 + wob(t, 2.8, 0.2) * 2
+        ctx.new_path()
+        ctx.move_to(-18, -8)
+        ctx.curve_to(-46, -2, -56 + sw * 3, -22, tx, ty)
+        ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+        ctx.set_line_width(10)
+        setc(ctx, dk(c, 0.14))
+        ctx.stroke()
+        ball(ctx, tx, ty, 5.4, 5.8, lit(c, 0.35))
         ball(ctx, 0, -34, 28, 35, c)
         ctx.save()
         ell(ctx, 0, -34, 28, 35)
@@ -324,11 +331,10 @@ def draw_pigeon_walking(ctx, x, y, t=0.0, scale=1.0, facing=1, color=None, trave
             fy = -max(0.0, math.cos(ph + p0)) * 5
             stroke_line(ctx, [(2, -26 + bob), (fx * 0.5, -14 + fy * 0.5), (fx + 3, -1 + fy)], col, 3)
             stroke_line(ctx, [(fx - 2, -1 + fy), (fx + 8, -1 + fy)], col, 2.4)
-        ctx.save()
-        ctx.rotate(-0.28)
-        poly(ctx, [(-26, -42 + bob), (-52, -34 + bob), (-48, -26 + bob), (-24, -32 + bob)])
+        # Tail fan attached to the back of the body (rotating around the ground origin detached it).
+        poly(ctx, [(-22, -46 + bob), (-50, -40 + bob), (-52, -32 + bob), (-22, -34 + bob)])
         fillp(ctx, dk(c, 0.3))
-        ctx.restore()
+        stroke_line(ctx, [(-44, -38 + bob), (-51, -36 + bob)], dk(c, 0.5), 2.2, 0.8)
         ball(ctx, 0, -42 + bob, 32, 19, c)
         ball(ctx, -4, -42 + bob, 20, 11, dk(c, 0.15), rot=0.15)
         ball(ctx, 18, -48 + bob, 11, 12, mix(pal("teal"), pal("violet"), 0.4), hi=0.2, lo=0.25)
@@ -448,9 +454,11 @@ def draw_sea_turtle_swim(ctx, x, y, t=0.0, scale=1.0, facing=1, color=None, **kw
         ball(ctx, -14, 4, 20, 7, dk(skin, 0.15), rot=0.2)
         ctx.restore()
         ctx.save()
-        ctx.translate(14, 8)
-        ctx.rotate(0.9 - 0.7 * paddle)
-        ball(ctx, 6, 22, 11, 32, dk(skin, 0.12), rot=-0.25)
+        # Front flippers hinge at the FRONT of the shell and sweep backward (a flipper hanging straight down
+        # in front of the shell reads as a leg / banana).
+        ctx.translate(30, 0)
+        ctx.rotate(1.2 + 0.35 * paddle)
+        ball(ctx, 0, 22, 9, 26, dk(skin, 0.12), rot=0.1)
         ctx.restore()
         poly(ctx, [(-50, 2), (-62, 8), (-46, 8)])
         fillp(ctx, dk(skin, 0.1))
@@ -468,9 +476,9 @@ def draw_sea_turtle_swim(ctx, x, y, t=0.0, scale=1.0, facing=1, color=None, **kw
         ball(ctx, 69, -5, 6, 4.4, lit(skin, 0.2), hi=0.1, lo=0.1)
         eye(ctx, 64, -13, 3.0, blink_amount(t, 5.0, 0.2), col=pal("night"))
         ctx.save()
-        ctx.translate(-8, 10)
-        ctx.rotate(-0.5 + 0.55 * paddle)
-        ball(ctx, 6, 22, 12, 34, skin, rot=-0.25)
+        ctx.translate(26, 10)
+        ctx.rotate(1.05 + 0.45 * math.sin(t * 2.0 + 0.4))
+        ball(ctx, 0, 22, 10, 27, skin, rot=0.1)
         ctx.restore()
 
 
