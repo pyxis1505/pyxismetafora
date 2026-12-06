@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# PyxisMetafora v16.7.0
+# PyxisMetafora v17.0.0
 """
 PyxisMetafora v6.0 — Cinema VFX, Halftone Shading, Looping Particles & Transitions Engine
 Provides reusable, exact-looping Kurzgesagt-inspired cinema effects:

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# PyxisMetafora v16.7.0
+# PyxisMetafora v17.0.0
 """
 PYXISMETAFORA v15.0 — AUTOMATED VISUAL & PHYSICS QA LINTER
 Catches recurring visual defects BEFORE full 60fps rendering:
@@ -163,14 +163,22 @@ def audit_bbox_collisions(items: list[dict], pad_px: float = 2.0) -> dict:
     return {"passed": len(collisions) == 0, "collisions": collisions}
 
 
-def audit_hero_height_ratio(hero_items: list[dict], screen_h: int = 1280, min_ratio: float = 0.045) -> dict:
-    """Verifies hero characters remain visible & legible (height / screen_h >= min_ratio)."""
+def audit_hero_height_ratio(hero_items: list[dict], screen_h: int = 1280, min_ratio: float = 0.12) -> dict:
+    """Verifies hero characters remain visible & legible (height / screen_h >= min_ratio; 0.12 = floor of a wide shot)."""
     ratios = []
     for it in hero_items:
         _, y0, _, y1 = it["box"]
         ratios.append(max(0.0, (y1 - y0) / float(screen_h)))
     min_seen = min(ratios) if ratios else 0.0
     return {"passed": min_seen >= min_ratio, "min_ratio_seen": round(min_seen, 4), "min_allowed": min_ratio}
+
+def audit_hero_height_by_shot(hero_items: list[dict], shot: str, screen_h: int = 1280) -> dict:
+    """Per-shot hero-size gate (camera_staging.SHOTS: wide >= 12 %, medium >= 15 %, close >= 22 % of screen height)."""
+    import camera_staging as cs
+    res = audit_hero_height_ratio(hero_items, screen_h=screen_h, min_ratio=cs.shot_min_ratio(shot))
+    res["shot"] = shot
+    return res
+
 
 def audit_ascii_glyph_safety(texts: list[str]) -> dict:
     """Blocks non-Latin math/Greek glyphs (like Greek Delta) that render as missing-glyph boxes in Quicksand/Comfortaa."""

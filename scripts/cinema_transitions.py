@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# PyxisMetafora v16.7.0
+# PyxisMetafora v17.0.0
 """
 cinema_transitions.py — PyxisMetafora v15.4 Creative Cinema Transitions & Seamless Loop Engine
 100% Pure Procedural Cairo + OpenCV Depth-of-Field & Motion Blur (ZERO SVG, Kurzgesagt PyxisLearn DNA).
@@ -714,4 +714,8 @@ def apply_cinema_transition(
         return transition_paper_plane_flyby(bgr_a, bgr_b, u, **kwargs)
     if kind in ("golden_bloom", "eyelid_blink"):
         return transition_bokeh_bloom_or_blink(bgr_a, bgr_b, u, mode=kind)
+    import transition_library as _tl
+    key = kind if kind in _tl.LIBRARY else "trans." + str(kind)
+    if key in _tl.LIBRARY:
+        return _tl.LIBRARY[key]["fn"](bgr_a, bgr_b, u, **kwargs)
     return transition_foreground_passerby_wipe(bgr_a, bgr_b, u, **kwargs)

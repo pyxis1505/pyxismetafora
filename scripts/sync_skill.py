@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""
-sync_skill.py — PyxisMetafora v16.7.0 Automated Integrity Validator, Manifest & Packager
+r"""
+sync_skill.py — PyxisMetafora v17.0.0 Automated Integrity Validator, Manifest & Packager
 Usage:
-    python3 scripts/sync_skill.py --note "ringkasan perubahan" [--out-dir .]
+    python3 scripts/sync_skill.py --note "ringkasan perubahan" [--out-dir dist]
+    python3 scripts/sync_skill.py --check
 
 Checks (exits non-zero if ANY check fails):
   1. Reads single-source VERSION (e.g. 15.5.0) and validates consistency across README.md, SKILL.md, HANDOFF.md, AGENTS.md, and scripts/*.py headers.
@@ -13,7 +14,8 @@ Checks (exits non-zero if ANY check fails):
   6. Writes deterministic MANIFEST.json (SHA-256 of every file in skill).
   7. Appends entry to CHANGELOG.md (when --note is provided).
   8. Updates the <!-- AUTO-SYNC:START --> ... <!-- AUTO-SYNC:END --> block in HANDOFF.md.
-  9. Packages a clean pyxismetafora-vX.Y.Z.zip (zero __pycache__/.pyc).
+  9. Packages a clean pyxismetafora-vX.Y.Z.zip into --out-dir (default dist/; no __pycache__, dot-dirs or old zips).
+Use --check to run checks 1-5 without writing anything (CI / pre-commit).
 """
 import argparse
 import ast
@@ -46,6 +48,22 @@ FORBIDDEN_PATH_PATTERNS = [
     re.compile(r"/Users/[A-Za-z0-9_.-]+/"),
     re.compile(r"[A-Za-z]:\\\\Users\\\\"),
 ]
+
+
+# Repo-level artefacts that are not part of the distributable skill.
+EXCLUDED_TOP_DIRS = {"dist", "out", "venv", ".venv"}
+
+
+def _iter_skill_files():
+    for f in sorted(SKILL_ROOT.rglob("*")):
+        if not f.is_file():
+            continue
+        parts = f.relative_to(SKILL_ROOT).parts
+        if any(p.startswith(".") for p in parts) or parts[0] in EXCLUDED_TOP_DIRS:
+            continue
+        if "__pycache__" in parts or f.suffix in (".pyc", ".zip"):
+            continue
+        yield f
 
 
 def _sha256(path: Path) -> str:
@@ -95,8 +113,8 @@ def check_compile() -> list[str]:
 def check_absolute_paths() -> list[str]:
     errs = []
     scan_exts = {".py", ".md", ".json", ".txt"}
-    for f in sorted(SKILL_ROOT.rglob("*")):
-        if not f.is_file() or f.suffix not in scan_exts:
+    for f in _iter_skill_files():
+        if f.suffix not in scan_exts:
             continue
         if f.name in ("MANIFEST.json", "sync_skill.py"):
             continue
@@ -138,6 +156,9 @@ def check_orphans() -> tuple[list[str], list[str]]:
                 base = node.module.split(".")[0]
                 if base in mod_names:
                     graph[name].add(f"{base}.py")
+            elif isinstance(node, ast.Constant) and isinstance(node.value, str) and node.value in mod_names:
+                # Registry-style lazy imports: importlib.import_module("fx_library") / LIBRARY_MODULES tables.
+                graph[name].add(f"{node.value}.py")
         # Also detect subprocess invocations like "render_format_a.py"
         for other in py_files:
             if other != name and other in src:
@@ -224,11 +245,9 @@ def update_handoff_auto_block(version: str, script_count: int, note: str):
 
 def write_manifest(version: str) -> int:
     entries = {}
-    for f in sorted(SKILL_ROOT.rglob("*")):
-        if not f.is_file():
-            continue
+    for f in _iter_skill_files():
         rel = str(f.relative_to(SKILL_ROOT)).replace("\\", "/")
-        if rel == "MANIFEST.json" or "__pycache__" in rel or rel.endswith(".pyc"):
+        if rel == "MANIFEST.json":
             continue
         entries[rel] = {
             "sha256": _sha256(f),
@@ -248,21 +267,20 @@ def package_zip(version: str, out_dir: Path) -> Path:
     out_dir.mkdir(parents=True, exist_ok=True)
     zip_path = out_dir / f"pyxismetafora-v{version}.zip"
     with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as zf:
-        for f in sorted(SKILL_ROOT.rglob("*")):
-            if not f.is_file():
-                continue
+        for f in _iter_skill_files():
             rel = str(f.relative_to(SKILL_ROOT)).replace("\\", "/")
-            if "__pycache__" in rel or rel.endswith(".pyc"):
-                continue
             zf.write(f, arcname=f"pyxismetafora/{rel}")
     return zip_path
 
 
 def main():
-    ap = argparse.ArgumentParser(description="PyxisMetafora v16.7.0 Sync, Audit & Packager")
-    ap.add_argument("--note", required=True, help="Short changelog/sync note")
-    ap.add_argument("--out-dir", default=".", help="Directory to write pyxismetafora-vX.Y.Z.zip")
+    ap = argparse.ArgumentParser(description="PyxisMetafora v17.0.0 Sync, Audit & Packager")
+    ap.add_argument("--note", help="Short changelog/sync note (required unless --check)")
+    ap.add_argument("--out-dir", default="dist", help="Directory to write pyxismetafora-vX.Y.Z.zip")
+    ap.add_argument("--check", action="store_true", help="Run integrity checks only; write nothing (CI mode)")
     args = ap.parse_args()
+    if not args.check and not args.note:
+        ap.error("--note is required unless --check is given")
 
     _clean_pycache()
     ver_file = SKILL_ROOT / "VERSION"
@@ -287,6 +305,10 @@ def main():
         sys.exit(1)
 
     script_count = len(list(SCRIPTS_DIR.glob("*.py")))
+    if args.check:
+        _clean_pycache()
+        print(f"SYNC CHECK OK: pyxismetafora v{version} ({script_count} scripts, 0 issues)")
+        return
     update_changelog(version, args.note)
     update_handoff_auto_block(version, script_count, args.note)
     _clean_pycache()

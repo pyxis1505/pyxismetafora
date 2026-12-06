@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-render_episode.py — PyxisMetafora v16.7.0 Single Unified Entry Point
+render_episode.py — PyxisMetafora v17.0.0 Single Unified Entry Point
 Usage:
     python3 scripts/render_episode.py <story.json> [--out-dir out] [--preflight check.png]
 
@@ -26,6 +26,7 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
+import arena_registry
 import render_living_world as rlw
 import qa_auditor as qa
 import seo_upload_pack as seo
@@ -121,7 +122,7 @@ def audit_rendered_mp4_raw(mp4_path: str, audio_wav: str | None = None) -> dict:
 
 
 def main():
-    ap = argparse.ArgumentParser(description="PyxisMetafora v16.7.0 Unified Episode Entry Point")
+    ap = argparse.ArgumentParser(description="PyxisMetafora v17.0.0 Unified Episode Entry Point")
     ap.add_argument("story", help="Path to story.json")
     ap.add_argument("--out-dir", default="out", help="Output directory")
     ap.add_argument("--preflight", default=None, help="Optional preflight PNG path (skip full render)")
@@ -149,44 +150,19 @@ def main():
         mp4_path = res["mp4"]
         audio_wav = res.get("audio_wav")
     elif mode in ("vertical_arena", "parallel_contrast"):
+        arena_name = "parallel_contrast" if mode == "parallel_contrast" else str(story.get("arena", "cliff_climb")).lower().strip()
+        missing = arena_registry.validate_arena_plugin(arena_name)
+        if missing:
+            raise ValueError(f"Arena plugin '{arena_name}' violates the plugin contract: {missing}")
+        arena = arena_registry.get_arena(arena_name)
         if args.preflight:
-            if mode == "vertical_arena" and str(story.get("arena", "")).lower() == "ocean_dive":
-                import arena_ocean_dive as aod
-                res = aod.render_ocean_dive_preflight(str(story_path), str(args.preflight))
-                print("PREFLIGHT READY:", res)
-                return
-            # Unified fallback preflight for sky_tower / parallel_contrast: renders 1-second sample + extracts 4-panel sheet
-            import tempfile
-            with tempfile.TemporaryDirectory(prefix="pyxis_pf_") as td:
-                wav_p = os.path.join(td, "pf.wav")
-                mp4_p = os.path.join(td, "pf.mp4")
-                pf_story = dict(story)
-                pf_story["fps"] = 6
-                pf_json = os.path.join(td, "pf_story.json")
-                with open(pf_json, "w", encoding="utf-8") as pf_f:
-                    json.dump(pf_story, pf_f)
-                subprocess.run([sys.executable, str(SCRIPT_DIR / "render_audio_engine.py"), pf_json, wav_p], check=True)
-                plugin = "render_format_b.py" if mode == "parallel_contrast" else "render_format_a.py"
-                subprocess.run([sys.executable, str(SCRIPT_DIR / plugin), pf_json, wav_p, mp4_p], check=True)
-                cap = cv2.VideoCapture(mp4_p)
-                tot = max(1, int(cap.get(cv2.CAP_PROP_FRAME_COUNT)))
-                tiles = []
-                for frac in (0.08, 0.35, 0.68, 0.92):
-                    cap.set(cv2.CAP_PROP_POS_FRAMES, min(tot - 1, int(tot * frac)))
-                    ok, fr = cap.read()
-                    if ok:
-                        tiles.append(cv2.resize(fr, (360, 640)))
-                cap.release()
-                if len(tiles) == 4:
-                    sheet = np.vstack([np.hstack(tiles[:2]), np.hstack(tiles[2:])])
-                    cv2.imwrite(str(args.preflight), sheet)
-                    print("PREFLIGHT READY:", args.preflight)
-                    return
+            res = arena.preflight(str(story_path), str(args.preflight))
+            print("PREFLIGHT READY:", res)
+            return
         wav_path = str(out_dir / f"{slug}.wav")
         mp4_path = str(out_dir / f"{slug}.mp4")
         subprocess.run([sys.executable, str(SCRIPT_DIR / "render_audio_engine.py"), str(story_path), wav_path], check=True)
-        plugin = "render_format_b.py" if mode == "parallel_contrast" else "render_format_a.py"
-        subprocess.run([sys.executable, str(SCRIPT_DIR / plugin), str(story_path), wav_path, mp4_path], check=True)
+        arena.render(str(story_path), wav_path, mp4_path)
         audio_wav = wav_path
 
     # Generate SEO upload pack via seo_upload_pack.py (gracefully handles any extra fields)

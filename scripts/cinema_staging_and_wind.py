@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# PyxisMetafora v16.7.0
+# PyxisMetafora v17.0.0
 """
 PYXISMETAFORA v15.2 — LIVING CINEMA STAGING, WIND FIELD RIG & SPLINE MOTION ENGINE
 Clean modular upgrade built on SciPy PCHIP/Cubic splines + Disney-inspired Wind Gust Rigs

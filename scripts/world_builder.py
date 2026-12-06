@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# PyxisMetafora v16.7.0
+# PyxisMetafora v17.0.0
 """
 PyxisMetafora v10.0 — Generative Anti-Floating World & Perspective Builder
 NOT static recycled room templates! Provides modular perspective & lighting building blocks
@@ -1322,6 +1322,10 @@ def draw_layered_clouds(ctx, W: int, H: int, gy: float, t: float = 0.0,
     ctx.restore()
 
 
+_BUILTIN_ROOMS = ("office_modern", "ramen_izakaya", "bedroom_midnight", "library_study", "laundromat_2am", "art_studio_loft",
+                  "airport_lounge", "greenhouse_botanical", "subway_car", "cafe_cozy")
+
+
 def draw_room_architecture(ctx, W: int, H: int, gy: float, arch: str = "office_modern", t: float = 0.0,
                            weather: str = "rain"):
     """
@@ -1329,6 +1333,11 @@ def draw_room_architecture(ctx, W: int, H: int, gy: float, arch: str = "office_m
     Every window sill, whiteboard, clock, kitchen pass-through, & bookshelf is anchored
     proportionally to `gy` (real human eye/reach height — NEVER floating near the ceiling!).
     """
+    import location_library as _ll
+    _key = arch if arch in _ll.LIBRARY else f"loc.{arch}"
+    if _key in _ll.LIBRARY and arch not in _BUILTIN_ROOMS:
+        _ll.LIBRARY[_key]["fn"](ctx, W, H, gy, t=t, cam_x=0.0, mood=None, weather=None)
+        return
     ctx.save()
     # v15.0 Universal overscan backing for ALL 10 indoor rooms (zero pan edge leaks!)
     begin_overscan_room(ctx, W, H, gy)
@@ -1686,6 +1695,11 @@ def draw_outdoor_composition(ctx, W: int, H: int, gy: float, comp: str = "city_s
                              cam_x: float = 0.0, t: float = 0.0, mood_dict: dict | None = None):
     """v14.23 Distinct Non-Template Outdoor Worlds with organic water ripples & layered mist."""
     rim = (mood_dict or {}).get("rim", (1.0, 0.86, 0.56))
+    import location_library as _ll
+    _key = comp if comp in _ll.LIBRARY else f"loc.{comp}"
+    if _key in _ll.LIBRARY and comp not in OUTDOOR_COMPOSITIONS:
+        _ll.LIBRARY[_key]["fn"](ctx, W, H, gy, t=t, cam_x=cam_x, mood=mood_dict, weather=None)
+        return
     ctx.save()
     draw_layered_clouds(ctx, W, H, gy, t=t, tint_rgb=rim, alpha=0.20, cam_x=cam_x)
     if comp == "city_street_crosswalk":

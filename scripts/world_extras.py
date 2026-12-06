@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# PyxisMetafora v16.7.0
+# PyxisMetafora v17.0.0
 """
 PYXISMETAFORA v15.0 — LIVING BACKGROUND EXTRAS (NATURAL AMBIENT PEOPLE & ACTIVITIES)
 Brings indoor & outdoor worlds alive with depth-hazed, low-contrast background characters

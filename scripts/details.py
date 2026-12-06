@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# PyxisMetafora v16.7.0
+# PyxisMetafora v17.0.0
 """v16.5 living details: small things that move in each world. All deterministic in t."""
 import math
 import cairo

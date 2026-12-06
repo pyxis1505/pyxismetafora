@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# PyxisMetafora v16.7.0
+# PyxisMetafora v17.0.0
 """v16.3 look layer: parallax camera, cel shading for the 3/4 rig, bloom/grade, transitions."""
 import math
 import cairo, cv2

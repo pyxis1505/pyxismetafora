@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-# PyxisMetafora v16.7.0
+# PyxisMetafora v17.0.0
 """
-render_living_world.py — PyxisMetafora v16.7.0 Universal Data-Driven Living-World Cinema Renderer
+render_living_world.py — PyxisMetafora v17.0.0 Universal Data-Driven Living-World Cinema Renderer
 Reads declarative `"scenes": [...]` from ANY story.json (zero episode-specific Python required!):
   Supported scene types:
     - "indoor_conversation"   : Any of 10 rooms, 10 moods, 6 weathers, camera angles, spotlight beats, cold-open cards, ghost thoughts
@@ -120,6 +120,11 @@ def build_audio_and_sync(story: dict, story_path: Path, audio_wav: str, tmp_dir:
         (40.15, mc.sfx_cloth_rustle(sr=sr, amp=0.13)),
         (loop_wipe_start + 0.15, mc.sfx_passerby_whoosh(dur=1.15, sr=sr, amp=0.20)),
     ]
+    # story.foley_cues: [{"name": "foley.keyboard_typing", "t": 3.2, "dur": 1.5, "gain": 0.8, "pan": -0.3}] (foley_library.py)
+    foley_st = None
+    if story.get("foley_cues"):
+        import foley_library as fol
+        foley_st = fol.render_foley_cues(story["foley_cues"], dur, sr=sr)
     for sfx_t, sfx_arr in sfx_list:
         if sfx_t >= dur - 0.1:
             continue
@@ -128,6 +133,10 @@ def build_audio_and_sync(story: dict, story_path: Path, audio_wav: str, tmp_dir:
         if i1 > i0:
             mix_L[i0:i1] += sfx_arr[:i1 - i0]
             mix_R[i0:i1] += sfx_arr[:i1 - i0]
+    if foley_st is not None:
+        n_f = min(n_tot, foley_st.shape[0])
+        mix_L[:n_f] += foley_st[:n_f, 0]
+        mix_R[:n_f] += foley_st[:n_f, 1]
 
     nf = int(0.18 * sr)
     mix_L[:nf] *= np.linspace(0, 1, nf); mix_R[:nf] *= np.linspace(0, 1, nf)
@@ -402,6 +411,7 @@ def _render_conversation_surf(sc: dict, t: float, fi: int, show_dialogue=True, s
     else:
         wb.draw_room_architecture(ctx, W, H, GY, arch=sc.get("room", "library_study"), t=t, weather=sc.get("weather", "rain"))
         cse.draw_volumetric_beam(ctx, 360, GY - 650, 185, GY, 535, GY, (0.76, 0.88, 1.0), alpha_start=0.10, alpha_end=0.0, origin_width=130.0)
+    _draw_set_props(ctx, sc, t)
     ctx.restore()
     if zoom > 1.24:
         cse.apply_shallow_dof_blur(surf, W, H, sigma=(zoom - 1.22) * 7.5)
@@ -497,7 +507,7 @@ def _render_conversation_surf(sc: dict, t: float, fi: int, show_dialogue=True, s
             ctx, W, bx_c, by_c, ln["text"], col, pop, rev,
             highlight_words=ln.get("hl", []), active_amp=(ma if is_left else mk),
             mood=ln.get("mood", "calm"), t=t, speaker_screen_x=sp_sx + (18 if is_left else -18),
-            tail_side=tside, max_bubble_w=mbw,
+            tail_side=tside, max_bubble_w=mbw, avoid_faces=True, reveal_smooth=mle.get_synced_word_reveal_smooth(ln, t),
         )
 
     if show_watermark:
@@ -556,6 +566,7 @@ def _render_rear_horizon_surf(sc: dict, t: float, fi: int, show_dialogue=True, s
     m = wb.draw_mood_sky(ctx, W, H, mood=sc.get("mood", "golden_dawn"), horizon_frac=0.72)
     wb.draw_kurzgesagt_celestial(ctx, 360, 445, r=60, kind=sc.get("celestial", "dawn_sun"), t=t)
     wb.draw_outdoor_composition(ctx, W, H, GY, comp=sc.get("world", "lakeside_boardwalk"), cam_x=0.0, t=t, mood_dict=m)
+    _draw_set_props(ctx, sc, t)
     wb.draw_horizon_haze(ctx, W, GY - 232, rgb=m["rim"], band_h=82, alpha=0.22)
     if sc.get("extras"):
         we.draw_background_extras(ctx, W, H, GY, t=t, kind=sc["extras"], tint_rgb=(0.22, 0.24, 0.38), alpha=0.68)
@@ -619,7 +630,7 @@ def _render_rear_horizon_surf(sc: dict, t: float, fi: int, show_dialogue=True, s
             ctx, W, bx_c, by_c, ln["text"], col, pop, rev,
             highlight_words=ln.get("hl", []), active_amp=(ma if is_left else mk),
             mood=("calm" if is_left else "happy"), t=t,
-            speaker_screen_x=sp_sx, tail_side=tside, max_bubble_w=340.0,
+            speaker_screen_x=sp_sx, tail_side=tside, max_bubble_w=340.0, avoid_faces=True, reveal_smooth=mle.get_synced_word_reveal_smooth(ln, t),
         )
 
     cta = sc.get("cta")
@@ -718,6 +729,7 @@ def _render_walking_metaphor_surf(sc: dict, t: float, fi: int, show_dialogue=Tru
     ctx = cairo.Context(surf)
     m = wb.draw_mood_sky(ctx, W, H, mood=sc.get("mood", "autumn_amber"), horizon_frac=0.72)
     wb.draw_outdoor_composition(ctx, W, H, GY - 32.0, comp=sc.get("world", "city_street_crosswalk"), cam_x=cam_x * 0.48, t=t, mood_dict=m)
+    _draw_set_props(ctx, sc, t)
     # Extended sidewalk plane starting at GY - 32 so background crowd walks strictly ON sidewalk (zero floating!)
     cse.draw_perspective_floor_texture(ctx, W, H, GY - 32.0, style=sc.get("floor", "office_tile"), cam_x=cam_x)
     if sc.get("weather") == "rain":
@@ -777,7 +789,7 @@ def _render_walking_metaphor_surf(sc: dict, t: float, fi: int, show_dialogue=Tru
         col = (0.36, 0.78, 0.98) if is_left else (0.28, 0.90, 0.72)
         rig.draw_wordpop_bubble(ctx, W, bx_c, by_c, ln["text"], col, pop, rev,
             highlight_words=ln.get("hl", []), active_amp=(ma if is_left else mk),
-            mood=ln.get("mood", "calm"), t=t, speaker_screen_x=sp_sx, tail_side=tside, max_bubble_w=335.0)
+            mood=ln.get("mood", "calm"), t=t, speaker_screen_x=sp_sx, tail_side=tside, max_bubble_w=335.0, avoid_faces=True, reveal_smooth=mle.get_synced_word_reveal_smooth(ln, t))
 
     if show_watermark:
         rig.draw_centered_watermark(ctx, W, H)
@@ -798,6 +810,7 @@ def _render_standing_confrontation_surf(sc: dict, t: float, fi: int, show_dialog
     ctx.save()
     ctx.translate(W * 0.5, GY - 180.0); ctx.scale(z, z); ctx.translate(-W * 0.5, -(GY - 180.0))
     wb.draw_outdoor_composition(ctx, W, H, GY - 30.0, comp=sc.get("world", "train_station_platform"), cam_x=0.0, t=t, mood_dict=m)
+    _draw_set_props(ctx, sc, t)
     we.draw_passing_commuter_train(ctx, W, GY, t)
     cse.draw_perspective_floor_texture(ctx, W, H, GY - 30.0, style="office_tile", cam_x=0.0)
     if sc.get("weather") == "rain":
@@ -871,7 +884,7 @@ def _render_standing_confrontation_surf(sc: dict, t: float, fi: int, show_dialog
         col = (0.36, 0.78, 0.98) if is_left else ((0.98, 0.44, 0.48) if ln.get("mood") == "question" else (0.28, 0.90, 0.72))
         rig.draw_wordpop_bubble(ctx, W, bx_c, by_c, ln["text"], col, pop, rev,
             highlight_words=ln.get("hl", []), active_amp=(ma if is_left else mk),
-            mood=ln.get("mood", "calm"), t=t, speaker_screen_x=sp_sx + (18 if is_left else -18), tail_side=tside, max_bubble_w=320.0)
+            mood=ln.get("mood", "calm"), t=t, speaker_screen_x=sp_sx + (18 if is_left else -18), tail_side=tside, max_bubble_w=320.0, avoid_faces=True, reveal_smooth=mle.get_synced_word_reveal_smooth(ln, t))
 
     if show_watermark:
         rig.draw_centered_watermark(ctx, W, H)
@@ -903,6 +916,7 @@ def _render_light_walk_catharsis_surf(sc: dict, t: float, fi: int, show_dialogue
     ctx.translate(W * 0.5, anchor_y); ctx.scale(z_d, z_d); ctx.translate(-W * 0.5, -anchor_y)
     wb.draw_kurzgesagt_celestial(ctx, 520, 390, r=54, kind="dawn_sun", t=t)
     wb.draw_outdoor_composition(ctx, W, H, GY - 34.0, comp=sc.get("world", "coastal_cliff_lighthouse"), cam_x=cam_x * 0.35, t=t, mood_dict=m)
+    _draw_set_props(ctx, sc, t)
     we.draw_background_extras(ctx, W, H, GY - 34.0, t=t, kind="distant_boat_and_birds", tint_rgb=(0.20, 0.24, 0.36), alpha=0.65)
     # Extended coastal boardwalk promenade starting at GY - 34 with crisp scrolling planks synced 1:1 with cam_x!
     cse.draw_perspective_floor_texture(ctx, W, H, GY - 34.0, style="hardwood", cam_x=cam_x)
@@ -960,7 +974,7 @@ def _render_light_walk_catharsis_surf(sc: dict, t: float, fi: int, show_dialogue
         col = (1.0, 0.84, 0.44) if is_left else (0.28, 0.90, 0.72)
         rig.draw_wordpop_bubble(ctx, W, bx_c, by_c, ln["text"], col, pop, rev,
             highlight_words=ln.get("hl", []), active_amp=(ma if is_left else mk),
-            mood=("calm" if is_left else "happy"), t=t, speaker_screen_x=sp_sx, tail_side=tside, max_bubble_w=340.0)
+            mood=("calm" if is_left else "happy"), t=t, speaker_screen_x=sp_sx, tail_side=tside, max_bubble_w=340.0, avoid_faces=True, reveal_smooth=mle.get_synced_word_reveal_smooth(ln, t))
 
     cta = sc.get("cta")
     if show_cta and cta and t >= float(cta.get("t_start", 43.2)):
@@ -977,7 +991,59 @@ def _render_light_walk_catharsis_surf(sc: dict, t: float, fi: int, show_dialogue
     return surf, None
 
 
+def _draw_set_props(ctx, sc: dict, t: float):
+    """scene.set_props: world-space set dressing behind the characters, e.g.
+    {"name": "prop.potted_monstera" | "vehicle.motor_scooter" | "food.bakso_bowl", "x": 600, "y": 980, "scale": 0.8}
+    or a background extra doing a daily action: {"name": "cast.mom_busy", "action": "sweep_floor", "x": 620, "y": 965}.
+    Ground items anchor at (x, y) = contact point."""
+    items = sc.get("set_props")
+    if not items:
+        return
+    import catalog
+    for it in items:
+        catalog.draw_set_item(ctx, it, t, rig_module=rig)
+
+
 def _render_scene_surf(sc: dict, t: float, fi: int, show_dialogue=True, show_cta=True, show_edge_anchor=True, show_watermark=True):
+    """Scene render + optional declarative library layers from story.json (absent fields = identical output):
+    scene.camera_moves: [{"name": "slow_push_in", "t0": 3.0, "dur": 2.0, "params": {...}}] (camera_moves.py, whole frame)
+    scene.fx_cues:      [{"name": "dust_puff", "t0": 5.2, "dur": 0.8, "x": 360, "y": 900, ...}] (fx_library.py, screen space)"""
+    moves, fx_cues, ui_cues = sc.get("camera_moves"), sc.get("fx_cues"), sc.get("ui_cues")
+    if not moves and not fx_cues and not ui_cues:
+        return _render_scene_surf_base(sc, t, fi, show_dialogue, show_cta, show_edge_anchor, show_watermark)
+    surf, cam = _render_scene_surf_base(sc, t, fi, show_dialogue, show_cta, show_edge_anchor, show_watermark=False)
+    W, H = surf.get_width(), surf.get_height()
+    if moves:
+        import camera_moves as cmv
+        cm = cmv.compose_moves([(m["name"], float(m["t0"]), float(m.get("dur", 1.5)), m.get("params", {})) for m in moves], t)
+        cm["zoom"] = max(1.0, float(cm.get("zoom", 1.0)))  # never reveal the canvas edge
+        moved = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
+        mctx = cairo.Context(moved)
+        cmv.apply_camera_move(mctx, W, H, cm)
+        mctx.set_source_surface(surf, 0, 0)
+        mctx.paint()
+        surf = moved
+    ctx = cairo.Context(surf)
+    if fx_cues:
+        import fx_library as fxl
+        for cue in fx_cues:
+            extra = {k: v for k, v in cue.items() if k not in ("name", "t0", "dur", "x", "y")}
+            fxl.spawn_fx(ctx, cue["name"], float(cue.get("x", W * 0.5)), float(cue.get("y", H * 0.5)), t,
+                         float(cue["t0"]), float(cue.get("dur", 1.0)), **extra)
+    if ui_cues:
+        # scene.ui_cues: [{"name": "ui.chat_thread", "t0": 4.0, "dur": 3.0, "x": 360, "y": 640, ...}] (ui_widget_library.py)
+        import ui_widget_library as uil
+        for cue in ui_cues:
+            extra = {k: v for k, v in cue.items() if k not in ("name", "t0", "dur", "x", "y")}
+            uil.spawn_ui(ctx, cue["name"], float(cue.get("x", W * 0.5)), float(cue.get("y", H * 0.5)), t,
+                         float(cue["t0"]), float(cue.get("dur", 2.0)), **extra)
+    if show_watermark:
+        rig.draw_centered_watermark(ctx, W, H)
+    return surf, cam
+
+
+def _render_scene_surf_base(sc: dict, t: float, fi: int, show_dialogue=True, show_cta=True, show_edge_anchor=True, show_watermark=True):
+    rig.qa_ledger_reset(True)  # faces recorded during this scene let bubbles steer clear of them
     stype = sc.get("type", "indoor_conversation")
     if stype in ("indoor_conversation", "outdoor_conversation"):
         return _render_conversation_surf(sc, t, fi, show_dialogue=show_dialogue, show_watermark=show_watermark)
@@ -1058,6 +1124,50 @@ def render_frame_bgr(fi: int):
     return _FRAME0_BGR.copy()
 
 
+def audit_face_bubble_overlap(story_path: str, samples_per_line: int = 4, pad_px: float = 4.0) -> dict:
+    """Full face-vs-bubble bbox detector: renders (in memory only) several frames per dialogue line with the
+    rig QA ledger on, and reports any speech bubble overlapping any character face."""
+    import tempfile
+    sp = Path(story_path).resolve()
+    with open(sp, "r", encoding="utf-8") as f:
+        story = json.load(f)
+    fps = int(story.get("fps", 60))
+    dur = float(story.get("duration", 46.0))
+    total_frames = int(round(dur * fps))
+    ch = story.get("characters", {})
+    left_id = ch.get("left", {}).get("id", "aria")
+    right_id = ch.get("right", {}).get("id", "kai")
+    hits, checked = [], 0
+    with tempfile.TemporaryDirectory(prefix="pyxis_fb_") as td:
+        tdp = Path(td)
+        synced = build_audio_and_sync(story, sp, str(tdp / "qa_audio.wav"), tdp)
+        env_l = synced["envelopes"].get(left_id, np.zeros(total_frames))
+        env_r = synced["envelopes"].get(right_id, np.zeros(total_frames))
+        vow_l = synced["vowels"].get(left_id, np.zeros(total_frames, dtype=int))
+        vow_r = synced["vowels"].get(right_id, np.zeros(total_frames, dtype=int))
+        worker_init(story, env_l, env_r, vow_l, vow_r, synced["lines"])
+        try:
+            for ln in synced["lines"]:
+                t0, t1 = float(ln["t0"]), float(ln.get("t1", ln["t0"] + 2.0))
+                for k in range(samples_per_line):
+                    t = t0 + 0.2 + (t1 - t0 - 0.2) * (k + 0.5) / samples_per_line
+                    fi = min(total_frames - 1, int(round(t * fps)))
+                    rig.qa_ledger_reset(True)
+                    render_frame_bgr(fi)
+                    items = [it for it in rig.QA_LEDGER["items"] if it["box"] is not None]
+                    faces = [it for it in items if it["kind"] == "face"]
+                    for b in (it for it in items if it["kind"] == "bubble"):
+                        checked += 1
+                        bx0, by0, bx1, by1 = b["box"]
+                        for fc in faces:
+                            fx0, fy0, fx1, fy1 = fc["box"]
+                            if bx0 < fx1 + pad_px and fx0 - pad_px < bx1 and by0 < fy1 + pad_px and fy0 - pad_px < by1:
+                                hits.append({"t": round(t, 2), "face": fc["id"], "text": ln.get("text", "")[:40]})
+        finally:
+            rig.qa_ledger_reset(False)
+    return {"passed": not hits, "bubbles_checked": checked, "collisions": hits}
+
+
 def run_living_world(story_path: str, out_dir: str, preflight_path: str | None = None) -> dict:
     sp = Path(story_path).resolve()
     with open(sp, "r", encoding="utf-8") as f:
@@ -1128,7 +1238,7 @@ def run_living_world(story_path: str, out_dir: str, preflight_path: str | None =
 
 
 def main():
-    ap = argparse.ArgumentParser(description="PyxisMetafora v16.7.0 Universal Data-Driven Living-World Renderer")
+    ap = argparse.ArgumentParser(description="PyxisMetafora v17.0.0 Universal Data-Driven Living-World Renderer")
     ap.add_argument("story", help="Path to story.json")
     ap.add_argument("--out-dir", default="out", help="Output directory")
     ap.add_argument("--preflight", default=None, help="Optional 4-panel preflight PNG path")

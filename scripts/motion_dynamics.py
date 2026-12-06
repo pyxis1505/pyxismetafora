@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# PyxisMetafora v16.7.0
+# PyxisMetafora v17.0.0
 """
 PyxisMetafora v9.0 — Motion Dynamics, Second-Order Spring Physics, Procedural Noise & Event-Driven Acting
 Zero external compile dependencies (100% pure Python + math) for rock-solid reliability:

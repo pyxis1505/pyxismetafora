@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# PyxisMetafora v16.7.0
+# PyxisMetafora v17.0.0
 """
 PyxisMetafora v3 — Audio-Locked Musical Lip-Sync Engine (Animal Crossing / Celeste style)
 - Generates character-distinct musical syllable blips (no voiceover) synced 1-to-1 with mouth animation
@@ -8,6 +8,7 @@ PyxisMetafora v3 — Audio-Locked Musical Lip-Sync Engine (Animal Crossing / Cel
 """
 import json
 import math
+import zlib
 import numpy as np
 from scipy.signal import butter, lfilter
 
@@ -98,7 +99,7 @@ def build_dialogue_schedule(dialogue_lines):
     schedule = {}
     for line_id, start_t, speaker, mood, text, pan, panel in dialogue_lines:
         words = text.split()
-        rng = np.random.default_rng(abs(hash(line_id)) % (2**31))
+        rng = np.random.default_rng(zlib.crc32(str(line_id).encode("utf-8")) % (2**31))
 
         # Realistic narrow speaking voice centers (Hz) — zero sing-song melody!
         if speaker in ("strict_parent", "boss", "antagonist"):
@@ -593,7 +594,7 @@ def synth_emotional_line(
     prof = EMOTION_PROSODY.get(eff_mood, EMOTION_PROSODY["neutral"])
     hi_set = {w.lower().strip(".,!?…") for w in (highlight_words or [])}
     words = text.split()
-    rng = np.random.default_rng(abs(int(seed) + hash(text)) % (2**31))
+    rng = np.random.default_rng(abs(int(seed) + zlib.crc32(str(text).encode("utf-8"))) % (2**31))
 
     # Plan every syllable with exact word index for 1-to-1 bubble word-pop sync
     plan = []
@@ -817,6 +818,17 @@ def get_synced_word_reveal(line_meta: dict, t: float) -> float:
     shown = max(1, shown)
     return min(1.0, shown / float(n))
 
+
+def get_synced_word_reveal_smooth(line_meta: dict, t: float, ramp_s: float = 0.18) -> float:
+    """Continuous twin of get_synced_word_reveal: each word ramps in over `ramp_s` from its onset.
+    Use only for layout animation (bubble growth); word visibility must keep using the stepped version."""
+    ws = line_meta.get("word_starts")
+    if not ws:
+        return get_synced_word_reveal(line_meta, t)
+    n = len(ws)
+    acc = sum(max(0.0, min(1.0, (t - (wt - 0.03)) / max(1e-3, ramp_s))) for wt in ws)
+    return min(1.0, max(1.0, acc) / float(n))
+
 MUSIC_CHORD_MOODS = {
     "warm_cafe":     [174.61, 220.00, 261.63, 329.63],
     "tense_pulse":   [146.83, 174.61, 220.00, 277.18],
@@ -985,7 +997,7 @@ def synth_world_ambience(kind: str, dur_s: float, sr: int = 44100, seed: int = 1
     prof = AMBIENCE_PROFILES.get(kind, AMBIENCE_PROFILES["quiet_room"])
     lo, hi = prof["bp"]
     return synth_custom_ambience(lo, hi, dur_s, amp=prof["amp"], hum_hz=prof["hum_hz"],
-                                 swell_hz=prof.get("swell_hz", 0.0), sr=sr, seed=seed + abs(hash(kind)) % 500)
+                                 swell_hz=prof.get("swell_hz", 0.0), sr=sr, seed=seed + zlib.crc32(str(kind).encode("utf-8")) % 500)
 
 
 def stereo_pan_from_screen_x(screen_x: float, W: int = 720, max_pan: float = 0.45) -> float:

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-# PyxisMetafora v16.7.0
+# PyxisMetafora v17.0.0
 """
-arena_ocean_actors.py — PyxisMetafora v16.7.0 Deep-Sea 3/4 Studio-Rig Divers & Pier Bystander
+arena_ocean_actors.py — PyxisMetafora v17.0.0 Deep-Sea 3/4 Studio-Rig Divers & Pier Bystander
 Uses anatomically locked `glasses="dive_mask"` and ankle-attached `footwear="flippers"` built
 directly into `studio_interior_rig.py` (ZERO detached/floating accessories!).
 """
@@ -15,6 +15,7 @@ if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
 import studio_interior_rig as rig
+import action_pose_solver as asp
 from arena_ocean_world import (
     BRAND_FONT, SURFACE_Y, clamp, lerp, lerp_rgb, hex_rgb, round_rect, draw_editorial_pill_label,
 )
@@ -80,10 +81,22 @@ def _draw_phone_prop(ctx, px, py, rot, sc, facing):
     ctx.restore()
 
 
+PEARL_HOLD_OFFSET = (22.0, -28.0)   # pearl centre relative to a holding diver (diver-local px)
+SWIM_STROKE_LEN = 70.0               # rig units travelled per full stroke cycle (phase_from_travel)
+RIG_GROUND_Y = 36.0                  # rig sole line in diver-local px at char_scale 0.68 (hip ~ diver origin)
+SWIM_STATES = ("sprint", "swim", "steady")
+DEFAULT_PITCH = {"sprint": 0.50, "swim": 0.42, "steady": 0.42, "rocket_up": -0.22, "dizzy": 0.24}
+SWIM_INTENSITY = {"sprint": 1.25, "swim": 0.95, "steady": 0.8}
+
+
 def draw_pyxis_diver(ctx, x, y, key, accent_rgb, name, depth_m, o2_frac, t, beat,
                      state="swim", kick_freq=6.5, holding_pearl=False, zap_flash=0.0,
-                     label_scale=1.0, dive_pitch_override=None):
-    """Authentic PyxisMetafora 3/4 character with rig-attached dive_mask, flippers & hand-held props."""
+                     label_scale=1.0, dive_pitch_override=None, stroke_phase=None, char_scale=0.68, heading_rad=None):
+    """Authentic PyxisMetafora 3/4 character with rig-attached dive_mask, flippers & hand-held props.
+    Swimming/holding poses come from action_pose_solver (horizontal flutter-kick swimmer, treading float, pearl
+    cradle) instead of tilting a standing walker. stroke_phase (cycles) drives the limbs when given, otherwise a
+    phase_from_travel-style idle drift from t/kick_freq; dive_pitch_override only blends swim<->upright posture and
+    adds a small extra pitch."""
     preset = dict(DIVER_PRESETS[key])
     bob = math.sin(t * 2.8 + x * 0.01) * 3.5
 
@@ -92,12 +105,65 @@ def draw_pyxis_diver(ctx, x, y, key, accent_rgb, name, depth_m, o2_frac, t, beat
     amb_mix = lerp(0.10, 0.26, depth_u)
     rim_col = lerp_rgb((1.0, 0.90, 0.65), accent_rgb, clamp(depth_u * 1.1, 0.25, 0.92))
 
-    # 1. Volumetric dive-torch cone pointing down-forward
+    pitch = float(dive_pitch_override) if dive_pitch_override is not None else DEFAULT_PITCH.get(state, 0.0)
+    if holding_pearl:
+        pitch = 0.0 if dive_pitch_override is None else float(dive_pitch_override)
+    phase = stroke_phase if stroke_phase is not None else asp.phase_from_travel(
+        0.0, SWIM_STROKE_LEN, char_scale, "water", t=t, idle_hz=kick_freq / math.tau * 0.7)
+
+    # 1. Pose from the action solver (rig-local joints) + diver-local placement of the rig origin
+    swim_w, pose, cx = 0.0, None, 0.0
+    if state != "floatie":
+        gy_rig = RIG_GROUND_Y
+        pearl_rig = lambda dx, dy: ((PEARL_HOLD_OFFSET[0] + dx) / char_scale, (PEARL_HOLD_OFFSET[1] + dy - gy_rig) / char_scale)
+        water = {"medium": "water"}
+        if holding_pearl or state == "catch":
+            pose = asp.eval_action_pose("hold_carry", phase, 0.8, dict(
+                water, legs_from="float_idle", hand_target_b=pearl_rig(6.0, 6.0), hand_target_f=pearl_rig(-3.0, 7.0)))
+        elif state in SWIM_STATES:
+            swim_w = asp.smootherstep(pitch / 0.16)
+            pose = asp.blend_poses(asp.eval_action_pose("float_idle", phase, 0.7, water),
+                                   asp.eval_action_pose("swim_flutter", phase, SWIM_INTENSITY[state], water), swim_w)
+            cx = -10.0 * swim_w
+        elif state == "rocket_up":
+            pose = asp.eval_action_pose("kick_off", phase, 1.2, water)
+        elif state == "dizzy":
+            pose = asp.eval_action_pose("float_idle", phase, 0.5, dict(water, lean_deg=16.0))
+            pose.head_tilt_deg += 12.0
+        elif state == "overthink":
+            pose = asp.eval_action_pose("float_idle", phase, 0.6, dict(
+                water, hand_target_f_torso=(14.0, -58.0), hand_target_b_torso=(26.0, -34.0)))
+        elif state == "gasp":
+            pose = asp.eval_action_pose("float_idle", phase, 1.0, dict(
+                water, lean_deg=-12.0, hand_target_b_torso=(38.0, -86.0), hand_target_f_torso=(-30.0, -84.0)))
+        else:
+            pose = asp.eval_action_pose("float_idle", phase, 0.7, water)
+    if swim_w > 0.0 or state in SWIM_STATES:
+        extra_pitch = clamp((pitch - 0.45) * 0.20, -0.07, 0.07) * swim_w
+    else:
+        extra_pitch = clamp(pitch * 0.12, -0.05, 0.05)
+    # Swimmers point along their travel direction (diving down = head down); upright poses ignore heading.
+    body_rot = extra_pitch
+    if heading_rad is not None and swim_w > 0.0:
+        # Capped at ~52 deg: steeper reads as a falling ragdoll, not a diver (seen in ep20 preflight).
+        body_rot += clamp(float(heading_rad), -0.9, 0.9) * swim_w
+    piv = (cx + pose.hip[0] * char_scale, RIG_GROUND_Y + pose.hip[1] * char_scale) if pose is not None else (0.0, 0.0)
+    cos_r, sin_r = math.cos(body_rot), math.sin(body_rot)
+
+    def to_diver(p):
+        """rig-local point -> diver-local px (rotated about the hip), shared by torch, bubbles, tank, props and labels."""
+        lx, ly = cx + p[0] * char_scale - piv[0], RIG_GROUND_Y + p[1] * char_scale - piv[1]
+        return piv[0] + lx * cos_r - ly * sin_r, piv[1] + lx * sin_r + ly * cos_r
+
+    # 2. Volumetric dive-torch cone: head-lamp on the posed head, aimed along the body heading, tilted slightly down
     if state in ("swim", "steady", "sprint", "catch"):
         darkness = clamp((depth_m - 10.0) / 52.0, 0.14, 0.92)
+        tx, ty = to_diver(asp.torso_point(pose, 16.0, -84.0))
+        heading = pose.torso_lean_deg - 90.0 + math.degrees(body_rot) + 32.0
+        beam_deg = lerp(80.0, heading, swim_w)
         ctx.save()
-        ctx.translate(x + 14, y - 16 + bob)
-        ctx.rotate(-0.18 if state in ("swim", "steady", "sprint") else 0.0)
+        ctx.translate(x + tx, y + bob + ty)
+        ctx.rotate(math.radians(beam_deg - 90.0))
         g_beam = cairo.LinearGradient(0, 0, 0, 165)
         g_beam.add_color_stop_rgba(0.0, 0.78, 0.96, 1.0, 0.32 * darkness)
         g_beam.add_color_stop_rgba(1.0, accent_rgb[0], accent_rgb[1], 1.0, 0.0)
@@ -110,48 +176,34 @@ def draw_pyxis_diver(ctx, x, y, key, accent_rgb, name, depth_m, o2_frac, t, beat
         ctx.fill()
         ctx.restore()
 
-    # 2. Rising regulator bubbles
+    # 3. Rising regulator bubbles from the posed mouth
     if state != "floatie":
+        mx, my = to_diver(asp.torso_point(pose, 14.0, -78.0))
         n_bub = 7 if state in ("sprint", "rocket_up") else 4
         for bi in range(n_bub):
             bt = (t * (1.7 if state == "sprint" else 1.1) + bi * 0.29) % 1.0
-            bx = x + 6 + math.sin(bt * 8.0 + bi) * 6.0
-            by = y - 48 - bt * (92.0 if state == "rocket_up" else 56.0)
+            bx = x + mx + math.sin(bt * 8.0 + bi) * 6.0
+            by = y + bob + my - 4.0 - bt * (92.0 if state == "rocket_up" else 56.0)
             br = (2.0 + (bi % 3) * 1.3) * (1.0 - bt * 0.35)
             ctx.set_source_rgba(0.84, 0.97, 1.0, 0.65 * (1.0 - bt))
             ctx.arc(bx, by, br, 0, math.tau)
             ctx.fill()
 
-    # 3. Underwater Pitch & Explicit Swimming / Pearl-Hold Arm Angles
-    dive_pitch = 0.0
-    swim_arms = None
-    if state == "sprint":
-        dive_pitch = 0.50 + math.sin(t * kick_freq * 0.5) * 0.06
-        sw = math.sin(t * kick_freq * 0.75) * 0.48
-        swim_arms = (-0.55 + sw, 0.35, -0.35 - sw, 0.25)
-    elif state in ("swim", "steady"):
-        dive_pitch = 0.42 + math.sin(t * kick_freq * 0.5) * 0.05
-        sw = math.sin(t * kick_freq * 0.7) * 0.36
-        swim_arms = (-0.48 + sw, 0.30, -0.30 - sw, 0.22)
-    elif state == "rocket_up":
-        dive_pitch = -0.22 + math.sin(t * 20.0) * 0.12
-        swim_arms = (-2.4, 0.2, -2.1, 0.2)
-    elif state == "dizzy":
-        dive_pitch = 0.24 + math.sin(t * 2.2) * 0.08
-    if holding_pearl:
-        dive_pitch = 0.0
-        # Both arms reach forward-upward directly cradling the glowing Pearl at (x + 22, y - 16)!
-        swim_arms = (-0.62, -0.38, -0.45, -0.32)
-    if dive_pitch_override is not None:
-        dive_pitch = float(dive_pitch_override)
-
-    char_scale = 0.68
     ctx.save()
     ctx.translate(x, y + bob)
-    ctx.rotate(dive_pitch)
+    if state == "floatie":
+        ctx.rotate(dive_pitch_override if dive_pitch_override is not None else extra_pitch)
+    else:
+        ctx.translate(piv[0], piv[1])
+        ctx.rotate(body_rot)
+        ctx.translate(-piv[0], -piv[1])
 
     if state == "floatie":
         preset["glasses"] = "none"
+        # Floatie geometry is authored at the reference 0.68 scale; scale the whole group so close-ups enlarge it too.
+        ctx.save()
+        fl_k = char_scale / 0.68
+        ctx.scale(fl_k, fl_k)
         # Back half of donut floatie
         ctx.save()
         ctx.translate(0, 6)
@@ -170,7 +222,7 @@ def draw_pyxis_diver(ctx, x, y, key, accent_rgb, name, depth_m, o2_frac, t, beat
         ctx.clip()
         rig.draw_studio_character(
             ctx, cx=0.0, ground_y=36.0, role=key, action="idle", expr="happy",
-            t=t, beat=beat, facing=1, scale=char_scale, seated=True, lean_deg=-4.0,
+            t=t, beat=beat, facing=1, scale=0.68, seated=True, lean_deg=-4.0,
             arm_angles=(0.45, -0.65, 0.25, -0.82), prop_fn=_draw_phone_prop,
             rim_col=rim_col, custom_preset=preset, ambient_tint=amb_tint,
             ambient_mix=amb_mix, dark_bg=depth_u,
@@ -192,29 +244,32 @@ def draw_pyxis_diver(ctx, x, y, key, accent_rgb, name, depth_m, o2_frac, t, beat
         ctx.curve_to(-18, 24, 18, 24, 46, 15)
         ctx.stroke()
         ctx.restore()
+        ctx.restore()
     else:
-        # Sleek metallic scuba tank tucked neatly behind shoulders
+        # Scuba tank strapped to the posed torso (torso frame: behind the shoulders, follows lean)
+        hx0, hy0 = pose.hip
         ctx.save()
-        ctx.translate(-15, -24)
-        g_tk = cairo.LinearGradient(-6, 0, 6, 0)
+        ctx.translate(cx + hx0 * char_scale, RIG_GROUND_Y + hy0 * char_scale)
+        ctx.rotate(math.radians(pose.torso_lean_deg))
+        ctx.scale(char_scale, char_scale)
+        g_tk = cairo.LinearGradient(-26, 0, -14, 0)
         g_tk.add_color_stop_rgb(0.0, 0.56, 0.64, 0.74)
         g_tk.add_color_stop_rgb(0.5, 0.88, 0.92, 0.97)
         g_tk.add_color_stop_rgb(1.0, 0.44, 0.50, 0.60)
         ctx.set_source(g_tk)
-        round_rect(ctx, -6, 0, 12, 34, 5.5)
+        round_rect(ctx, -27, -58, 13, 40, 6.0)
         ctx.fill()
         ctx.set_source_rgb(*accent_rgb)
-        ctx.rectangle(-6, 11, 12, 7)
+        ctx.rectangle(-27, -45, 13, 8)
         ctx.fill()
         ctx.set_source_rgb(0.22, 0.26, 0.34)
-        round_rect(ctx, -3, -5, 6, 5, 2)
+        round_rect(ctx, -23, -64, 7, 6, 2.2)
         ctx.fill()
         ctx.restore()
 
-        action = "walk" if state in ("swim", "steady", "sprint", "rocket_up") else "idle"
         expr = "neutral"
         if state == "overthink":
-            action, expr = "think", ("worried" if zap_flash < 0.05 else "shocked")
+            expr = "worried" if zap_flash < 0.05 else "shocked"
         elif state == "sprint":
             expr = "happy" if key == "hype" else "determined"
         elif state == "swim" and key == "over":
@@ -222,25 +277,23 @@ def draw_pyxis_diver(ctx, x, y, key, accent_rgb, name, depth_m, o2_frac, t, beat
         elif state in ("gasp", "rocket_up"):
             expr = "shocked"
         elif state == "dizzy":
-            action, expr = "slump", "sad"
+            expr = "sad"
         elif state == "catch":
-            action, expr = "idle", "happy"
+            expr = "happy"
 
-        walk_ph = t * kick_freq if action == "walk" else None
         rig.draw_studio_character(
-            ctx, cx=0.0, ground_y=36.0, role=key, action=action, expr=expr,
+            ctx, cx=cx, ground_y=RIG_GROUND_Y, role=key, action="idle", expr=expr,
             t=t, beat=beat, facing=1, scale=char_scale, seated=False,
-            lean_deg=8.0 if state in ("swim", "steady", "sprint") else 0.0,
-            rim_col=rim_col, custom_preset=preset, walk_phase=walk_ph,
-            arm_angles=swim_arms, ambient_tint=amb_tint, ambient_mix=amb_mix,
+            rim_col=rim_col, custom_preset=preset, ambient_tint=amb_tint, ambient_mix=amb_mix,
             build="broad" if key == "grind" else "average", dark_bg=depth_u,
-            footwear="flippers", mask_col=accent_rgb,
+            footwear="flippers", mask_col=accent_rgb, pose=pose, medium="water",
         )
 
-        # OVERTHINKING Waterproof Clipboard + ASCII-SAFE Floating Symbols (?, P=?, 12%) clearly ABOVE-RIGHT (zero O2/ZAP collision!)
+        # OVERTHINKING Waterproof Clipboard held in the back hand + ASCII-SAFE Floating Symbols (?, P=?, 12%) ABOVE-RIGHT
         if state == "overthink":
+            hxc, hyc = to_diver(pose.hand_b)
             ctx.save()
-            ctx.translate(22, -6)
+            ctx.translate(hxc + 6.0, hyc - 3.0)
             ctx.rotate(-0.10)
             round_rect(ctx, -8, -11, 16, 22, 3)
             ctx.set_source_rgb(0.94, 0.97, 1.0)
@@ -277,10 +330,19 @@ def draw_pyxis_diver(ctx, x, y, key, accent_rgb, name, depth_m, o2_frac, t, beat
         ctx.stroke()
         ctx.restore()
 
+    # Silhouette extent of the (rotated) posed body: labels and gauges hug it whatever the heading.
+    if pose is not None:
+        pts = [to_diver(p) for p in (pose.hip, pose.knee_b, pose.knee_f, pose.ankle_b, pose.ankle_f, pose.hand_b,
+                                     pose.hand_f, asp.torso_point(pose, 0.0, -112.0), asp.torso_point(pose, 0.0, -50.0))]
+        body_top = min(p[1] for p in pts)
+        body_left = min(p[0] for p in pts)
+    else:
+        body_top, body_left = -76.0, -44.0
+
     # 4. Sleek Vertical O2 Bar beside diver (+ Pulsing "O2 LOW!" Alert when critical!)
     if state != "floatie":
         low_o2 = (o2_frac <= 0.16)
-        gx = x - 44.0
+        gx = x + min(-44.0, body_left - 16.0)
         gy = y - 34.0 + bob
         gw, gh = (10.0, 48.0) if low_o2 else (7.5, 40.0)
         ctx.save()
@@ -298,8 +360,8 @@ def draw_pyxis_diver(ctx, x, y, key, accent_rgb, name, depth_m, o2_frac, t, beat
             draw_editorial_pill_label(ctx, gx - 28.0, gy + 24.0, "O2 LOW!", (1.0, 0.28, 0.34), size=11.5, alpha=0.65 + 0.35 * blink)
         ctx.restore()
 
-    # 5. Crisp Frosted-Glass Trait Label cleanly above head
-    lbl_y = y - 98.0 + bob
+    # 5. Crisp Frosted-Glass Trait Label cleanly above the silhouette
+    lbl_y = y + bob + (min(-76.0, body_top - 24.0) if state != "floatie" else -98.0 * char_scale / 0.68)
     draw_editorial_pill_label(ctx, x, lbl_y, name, accent_rgb, size=14.5 * label_scale)
 
 

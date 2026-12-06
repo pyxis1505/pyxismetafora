@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# PyxisMetafora v16.7.0
+# PyxisMetafora v17.0.0
 """
 PyxisMetafora v4.3 — Human-Sounding SEO Upload Pack Generator (EN / ID)
 Produces natural, non-robotic YouTube Shorts / Reels / TikTok metadata:
