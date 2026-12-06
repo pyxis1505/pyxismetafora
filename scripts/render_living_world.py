@@ -120,6 +120,11 @@ def build_audio_and_sync(story: dict, story_path: Path, audio_wav: str, tmp_dir:
         (40.15, mc.sfx_cloth_rustle(sr=sr, amp=0.13)),
         (loop_wipe_start + 0.15, mc.sfx_passerby_whoosh(dur=1.15, sr=sr, amp=0.20)),
     ]
+    # story.foley_cues: [{"name": "foley.keyboard_typing", "t": 3.2, "dur": 1.5, "gain": 0.8, "pan": -0.3}] (foley_library.py)
+    foley_st = None
+    if story.get("foley_cues"):
+        import foley_library as fol
+        foley_st = fol.render_foley_cues(story["foley_cues"], dur, sr=sr)
     for sfx_t, sfx_arr in sfx_list:
         if sfx_t >= dur - 0.1:
             continue
@@ -128,6 +133,10 @@ def build_audio_and_sync(story: dict, story_path: Path, audio_wav: str, tmp_dir:
         if i1 > i0:
             mix_L[i0:i1] += sfx_arr[:i1 - i0]
             mix_R[i0:i1] += sfx_arr[:i1 - i0]
+    if foley_st is not None:
+        n_f = min(n_tot, foley_st.shape[0])
+        mix_L[:n_f] += foley_st[:n_f, 0]
+        mix_R[:n_f] += foley_st[:n_f, 1]
 
     nf = int(0.18 * sr)
     mix_L[:nf] *= np.linspace(0, 1, nf); mix_R[:nf] *= np.linspace(0, 1, nf)
@@ -983,27 +992,24 @@ def _render_light_walk_catharsis_surf(sc: dict, t: float, fi: int, show_dialogue
 
 
 def _draw_set_props(ctx, sc: dict, t: float):
-    """scene.set_props: [{"name": "prop.potted_monstera" | "creature.cat_sitting", "x": 600, "y": 980, "scale": 0.8, ...}]
-    drawn right after the backdrop (behind characters, same camera transform). Ground items anchor at (x, y) = contact point."""
+    """scene.set_props: world-space set dressing behind the characters, e.g.
+    {"name": "prop.potted_monstera" | "vehicle.motor_scooter" | "food.bakso_bowl", "x": 600, "y": 980, "scale": 0.8}
+    or a background extra doing a daily action: {"name": "cast.mom_busy", "action": "sweep_floor", "x": 620, "y": 965}.
+    Ground items anchor at (x, y) = contact point."""
     items = sc.get("set_props")
     if not items:
         return
-    import prop_library as prl
-    import creature_library as crl
+    import catalog
     for it in items:
-        name = str(it["name"])
-        kw = {k: v for k, v in it.items() if k not in ("name", "x", "y")}
-        kw.setdefault("t", t)
-        lib = crl if name.startswith("creature.") else prl
-        lib.draw(name, ctx, float(it.get("x", 360.0)), float(it.get("y", 980.0)), **kw)
+        catalog.draw_set_item(ctx, it, t, rig_module=rig)
 
 
 def _render_scene_surf(sc: dict, t: float, fi: int, show_dialogue=True, show_cta=True, show_edge_anchor=True, show_watermark=True):
     """Scene render + optional declarative library layers from story.json (absent fields = identical output):
     scene.camera_moves: [{"name": "slow_push_in", "t0": 3.0, "dur": 2.0, "params": {...}}] (camera_moves.py, whole frame)
     scene.fx_cues:      [{"name": "dust_puff", "t0": 5.2, "dur": 0.8, "x": 360, "y": 900, ...}] (fx_library.py, screen space)"""
-    moves, fx_cues = sc.get("camera_moves"), sc.get("fx_cues")
-    if not moves and not fx_cues:
+    moves, fx_cues, ui_cues = sc.get("camera_moves"), sc.get("fx_cues"), sc.get("ui_cues")
+    if not moves and not fx_cues and not ui_cues:
         return _render_scene_surf_base(sc, t, fi, show_dialogue, show_cta, show_edge_anchor, show_watermark)
     surf, cam = _render_scene_surf_base(sc, t, fi, show_dialogue, show_cta, show_edge_anchor, show_watermark=False)
     W, H = surf.get_width(), surf.get_height()
@@ -1024,6 +1030,13 @@ def _render_scene_surf(sc: dict, t: float, fi: int, show_dialogue=True, show_cta
             extra = {k: v for k, v in cue.items() if k not in ("name", "t0", "dur", "x", "y")}
             fxl.spawn_fx(ctx, cue["name"], float(cue.get("x", W * 0.5)), float(cue.get("y", H * 0.5)), t,
                          float(cue["t0"]), float(cue.get("dur", 1.0)), **extra)
+    if ui_cues:
+        # scene.ui_cues: [{"name": "ui.chat_thread", "t0": 4.0, "dur": 3.0, "x": 360, "y": 640, ...}] (ui_widget_library.py)
+        import ui_widget_library as uil
+        for cue in ui_cues:
+            extra = {k: v for k, v in cue.items() if k not in ("name", "t0", "dur", "x", "y")}
+            uil.spawn_ui(ctx, cue["name"], float(cue.get("x", W * 0.5)), float(cue.get("y", H * 0.5)), t,
+                         float(cue["t0"]), float(cue.get("dur", 2.0)), **extra)
     if show_watermark:
         rig.draw_centered_watermark(ctx, W, H)
     return surf, cam
