@@ -248,11 +248,29 @@ def rays(ctx, x, y, gy, t, c, a=0.14, n=4, spread=90.0, wid=46.0):
 
 
 def steam(ctx, x, y, t, c=(1, 1, 1), a=0.35, n=3, h=70.0, s=1.0):
-    for i in range(n):
-        u = (t * 0.35 + i / n) % 1.0
-        yy = y - u * h * s
-        xx = x + math.sin(u * 5 + i * 2 + t) * 7 * s
-        ell(ctx, xx, yy, (6 + 10 * u) * s, (5 + 8 * u) * s, c, a * (1 - u) * min(1, u * 5))
+    """Rising wisps (one continuous stroke each, vertically faded) — never a column of separate translucent balls."""
+    ph0 = t * 0.35 * math.tau
+    ctx.save()
+    ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    ctx.push_group()
+    for i in range(max(1, min(3, n))):
+        x0 = x + (i - (min(3, n) - 1) / 2) * 9 * s
+        for w, al in ((11 * s, 0.35), (5 * s, 0.75)):
+            ctx.new_path()
+            for k in range(25):
+                q = k / 24
+                ctx.line_to(x0 + math.sin(q * 4.5 - ph0 + i * 2.3) * 7 * s * (0.4 + q), y - q * h * s)
+            ctx.set_source_rgba(*c, al)
+            ctx.set_line_width(w)
+            ctx.stroke()
+    src = ctx.pop_group()
+    fade = cairo.LinearGradient(0, y, 0, y - h * s)
+    fade.add_color_stop_rgba(0.0, 0, 0, 0, 0.0)
+    fade.add_color_stop_rgba(0.18, 0, 0, 0, a)
+    fade.add_color_stop_rgba(1.0, 0, 0, 0, 0.0)
+    ctx.set_source(src)
+    ctx.mask(fade)
+    ctx.restore()
 
 
 def veil(ctx, W, H, L, mood):
@@ -1101,6 +1119,64 @@ def school_classroom(ctx, W, H, gy, t, cam_x, L, mood, **kw):
 
 
 @scene("crisp_morning")
+def morning_market_pasar(ctx, W, H, gy, t, cam_x, L, mood, **kw):
+    """Pasar pagi tradisional: atap terpal biru/oranye, meja lapak dengan tumpukan sayur & buah, keranjang,
+    timbangan gantung, ruko di belakang, sinar pagi miring, pengunjung lalu-lalang."""
+    sky(ctx, W, gy, L)
+    sun_disc(ctx, 590 - cam_x * 0.03, gy - 760, 40, L, 0.85)
+    for i in range(8):  # ruko (shophouses) backdrop
+        bx = i * 96 - 20 - cam_x * 0.08
+        bh = 230 + 70 * hv(i, 3)
+        c = mx((0.90, 0.80, 0.66), (0.78, 0.84, 0.82), hv(i, 4))
+        box(ctx, bx, gy - 120 - bh, 90, bh + 120, c, 1, 4)
+        box(ctx, bx - 4, gy - 128 - bh, 98, 12, dk(c, 0.18), 1, 4)
+        for j in range(2):
+            box(ctx, bx + 14 + j * 36, gy - 90 - bh + 30, 24, 32, lt((0.55, 0.70, 0.80), 0.2), 0.9, 3)
+        box(ctx, bx + 8, gy - 200, 74, 80, dk(c, 0.25), 1, 3)  # rolling shutter
+        for j in range(6):
+            box(ctx, bx + 8, gy - 196 + j * 13, 74, 2, dk(c, 0.35), 0.6)
+    ground(ctx, W, H, gy - 20, (0.72, 0.68, 0.62), (0.52, 0.48, 0.46))
+    for i in range(5):  # wet patches on the market floor
+        ell(ctx, (i * 170 + 60 - cam_x * 0.4) % (W + 100), gy + 60 + (i % 2) * 70, 60, 9, (0.55, 0.62, 0.70), 0.25)
+    for i in range(6):
+        figure(ctx, ((i * 150 + t * (12 + i * 2) * (1 if i % 2 else -1) - cam_x * 0.4) % (W + 160)) - 40, gy - 6,
+               0.6 + 0.04 * (i % 3), mx((0.46, 0.50, 0.62), (0.58, 0.46, 0.50), hv(i, 2)), t, i, 0.55, speed=1)
+    tarps = ((0.24, 0.50, 0.78), (0.94, 0.56, 0.24))
+    produce = (((0.30, 0.66, 0.34), (0.20, 0.54, 0.30)), ((0.92, 0.46, 0.22), (0.86, 0.28, 0.24)),
+               ((0.96, 0.80, 0.30), (0.56, 0.36, 0.62)))
+    for k, (x0, w) in enumerate(((-24, 230), (520, 230))):
+        xx = x0 - cam_x * 0.25
+        tc = tarps[k]
+        box(ctx, xx + 10, gy - 280, 7, 280, (0.44, 0.34, 0.28))
+        box(ctx, xx + w - 17, gy - 280, 7, 280, (0.44, 0.34, 0.28))
+        sag = 6 * math.sin(t * 1.1 + k)
+        poly(ctx, [(xx - 18, gy - 300), (xx + w + 18, gy - 300), (xx + w + 24, gy - 252 + sag), (xx - 24, gy - 252 - sag)], tc)
+        poly(ctx, [(xx - 24, gy - 252 - sag), (xx + w + 24, gy - 252 + sag), (xx + w + 24, gy - 244 + sag), (xx - 24, gy - 244 - sag)], dk(tc, 0.2))
+        # trestle table + produce mounds (2-tone flat mounds, no outlines)
+        box(ctx, xx, gy - 96, w, 96, (0.50, 0.38, 0.30), 1, 4)
+        box(ctx, xx - 8, gy - 106, w + 16, 14, (0.66, 0.50, 0.36), 1, 5)
+        for j in range(3):
+            base, alt = produce[(j + k) % 3]
+            cx = xx + 40 + j * (w - 80) / 2
+            ell(ctx, cx, gy - 112, 34, 22, base)
+            ell(ctx, cx - 8, gy - 120, 20, 11, lt(base, 0.25), 0.9)
+            for q in range(4):
+                ell(ctx, cx - 22 + q * 14, gy - 106 + (q % 2) * 3, 7, 7, alt)
+        # woven basket + hanging scale
+        bxk = xx + w - 40
+        box(ctx, bxk - 22, gy - 40, 44, 40, (0.74, 0.56, 0.32), 1, 8)
+        for j in range(3):
+            box(ctx, bxk - 22, gy - 34 + j * 12, 44, 3, (0.60, 0.44, 0.24), 0.8)
+        hx = xx + w * 0.5
+        box(ctx, hx - 1, gy - 244, 2, 50, (0.30, 0.30, 0.34))
+        ell(ctx, hx, gy - 188, 13, 13, (0.86, 0.86, 0.84))
+        ell(ctx, hx, gy - 188, 9, 9, (0.98, 0.98, 0.96))
+        poly(ctx, [(hx - 18, gy - 168), (hx + 18, gy - 168), (hx + 12, gy - 160), (hx - 12, gy - 160)], (0.70, 0.70, 0.72))
+    rays(ctx, 640, gy - 820, gy + 40, t, (1.0, 0.92, 0.70), 0.14, n=3, spread=110, wid=80)
+    center_calm(ctx, W, gy, 0.06)
+
+
+@scene("crisp_morning")
 def home_kitchen_morning(ctx, W, H, gy, t, cam_x, L, mood, **kw):
     """Dapur rumah di pagi hari: jendela bermentari, lemari atas, teko beruap, tanaman, ubin lantai."""
     room(ctx, W, H, gy, (0.98, 0.92, 0.80), (0.94, 0.84, 0.70), (0.80, 0.66, 0.52), (0.46, 0.34, 0.34))
@@ -1479,6 +1555,8 @@ LOCATIONS = {
                              "Halte bus malam hujan dengan lampu jalan, genangan, dan mobil lewat."),
     "night_market_stalls": (night_market_stalls, "outdoor", ["pasar malam", "ramai", "lampion", "kuliner"], None,
                             "Pasar malam penuh lapak, lampu bohlam, lampion, dan uap makanan."),
+    "morning_market_pasar": (morning_market_pasar, "outdoor", ["pasar pagi", "pasar tradisional", "sayur", "tawar-menawar"], None,
+                             "Pasar pagi tradisional: atap terpal, lapak sayur & buah, keranjang, timbangan, ruko."),
     "farm_field_golden_hour": (farm_field_golden_hour, "outdoor", ["ladang", "pedesaan", "jam emas"], None,
                                "Ladang jam emas dengan lumbung merah, kincir angin, dan jerami."),
     "cafe_terrace_paris_style": (cafe_terrace_paris_style, "outdoor", ["kafe", "eropa", "teras", "romantis"], None,

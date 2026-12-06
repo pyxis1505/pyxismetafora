@@ -160,13 +160,22 @@ def tail(ctx, x, y, w, h, on=True):
 
 
 def puff(ctx, x, y, t, n=7, a=0.38, size=1.0):
-    """Exhaust puffs drifting back (-x) and rising; seamless loop."""
-    for k in range(n):
-        ph = (t * 0.9 + k / n) % 1.0
-        px = x - ph * 46 * size
-        py = y - ph * 16 * size - math.sin(ph * 6 + k) * 2
-        al = math.sin(math.pi * ph) ** 1.2 * a
-        ball(ctx, px, py, (2.5 + ph * 7) * size, (2.5 + ph * 6) * size, rgb("#cdd0d5"), hi=0.0, lo=0.1, a=al)
+    """Exhaust puffs drifting back (-x) and rising; seamless loop. Few, chunky, flat puffs fused in one group
+    (many tiny gradient balls read as a bead trail)."""
+    ctx.push_group()
+    for k in range(4):
+        ph = (t * 0.9 + k / 4) % 1.0
+        px = x - ph * 50 * size
+        py = y - ph * 18 * size - math.sin(ph * 6 + k) * 2
+        al = math.sin(math.pi * ph) ** 0.8
+        ctx.arc(px, py, (4.5 + ph * 9) * size, 0, TAU)
+        setc(ctx, rgb("#cdd0d5"), al)
+        ctx.fill()
+        ctx.arc(px - 1.5 * size, py - 2 * size, (2.5 + ph * 5) * size, 0, TAU)
+        setc(ctx, rgb("#e5e7eb"), al)
+        ctx.fill()
+    ctx.pop_group_to_source()
+    ctx.paint_with_alpha(a)
 
 
 def prelude(t, travel, speed=110.0):
@@ -194,53 +203,62 @@ def shadow(ctx, rx, a=0.3):
 
 # =========================================================================== TWO WHEELERS
 def motorbike(ctx, kind, c, t, travel, state, exhaust, rider_gear=False):
+    # Bodies are a few large, connected panels (rear cowl -> floor/frame -> leg shield, fenders hugging the tyres) so
+    # the bike reads solid at small sizes; thin floating parts made earlier versions look like wireframes.
+    # Seat tops stay at the registered anchors (matic -74, bebek -68) so rider placement is unchanged.
     on = on_state(state)
-    r = 21 if kind == "matic" else 23
-    xr, xf = (-52, 52) if kind == "matic" else (-56, 56)
+    r = 22 if kind == "matic" else 23
+    xr, xf = (-54, 54) if kind == "matic" else (-56, 56)
     ang = travel / r
-    shadow(ctx, 86)
+    shadow(ctx, 90)
     wheel(ctx, xr, -r, r, ang)
     wheel(ctx, xf, -r, r, ang)
     ctx.save()
     ctx.translate(0, bob(t))
-    # front fork
-    stroke_line(ctx, [(xf - 6, -r - 52), (xf, -r)], STEEL, 5)
+    stroke_line(ctx, [(xf - 9, -r - 58), (xf, -r)], dk(STEEL, 0.1), 7)  # front fork
+    stroke_line(ctx, [(xf - 9, -r - 58), (xf, -r)], lit(STEEL, 0.25), 2.2, 0.8)
     if kind == "matic":
-        shape(ctx, [(-76, -36), (-72, -66), (-22, -66), (-8, -46), (-12, -28), (-62, -26)], c, 11)
-        shape(ctx, [(-14, -26), (30, -26), (32, -14), (-10, -14)], dk(c, 0.15), 4)
-        shape(ctx, [(26, -24), (34, -78), (47, -82), (52, -54), (44, -24)], c, 8)
-        shape(ctx, [(-66, -74), (-18, -74), (-14, -64), (-70, -64)], rgb("#52332a"), 5)
-        tail(ctx, -80, -58, 6, 12, on)
-        stroke_line(ctx, [(40, -80), (36, -102)], STEEL, 4)
-        stroke_line(ctx, [(30, -103), (46, -104)], dk(STEEL, 0.2), 5)
-        ball(ctx, 52, -92, 8, 7, lit(c, 0.2))
-        lamp(ctx, 59, -92, 4.5, on, 60)
-        stroke_line(ctx, [(34, -104), (30, -122)], lit(STEEL, 0.2), 1.6, 0.8)
+        shape(ctx, [(-58, -30), (-18, -32), (-12, -18), (-50, -16)], dk(STEEL, 0.15), 5)  # engine + swingarm
+        shape(ctx, [(-88, -42), (-84, -70), (-22, -72), (-6, -48), (-6, -32), (-30, -34), (-40, -46), (-70, -48)], c, 12)
+        shape(ctx, [(-12, -36), (34, -36), (38, -24), (-8, -24)], dk(c, 0.22), 5)  # floorboard
+        shape(ctx, [(22, -26), (30, -86), (46, -92), (58, -74), (52, -34), (38, -24)], c, 12)  # leg shield
+        shape(ctx, [(40, -46), (64, -50), (74, -38), (48, -36)], c, 7)  # front fender
+        shape(ctx, [(-76, -82), (-14, -82), (-10, -72), (-80, -70)], rgb("#52332a"), 7)  # seat (top ~ -74 after round)
+        tail(ctx, -92, -60, 7, 12, on)
+        stroke_line(ctx, [(42, -92), (38, -108)], STEEL, 5)
+        stroke_line(ctx, [(28, -109), (50, -110)], dk(STEEL, 0.2), 6)
+        ball(ctx, 54, -86, 9, 8, lit(c, 0.2))
+        lamp(ctx, 61, -86, 5, on, 60)
+        stroke_line(ctx, [(34, -110), (30, -128)], lit(STEEL, 0.2), 1.6, 0.8)
         seat = (-34, -74)
     else:
-        stroke_line(ctx, [(-56, -r), (-12, -r), (6, -52), (36, -r - 30)], dk(c, 0.1), 5)
-        shape(ctx, [(-6, -58), (30, -58), (36, -72), (24, -78), (-4, -74)], c, 9)
-        shape(ctx, [(-66, -66), (-6, -66), (-2, -58), (-66, -58)], rgb("#52332a"), 5)
-        shape(ctx, [(-6, -46), (22, -46), (24, -26), (-8, -28)], STEEL, 5)
-        shape(ctx, [(-76, -46), (-52, -50), (-34, -40), (-42, -36), (-72, -38)], c, 6)
-        shape(ctx, [(44, -50), (66, -48), (72, -36), (50, -38)], c, 6)
-        tail(ctx, -78, -52, 6, 9, on)
-        stroke_line(ctx, [(38, -72), (34, -104)], STEEL, 4)
-        stroke_line(ctx, [(30, -105), (47, -106)], dk(STEEL, 0.2), 5)
-        ball(ctx, 54, -92, 8, 7.5, lit(c, 0.2))
-        lamp(ctx, 61, -92, 4.5, on, 60)
+        stroke_line(ctx, [(xr, -r), (-10, -r - 6)], dk(STEEL, 0.1), 6)  # swingarm
+        shape(ctx, [(-12, -46), (22, -46), (26, -22), (-10, -20)], STEEL, 6)  # engine block
+        for k in range(3):
+            stroke_line(ctx, [(-6 + k * 9, -42), (-6 + k * 9, -26)], dk(STEEL, 0.3), 1.6, 0.8)
+        stroke_line(ctx, [(-6, -20), (-74, -18), (-84, -22)], lit(STEEL, 0.1), 6)  # exhaust pipe
+        shape(ctx, [(-90, -48), (-76, -60), (-48, -58), (-60, -46)], dk(c, 0.15), 6)  # rear fender
+        shape(ctx, [(-82, -50), (-78, -68), (-8, -68), (-2, -50), (-28, -44), (-62, -46)], c, 10)  # side cover
+        shape(ctx, [(-14, -64), (16, -84), (40, -98), (50, -86), (30, -62), (6, -40), (-8, -44)], c, 10)  # underbone cover
+        shape(ctx, [(42, -46), (66, -50), (76, -38), (48, -36)], c, 7)  # front fender
+        shape(ctx, [(-76, -76), (-6, -76), (-2, -66), (-80, -64)], rgb("#52332a"), 7)  # seat (top ~ -68)
+        tail(ctx, -90, -58, 7, 10, on)
+        stroke_line(ctx, [(42, -96), (38, -110)], STEEL, 5)
+        stroke_line(ctx, [(30, -111), (52, -112)], dk(STEEL, 0.2), 6)
+        ball(ctx, 54, -96, 9, 8.5, lit(c, 0.2))
+        lamp(ctx, 61, -96, 5, on, 60)
         seat = (-34, -68)
     if rider_gear:
-        ball(ctx, 34, -118, 11, 10, GOLD)
-        ctx.arc(42, -117, 7, -1.2, 1.2)
+        ball(ctx, 34, -124, 11, 10, GOLD)
+        ctx.arc(42, -123, 7, -1.2, 1.2)
         setc(ctx, GLASS, 0.9)
         ctx.fill()
-        stroke_line(ctx, [(34, -108), (36, -104)], MIST, 1.6, 0.8)
-        shape(ctx, [(-86, -70), (-78, -70), (-78, -50), (-86, -50)], dk(c, 0.2), 3)
-        shape(ctx, [(-72, -80), (-30, -80), (-30, -74), (-72, -74)], MIST, 3)
+        stroke_line(ctx, [(34, -114), (36, -110)], MIST, 1.6, 0.8)
+        shape(ctx, [(-92, -74), (-82, -74), (-82, -52), (-92, -52)], dk(c, 0.2), 3)
+        stroke_line(ctx, [(-80, -82), (-60, -82), (-56, -72)], MIST, 3)
     ctx.restore()
     if exhaust:
-        puff(ctx, -82, -16, t)
+        puff(ctx, -88 if kind != "matic" else -60, -18 if kind != "matic" else -22, t)
     return seat
 
 

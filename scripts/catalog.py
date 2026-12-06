@@ -12,6 +12,8 @@ Usage:
     python3 scripts/catalog.py --check          # exit 1 when the generated files are stale (CI / selftest)
     python3 scripts/catalog.py --list [kind]    # print names (optionally one kind)
     python3 scripts/catalog.py --selftest       # run every library's run_selftest()
+    python3 scripts/catalog.py --sheets out/preview          # one contact-sheet PNG per namespace (visual review)
+    python3 scripts/catalog.py --strip out/x.png NAME [NAME..] # big close-up of chosen components (visual review)
 """
 import argparse
 import importlib
@@ -309,6 +311,41 @@ def write_contact_sheets(out_dir: str, cols: int = 6, cell: int = 230) -> list:
     return paths
 
 
+def write_component_strip(out_png: str, names: list, cell: int = 320, overrides: dict | None = None) -> str:
+    """Close visual review of a few components: each cropped to its drawn content and scaled to a big cell,
+    4 per row, on the channel's slate background. `overrides` = kwargs passed to every render (e.g. {"t": 2.0})."""
+    import cv2
+    import numpy as np
+    import style_dna as sd
+    sd.register_seed_components()
+    unknown = [n for n in names if n not in sd.COMPONENT_REGISTRY]
+    if unknown:
+        raise SystemExit(f"unknown component(s): {unknown} — find names in references/catalog.md")
+    tiles = []
+    for n in names:
+        rgba = sd.render_component_rgba(n, **(overrides or {})).astype(np.float32)
+        ys, xs = np.nonzero(rgba[..., 3] > 6)
+        if len(xs):
+            rgba = rgba[max(0, ys.min() - 4):ys.max() + 5, max(0, xs.min() - 4):xs.max() + 5]
+        h, w = rgba.shape[:2]
+        k = min((cell - 20) / w, (cell - 20) / h)
+        rgba = cv2.resize(rgba, (max(1, int(w * k)), max(1, int(h * k))), interpolation=cv2.INTER_AREA)
+        tile = np.zeros((cell + 30, cell, 3), np.float32)
+        tile[:] = (52, 38, 30)
+        y0, x0 = (cell - rgba.shape[0]) // 2, (cell - rgba.shape[1]) // 2
+        a = rgba[..., 3:4] / 255.0
+        reg = tile[y0:y0 + rgba.shape[0], x0:x0 + rgba.shape[1]]
+        tile[y0:y0 + rgba.shape[0], x0:x0 + rgba.shape[1]] = rgba[..., [2, 1, 0]] * a + reg * (1 - a)
+        tile = tile.astype(np.uint8)
+        cv2.putText(tile, n[:36], (6, cell + 20), cv2.FONT_HERSHEY_SIMPLEX, 0.45, (225, 232, 240), 1, cv2.LINE_AA)
+        tiles.append(tile)
+    blank = np.zeros_like(tiles[0])
+    rows = [np.hstack(tiles[i:i + 4] + [blank] * (4 - len(tiles[i:i + 4]))) for i in range(0, len(tiles), 4)]
+    Path(out_png).parent.mkdir(parents=True, exist_ok=True)
+    cv2.imwrite(str(out_png), np.vstack(rows))
+    return str(out_png)
+
+
 def main():
     ap = argparse.ArgumentParser(description="PyxisMetafora v17.0.0 building-block catalog")
     ap.add_argument("--write", action="store_true")
@@ -316,7 +353,13 @@ def main():
     ap.add_argument("--selftest", action="store_true")
     ap.add_argument("--list", nargs="?", const="__all__")
     ap.add_argument("--sheets", metavar="OUT_DIR", help="write one labelled contact-sheet PNG per component namespace")
+    ap.add_argument("--strip", nargs="+", metavar=("OUT_PNG", "NAME"),
+                    help="close-up review PNG of chosen components: --strip out/x.png fx.smoke_plume food.burger")
     a = ap.parse_args()
+    if a.strip:
+        if len(a.strip) < 2:
+            raise SystemExit("--strip needs OUT_PNG and at least one component name")
+        print("STRIP:", write_component_strip(a.strip[0], a.strip[1:]))
     if a.sheets:
         for p in write_contact_sheets(a.sheets):
             print("SHEET:", p)
