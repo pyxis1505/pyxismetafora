@@ -15,6 +15,7 @@ if str(SCRIPT_DIR) not in sys.path:
 
 import cinema_stage_engine as cse
 import world_optics_physics as wop
+import arena_craft_layers as acl
 
 W, H = 720, 1280
 SURFACE_Y = 390.0
@@ -226,7 +227,7 @@ def _draw_grounded_coral(ctx, x, y, col, t, scale=1.0):
     ctx.restore()
 
 
-def draw_ocean_world(ctx, t, cam_x, cam_y, cam_zoom, diver_depths=None, noah_dip=False):
+def draw_ocean_world(ctx, t, cam_x, cam_y, cam_zoom, diver_depths=None, noah_dip=False, lights=None, events=None):
     # --- Layer 1: Warm Golden-Hour Twilight Sky ---
     g_sky = cairo.LinearGradient(0, -240, 0, SURFACE_Y)
     g_sky.add_color_stop_rgb(0.00, 0.08, 0.10, 0.24)
@@ -321,6 +322,8 @@ def draw_ocean_world(ctx, t, cam_x, cam_y, cam_zoom, diver_depths=None, noah_dip
     ctx.rectangle(-520, SURFACE_Y, 2400, WORLD_H - SURFACE_Y + 340)
     ctx.fill()
 
+    draw_canyon_backdrop(ctx, cam_x)
+
     # Shimmering underwater wooden piling reflections + Noah toe-dip concentric ripples!
     for px in (990, 1090, 1190, 1290):
         g_ref = cairo.LinearGradient(px, SURFACE_Y, px, SURFACE_Y + 150)
@@ -404,24 +407,9 @@ def draw_ocean_world(ctx, t, cam_x, cam_y, cam_zoom, diver_depths=None, noah_dip
         ctx.close_path()
         ctx.fill()
 
-    # --- Organic Layered Underwater Reef Slopes (with Grounded Coral Ledges!) ---
-    # Left stepped coral-reef slope
-    ctx.set_source_rgba(0.04, 0.16, 0.30, 0.44)
-    ctx.move_to(-520, depth_to_y(22))
-    ctx.curve_to(-140, depth_to_y(24), -10, depth_to_y(32), 24, depth_to_y(56))
-    ctx.curve_to(48, depth_to_y(74), 95, depth_to_y(92), 210, depth_to_y(106))
-    ctx.line_to(-520, depth_to_y(108))
-    ctx.close_path()
-    ctx.fill()
-
-    # Right stepped reef slope
-    ctx.set_source_rgba(0.04, 0.14, 0.28, 0.44)
-    ctx.move_to(1520, depth_to_y(26))
-    ctx.curve_to(900, depth_to_y(34), 735, depth_to_y(46), 695, depth_to_y(72))
-    ctx.curve_to(665, depth_to_y(88), 610, depth_to_y(96), 540, depth_to_y(106))
-    ctx.line_to(1520, depth_to_y(108))
-    ctx.close_path()
-    ctx.fill()
+    # --- Layer 2: textured canyon walls (value-noise strata + cracks, lit by diver torches) ---
+    draw_canyon_walls(ctx, t, lights or [])
+    acl.draw_caustics(ctx, t, -520.0, 1520.0, SURFACE_Y, depth_to_y(34.0), strength=0.34)
 
     # Sculpted Abyssal Seabed at 98.5m
     floor_y = depth_to_y(98.5)
@@ -555,6 +543,8 @@ def draw_ocean_world(ctx, t, cam_x, cam_y, cam_zoom, diver_depths=None, noah_dip
         jy = depth_to_y(jm) + math.cos(t * 1.6 + jph) * 6.5
         draw_jellyfish(ctx, jx, jy, jsc, t + jph)
 
+    acl.draw_marine_snow(ctx, t, cam_x, cam_y, cam_zoom, W, H, depth_to_y(14.0), depth_to_y(108.0))
+
     # Ancient broken temple pillars flanking the Pearl pedestal
     ped_x = 510.0
     ctx.set_source_rgba(0.12, 0.16, 0.30, 0.78)
@@ -570,6 +560,10 @@ def draw_ocean_world(ctx, t, cam_x, cam_y, cam_zoom, diver_depths=None, noah_dip
     ctx.set_source_rgb(0.24, 0.30, 0.48)
     round_rect(ctx, ped_x - 32, floor_y - 44, 64, 19, 5)
     ctx.fill()
+
+    # --- Layer 3: interaction (contact particles, wall/pedestal cracks) ---
+    if events:
+        acl.draw_contact_events(ctx, events, t)
 
     # Rippling sunlit ocean surface crest
     ctx.save()
@@ -614,9 +608,10 @@ def draw_jellyfish(ctx, x, y, sc, t):
     ctx.restore()
 
 
-def draw_abyssal_pearl(ctx, x, y, t, intensity=1.0, rays=0.0):
+def draw_abyssal_pearl(ctx, x, y, t, intensity=1.0, rays=0.0, scale=1.0):
     ctx.save()
     ctx.translate(x, y)
+    ctx.scale(scale, scale)
     if rays > 0.01:
         for ri in range(12):
             ang = ri * (math.tau / 12.0) + t * 0.38
